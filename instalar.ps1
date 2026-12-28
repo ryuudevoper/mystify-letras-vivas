@@ -1,5 +1,7 @@
 # Baixa o Letras Vivas e aplica no Mystify instalado. Leia letras-vivas.ps1 para ver o que muda.
 $ErrorActionPreference = 'Stop'
+# A barra de progresso deixa o download muito mais lento.
+$ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $repo = 'ryuudevoper/mystify-letras-vivas'
 $pasta = Join-Path $env:LOCALAPPDATA 'MystifyLetrasVivas'
