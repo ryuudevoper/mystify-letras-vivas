@@ -1,6 +1,13 @@
 {
     "versoes":  [
                     {
+                        "versao":  "0.9.3",
+                        "original":  "a81d6e09a3aedaed05cf6ab6df5b2f6a4f0ea9fca815cae761cc6ddd6a78e195",
+                        "modificado":  "cc492ac4a0f07e4153d6b14158a316b6fc4131ef402d743784a16938d9496bbe",
+                        "diferenca":  "0.9.3.delta",
+                        "somaDiferenca":  "f9d3c037ee9c1cb59771951d4bf5592097271aeda2f72405a7cad74abab56c27"
+                    },
+                    {
                         "versao":  "0.9.2",
                         "original":  "2a2669838e06fae5057c228172ac0c6643cfb3a5d6faafcefd0c6d82202c5b46",
                         "modificado":  "6afa5873e324e2e63eaac8b7728f44bccf030af56182bef259d73e8ff599a41b",

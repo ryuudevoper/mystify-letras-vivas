@@ -14,11 +14,17 @@ Um comando que muda o [Mystify](https://github.com/Angelydapeely56/Mystify) ofic
 - **Painel da música ao lado da letra**, com botão para esconder.
 - **Mini player** com as mesmas cores.
 
-Os efeitos e a tradução podem ser desligados em **Configurações > Áudio > Letras**.
+## Tudo é opcional
+
+Em **Configurações > Áudio > Letras Vivas**, uma chave desliga tudo de uma vez e as letras voltam a ser como no Mystify oficial. As outras desligam cada parte separada.
+
+![As chaves do Letras Vivas nas configurações do Mystify](imagens/opcoes.png)
 
 ## Como usar
 
-Você precisa do Windows 10 ou 11 de 64 bits e do Mystify oficial na versão **0.9.2**.
+Você precisa do Windows 10 ou 11 de 64 bits e do Mystify oficial na versão **0.9.3**.
+
+A 0.9.2 também é aceita, mas sem a chave geral e com menos opções.
 
 1. Baixe este projeto em **Code > Download ZIP** e extraia.
 2. Abra `aplicar.cmd`.
@@ -34,7 +40,7 @@ Esse comando baixa e executa um script. Se não conhece o projeto, leia antes o 
 Se você usa a versão portátil, diga onde ela está:
 
 ```bat
-aplicar.cmd -Caminho "D:\Programas\Mystify-0.9.2-Portable.exe"
+aplicar.cmd -Caminho "D:\Programas\Mystify-0.9.3-Portable.exe"
 ```
 
 **Para voltar ao original**, abra `desfazer.cmd`.
@@ -50,26 +56,26 @@ Não pede permissão de administrador, não mexe na sua conta e não envia dados
 
 ## Antes de instalar
 
-- **Atualizações:** o app modificado não avisa sobre versões novas do Mystify. Para atualizar, rode `desfazer.cmd`, atualize o Mystify e aplique de novo quando este projeto aceitar a versão nova.
+- **Atualizações:** o app modificado só avisa sobre versões novas do Mystify se você ligar **Oferecer atualizações oficiais** em **Configurações > Sistema**. A versão oficial substitui a modificada, então espere este projeto aceitar a versão nova, atualize e aplique de novo.
 - **Antivírus:** um programa alterado e sem assinatura pode gerar alerta.
 - **Tradução:** o app envia à Musixmatch o título, o artista, a duração e o código da música no Spotify. O acesso não é oficial e pode parar de funcionar.
 - **Conta:** o Mystify é um cliente não oficial. Usá-lo, com ou sem este projeto, pode ir contra os termos do Spotify.
 
 ## Para quem programa
 
-`codigo/0.9.2.patch` traz todas as mudanças. Para compilar:
+O código completo está no [fork do Mystify](https://github.com/ryuudevoper/Mystify), e `codigo/0.9.3.patch` traz só as mudanças. Para compilar:
 
 ```powershell
-git clone --branch v0.9.2 https://github.com/Angelydapeely56/Mystify.git
+git clone --branch v0.9.3 https://github.com/Angelydapeely56/Mystify.git
 cd Mystify
-git apply ..\mystify-letras-vivas\codigo\0.9.2.patch
+git apply ..\mystify-letras-vivas\codigo\0.9.3.patch
 cargo build --locked --release -p mystify
 ```
 
 Para aceitar uma versão nova, adapte o patch, compile e gere a diferença:
 
 ```powershell
-.\manutencao\gerar.ps1 -Versao 0.9.2 -Original Mystify-0.9.2-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
+.\manutencao\gerar.ps1 -Versao 0.9.3 -Original Mystify-0.9.3-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
 ```
 
 ## Licença

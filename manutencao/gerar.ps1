@@ -2,7 +2,7 @@
 .SYNOPSIS
 Cria a diferença entre um Mystify oficial e o modificado, e a registra em versoes.json.
 .EXAMPLE
-.\manutencao\gerar.ps1 -Versao 0.9.2 -Original .\Mystify-0.9.2-Portable.exe -Modificado .\target\release\Mystify.exe
+.\manutencao\gerar.ps1 -Versao 0.9.3 -Original .\Mystify-0.9.3-Portable.exe -Modificado .\target\release\Mystify.exe
 #>
 param(
     [Parameter(Mandatory)][string]$Versao,
