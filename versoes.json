@@ -1,0 +1,11 @@
+{
+    "versoes":  [
+                    {
+                        "versao":  "0.9.2",
+                        "original":  "2a2669838e06fae5057c228172ac0c6643cfb3a5d6faafcefd0c6d82202c5b46",
+                        "modificado":  "6afa5873e324e2e63eaac8b7728f44bccf030af56182bef259d73e8ff599a41b",
+                        "diferenca":  "0.9.2.delta",
+                        "somaDiferenca":  "ac7333a6fa422ed080d9426f2bc439714c90e4daac58e4db808a5024f9955ff4"
+                    }
+                ]
+}
