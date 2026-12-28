@@ -2,10 +2,12 @@
 .SYNOPSIS
 Cria a diferença entre um Mystify oficial e o modificado, e a registra em versoes.json.
 .EXAMPLE
-.\manutencao\gerar.ps1 -Versao 0.9.3 -Original .\Mystify-0.9.3-Portable.exe -Modificado .\target\release\Mystify.exe
+.\manutencao\gerar.ps1 -Versao 0.9.3 -Modificacoes 1.2.0 -Original .\Mystify-0.9.3-Portable.exe -Modificado .\target\release\Mystify.exe
 #>
 param(
     [Parameter(Mandatory)][string]$Versao,
+    # A versão do Letras Vivas, a mesma que está em crates/mystify/src/adapted.rs.
+    [Parameter(Mandatory)][string]$Modificacoes,
     [Parameter(Mandatory)][string]$Original,
     [Parameter(Mandatory)][string]$Modificado
 )
@@ -14,7 +16,13 @@ $raiz = Split-Path $PSScriptRoot
 . (Join-Path $raiz 'diferenca.ps1')
 $Original = (Resolve-Path -LiteralPath $Original).ProviderPath
 $Modificado = (Resolve-Path -LiteralPath $Modificado).ProviderPath
-$nome = "$Versao.delta"
+# O app compara a versão escrita nele com a da lista. Se fossem diferentes, ofereceria a mesma atualização para sempre.
+$texto = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($Modificado))
+if (-not $texto.Contains("living-lyrics/$Modificacoes")) { throw "Este programa não é o Letras Vivas $Modificacoes." }
+# O que mudou, em novidades.json: { "pt": ["..."], "en": ["..."] }
+$novidades = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'novidades.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+
+$nome = "$Versao-$Modificacoes.delta"
 $saida = Join-Path $raiz "diferencas\$nome"
 if (Test-Path -LiteralPath $saida) { Remove-Item -LiteralPath $saida }
 
@@ -31,11 +39,18 @@ try {
 $lista = Join-Path $raiz 'versoes.json'
 $versoes = @()
 if (Test-Path -LiteralPath $lista) {
-    $versoes = @((Get-Content -LiteralPath $lista -Raw -Encoding UTF8 | ConvertFrom-Json).versoes | Where-Object { $_.versao -ne $Versao })
+    $versoes = @((Get-Content -LiteralPath $lista -Raw -Encoding UTF8 | ConvertFrom-Json).versoes)
 }
+$modificado = Get-Soma $Modificado
+$mesma = $versoes | Where-Object { $_.versao -eq $Versao } | Select-Object -First 1
+$anteriores = @(@($mesma.anteriores) + $mesma.modificado | Where-Object { $_ -and $_ -ne $modificado } | Select-Object -Unique)
+# A diferença anterior sai: quem tem a versão antiga parte sempre do original.
+if ($mesma -and $mesma.diferenca -ne $nome) { Remove-Item -LiteralPath (Join-Path $raiz "diferencas\$($mesma.diferenca)") -ErrorAction SilentlyContinue }
 $versoes = @([ordered]@{
-    versao = $Versao; original = Get-Soma $Original; modificado = Get-Soma $Modificado
+    versao = $Versao; modificacoes = $Modificacoes; original = Get-Soma $Original; modificado = $modificado
     diferenca = $nome; somaDiferenca = Get-Soma $saida
-}) + $versoes
-[IO.File]::WriteAllText($lista, (@{ versoes = $versoes } | ConvertTo-Json -Depth 4), (New-Object Text.UTF8Encoding $false))
+    tamanho = (Get-Item -LiteralPath $Original).Length; tamanhoDiferenca = (Get-Item -LiteralPath $saida).Length
+    anteriores = $anteriores; novidades = $novidades
+}) + @($versoes | Where-Object { $_.versao -ne $Versao })
+[IO.File]::WriteAllText($lista, (@{ versoes = $versoes } | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
 '{0}: {1:N1} MB' -f $nome, ((Get-Item -LiteralPath $saida).Length / 1MB)

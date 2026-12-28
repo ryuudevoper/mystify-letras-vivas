@@ -58,18 +58,30 @@ try {
     $soma = Get-Soma $exe
     $oficial = $versoes | Where-Object { $_.original -eq $soma } | Select-Object -First 1
     $aplicada = $versoes | Where-Object { $_.modificado -eq $soma } | Select-Object -First 1
+    # Um Letras Vivas mais antigo sobre o mesmo Mystify.
+    $antiga = $versoes | Where-Object { $_.anteriores -contains $soma } | Select-Object -First 1
     $novo = "$exe.letras-vivas"
     $aceitas = ($versoes | ForEach-Object { $_.versao }) -join ', '
     Write-Host "Mystify em $exe"
 
     switch ($Acao) {
         'estado' {
-            if ($aplicada) { Write-Host "Letras Vivas aplicado, versão $($aplicada.versao)." }
+            if ($aplicada) { Write-Host "Letras Vivas $($aplicada.modificacoes) aplicado no Mystify $($aplicada.versao)." }
+            elseif ($antiga) { Write-Host "Letras Vivas antigo no Mystify $($antiga.versao). Rode aplicar.cmd para ir para o $($antiga.modificacoes)." }
             elseif ($oficial) { Write-Host "Versão oficial $($oficial.versao), pronta para receber o Letras Vivas." }
             else { Write-Host "Versão não reconhecida. O Letras Vivas funciona na $aceitas." }
         }
         'aplicar' {
-            if ($aplicada) { Write-Host "O Letras Vivas já está aplicado (versão $($aplicada.versao))."; break }
+            if ($aplicada) { Write-Host "O Letras Vivas $($aplicada.modificacoes) já está aplicado no Mystify $($aplicada.versao)."; break }
+            # O que há de novo parte do programa oficial, que ficou guardado.
+            $base = $exe
+            if ($antiga) {
+                $base = Join-Path $guardados "$($antiga.versao)\Mystify.exe"
+                if (-not (Test-Path -LiteralPath $base) -or (Get-Soma $base) -ne $antiga.original) {
+                    throw 'Não achei o original guardado. Reinstale o Mystify oficial e aplique de novo.'
+                }
+                $oficial = $antiga
+            }
             if (-not $oficial) {
                 throw "Este Mystify não é uma versão oficial que o Letras Vivas conhece (aceita: $aceitas). Nada foi alterado."
             }
@@ -79,18 +91,19 @@ try {
             $pasta = Join-Path $guardados $oficial.versao
             $copia = Join-Path $pasta 'Mystify.exe'
             [void](New-Item -ItemType Directory -Force -Path $pasta)
-            Copy-Item -LiteralPath $exe -Destination $copia -Force
+            if ($base -ne $copia) { Copy-Item -LiteralPath $base -Destination $copia -Force }
             if ((Get-Soma $copia) -ne $oficial.original) { throw 'Não consegui guardar o original. Nada foi alterado.' }
 
             Write-Host 'Montando a versão modificada...'
-            [LetrasVivas.Delta]::Aplicar($exe, $diferenca, $novo)
+            [LetrasVivas.Delta]::Aplicar($copia, $diferenca, $novo)
             if ((Get-Soma $novo) -ne $oficial.modificado) { throw 'O resultado não é o esperado. Nada foi alterado.' }
             Set-Programa $exe $novo
-            Write-Host "Pronto. Letras Vivas aplicado no Mystify $($oficial.versao)." -ForegroundColor Green
+            Write-Host "Pronto. Letras Vivas $($oficial.modificacoes) aplicado no Mystify $($oficial.versao)." -ForegroundColor Green
             Write-Host 'Para voltar ao original, rode desfazer.cmd.'
         }
         'desfazer' {
             if ($oficial) { Write-Host 'O Mystify já é o original.'; break }
+            if ($antiga) { $aplicada = $antiga }
             if (-not $aplicada) { throw 'Este Mystify não foi modificado pelo Letras Vivas. Nada foi alterado.' }
             $copia = Join-Path $guardados "$($aplicada.versao)\Mystify.exe"
             if (-not (Test-Path -LiteralPath $copia) -or (Get-Soma $copia) -ne $aplicada.original) {

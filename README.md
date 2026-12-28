@@ -56,7 +56,7 @@ Não pede permissão de administrador, não mexe na sua conta e não envia dados
 
 ## Antes de instalar
 
-- **Atualizações:** o app modificado só avisa sobre versões novas do Mystify se você ligar **Oferecer atualizações oficiais** em **Configurações > Sistema**. A versão oficial substitui a modificada, então espere este projeto aceitar a versão nova, atualize e aplique de novo.
+- **Atualizações:** um ícone avisa quando sai uma versão nova, já adaptada ao Letras Vivas. Ao clicar, o app explica o que mudou e pergunta se você quer atualizar. Para conferir, ele lê a lista de versões deste repositório. Dá para desligar em **Configurações > Sistema > Atualizações**.
 - **Antivírus:** um programa alterado e sem assinatura pode gerar alerta.
 - **Tradução:** o app envia à Musixmatch o título, o artista, a duração e o código da música no Spotify. O acesso não é oficial e pode parar de funcionar.
 - **Conta:** o Mystify é um cliente não oficial. Usá-lo, com ou sem este projeto, pode ir contra os termos do Spotify.
@@ -72,10 +72,10 @@ git apply ..\mystify-letras-vivas\codigo\0.9.3.patch
 cargo build --locked --release -p mystify
 ```
 
-Para aceitar uma versão nova, adapte o patch, compile e gere a diferença:
+Para publicar uma versão nova, adapte o patch, aumente a versão em `crates/mystify/src/adapted.rs`, compile, escreva o que mudou em `manutencao/novidades.json` e gere a diferença. Quem já usa o Letras Vivas recebe o aviso:
 
 ```powershell
-.\manutencao\gerar.ps1 -Versao 0.9.3 -Original Mystify-0.9.3-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
+.\manutencao\gerar.ps1 -Versao 0.9.3 -Modificacoes 1.2.0 -Original Mystify-0.9.3-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
 ```
 
 ## Licença

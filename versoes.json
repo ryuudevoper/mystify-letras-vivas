@@ -1,18 +1,41 @@
 {
-    "versoes":  [
-                    {
-                        "versao":  "0.9.3",
-                        "original":  "a81d6e09a3aedaed05cf6ab6df5b2f6a4f0ea9fca815cae761cc6ddd6a78e195",
-                        "modificado":  "cc492ac4a0f07e4153d6b14158a316b6fc4131ef402d743784a16938d9496bbe",
-                        "diferenca":  "0.9.3.delta",
-                        "somaDiferenca":  "f9d3c037ee9c1cb59771951d4bf5592097271aeda2f72405a7cad74abab56c27"
-                    },
-                    {
-                        "versao":  "0.9.2",
-                        "original":  "2a2669838e06fae5057c228172ac0c6643cfb3a5d6faafcefd0c6d82202c5b46",
-                        "modificado":  "6afa5873e324e2e63eaac8b7728f44bccf030af56182bef259d73e8ff599a41b",
-                        "diferenca":  "0.9.2.delta",
-                        "somaDiferenca":  "ac7333a6fa422ed080d9426f2bc439714c90e4daac58e4db808a5024f9955ff4"
-                    }
-                ]
+  "versoes": [
+    {
+      "versao": "0.9.3",
+      "modificacoes": "1.2.0",
+      "original": "a81d6e09a3aedaed05cf6ab6df5b2f6a4f0ea9fca815cae761cc6ddd6a78e195",
+      "modificado": "6aef82d0ebbb55e96f69e76fd099beb63dc9d182fc448a91dea0fa71ca38ecf7",
+      "diferenca": "0.9.3-1.2.0.delta",
+      "somaDiferenca": "8ed8a1909daecb262426cbfdd828c251d417976ef76f4cb1e62117d8cda2bbbe",
+      "tamanho": 51335168,
+      "tamanhoDiferenca": 6654310,
+      "anteriores": [
+        "cc492ac4a0f07e4153d6b14158a316b6fc4131ef402d743784a16938d9496bbe"
+      ],
+      "novidades": {
+        "pt": [
+          "Um ícone avisa quando há versão nova, explica o que mudou e só atualiza se você quiser.",
+          "As configurações mostram a versão do Mystify e a do Letras Vivas.",
+          "Quase 290 textos que ainda estavam em inglês agora estão em português."
+        ],
+        "en": [
+          "An icon tells you about new versions, explains what changed and updates only if you want it to.",
+          "Settings show the version of Mystify and that of living lyrics.",
+          "Nearly 290 texts that were still in English are now in Portuguese."
+        ]
+      },
+      "apk": {
+        "url": "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.3-1.2.0/Mystify-0.9.3-LetrasVivas-1.2.0.apk",
+        "soma": "2b7f7c1491e6aa1da30bf789c83d48b8135337969125e01dd774f5d4a7231b29",
+        "tamanho": 46157859
+      }
+    },
+    {
+      "versao": "0.9.2",
+      "original": "2a2669838e06fae5057c228172ac0c6643cfb3a5d6faafcefd0c6d82202c5b46",
+      "modificado": "6afa5873e324e2e63eaac8b7728f44bccf030af56182bef259d73e8ff599a41b",
+      "diferenca": "0.9.2.delta",
+      "somaDiferenca": "ac7333a6fa422ed080d9426f2bc439714c90e4daac58e4db808a5024f9955ff4"
+    }
+  ]
 }
