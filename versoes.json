@@ -1,41 +1,42 @@
 {
-  "versoes": [
-    {
-      "versao": "0.9.3",
-      "modificacoes": "1.2.0",
-      "original": "a81d6e09a3aedaed05cf6ab6df5b2f6a4f0ea9fca815cae761cc6ddd6a78e195",
-      "modificado": "6aef82d0ebbb55e96f69e76fd099beb63dc9d182fc448a91dea0fa71ca38ecf7",
-      "diferenca": "0.9.3-1.2.0.delta",
-      "somaDiferenca": "8ed8a1909daecb262426cbfdd828c251d417976ef76f4cb1e62117d8cda2bbbe",
-      "tamanho": 51335168,
-      "tamanhoDiferenca": 6654310,
-      "anteriores": [
-        "cc492ac4a0f07e4153d6b14158a316b6fc4131ef402d743784a16938d9496bbe"
-      ],
-      "novidades": {
-        "pt": [
-          "Um ícone avisa quando há versão nova, explica o que mudou e só atualiza se você quiser.",
-          "As configurações mostram a versão do Mystify e a do Letras Vivas.",
-          "Quase 290 textos que ainda estavam em inglês agora estão em português."
-        ],
-        "en": [
-          "An icon tells you about new versions, explains what changed and updates only if you want it to.",
-          "Settings show the version of Mystify and that of living lyrics.",
-          "Nearly 290 texts that were still in English are now in Portuguese."
-        ]
-      },
-      "apk": {
-        "url": "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.3-1.2.0/Mystify-0.9.3-LetrasVivas-1.2.0.apk",
-        "soma": "2b7f7c1491e6aa1da30bf789c83d48b8135337969125e01dd774f5d4a7231b29",
-        "tamanho": 46157859
-      }
-    },
-    {
-      "versao": "0.9.2",
-      "original": "2a2669838e06fae5057c228172ac0c6643cfb3a5d6faafcefd0c6d82202c5b46",
-      "modificado": "6afa5873e324e2e63eaac8b7728f44bccf030af56182bef259d73e8ff599a41b",
-      "diferenca": "0.9.2.delta",
-      "somaDiferenca": "ac7333a6fa422ed080d9426f2bc439714c90e4daac58e4db808a5024f9955ff4"
-    }
-  ]
+    "versoes":  [
+                    {
+                        "versao":  "0.9.3",
+                        "modificacoes":  "1.2.2",
+                        "original":  "a81d6e09a3aedaed05cf6ab6df5b2f6a4f0ea9fca815cae761cc6ddd6a78e195",
+                        "modificado":  "f0c31d14b9e730bb39c227574861e860b0ff1d7690d6ad5ede0a895e46be529c",
+                        "diferenca":  "0.9.3-1.2.2.delta",
+                        "somaDiferenca":  "e62d20a38e0f777110f9c4ef940d7a89844717d2e9d2f69746871c1eac471a04",
+                        "tamanho":  51335168,
+                        "tamanhoDiferenca":  6663641,
+                        "anteriores":  [
+                                           "cc492ac4a0f07e4153d6b14158a316b6fc4131ef402d743784a16938d9496bbe",
+                                           "6aef82d0ebbb55e96f69e76fd099beb63dc9d182fc448a91dea0fa71ca38ecf7"
+                                       ],
+                        "novidades":  {
+                                          "pt":  [
+                                                     "No celular, tudo ficou muito mais fluido: num Galaxy M52, a tela inicial foi de uns 35 para 120 quadros por segundo.",
+                                                     "As listas acompanham o dedo na hora e deslizam mais quando você solta.",
+                                                     "O fundo da letra pesa menos na placa de vídeo, no celular e no PC."
+                                                 ],
+                                          "en":  [
+                                                     "On phones everything is much smoother: on a Galaxy M52 the home page went from about 35 to 120 frames a second.",
+                                                     "Lists stay under your finger and glide further when you let go.",
+                                                     "The colors behind lyrics take less of the graphics card, on phones and on PCs."
+                                                 ]
+                                      },
+                        "apk":  {
+                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.3-1.2.2/Mystify-0.9.3-LetrasVivas-1.2.2.apk",
+                                    "soma":  "61e1341565ccd2987be4d9c74e893a00aab80c60361dba77a3b7df612c37b68c",
+                                    "tamanho":  46163615
+                                }
+                    },
+                    {
+                        "versao":  "0.9.2",
+                        "original":  "2a2669838e06fae5057c228172ac0c6643cfb3a5d6faafcefd0c6d82202c5b46",
+                        "modificado":  "6afa5873e324e2e63eaac8b7728f44bccf030af56182bef259d73e8ff599a41b",
+                        "diferenca":  "0.9.2.delta",
+                        "somaDiferenca":  "ac7333a6fa422ed080d9426f2bc439714c90e4daac58e4db808a5024f9955ff4"
+                    }
+                ]
 }
