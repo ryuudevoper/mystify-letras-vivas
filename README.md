@@ -75,7 +75,7 @@ cargo build --locked --release -p mystify
 Para publicar uma versão nova, adapte o patch, aumente a versão em `crates/mystify/src/adapted.rs`, compile, escreva o que mudou em `manutencao/novidades.json` e gere a diferença. Quem já usa o Letras Vivas recebe o aviso:
 
 ```powershell
-.\manutencao\gerar.ps1 -Versao 0.9.7 -Modificacoes 1.4.0 -Original Mystify-0.9.7-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
+.\manutencao\gerar.ps1 -Versao 0.9.7 -Modificacoes 1.5.0 -Original Mystify-0.9.7-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
 ```
 
 ## Licença

@@ -2,38 +2,40 @@
     "versoes":  [
                     {
                         "versao":  "0.9.7",
-                        "modificacoes":  "1.4.0",
+                        "modificacoes":  "1.5.0",
                         "original":  "694d757ec49462c71dae51eab7e6968a35e5858937fb16206fba202eb1757861",
-                        "modificado":  "8812bd627d71395f3f398a29b6da58186458cdddfeb0cebd0148a55d504468be",
-                        "diferenca":  "0.9.7-1.4.0.delta",
-                        "somaDiferenca":  "4978b424ce9fc88bc4fbf08f89b187265fb0f8c00509bb8d373ed67b6d7cae52",
+                        "modificado":  "fc7dae13a6c7104b23967f5e67a9f76bc63787280479189196536f2838951048",
+                        "diferenca":  "0.9.7-1.5.0.delta",
+                        "somaDiferenca":  "6b07a9842c65451152ac85790acda0ef7d49ebd2c1330babfd727a14834a67cb",
                         "tamanho":  33563136,
-                        "tamanhoDiferenca":  2662983,
+                        "tamanhoDiferenca":  2771762,
                         "anteriores":  [
-
+                                           "8812bd627d71395f3f398a29b6da58186458cdddfeb0cebd0148a55d504468be"
                                        ],
                         "novidades":  {
                                           "pt":  [
-                                                     "Letra com profundidade: o verso cantado fica na frente, os outros recuam, e cada palavra se move conforme a voz.",
-                                                     "A passagem entre os versos ficou mais suave e chega um pouco antes da voz. A intensidade se ajusta em Configurações, Áudio, Letras Vivas.",
-                                                     "As cores de fundo reagem ao mouse, ao toque e à inclinação do celular, e aparecem também no player grande.",
-                                                     "Celular: widget na tela inicial e letra em tela cheia com o aparelho deitado.",
-                                                     "O crossfade de 6 segundos agora vem ligado. Para mudar, vá em Configurações, Áudio, Reprodução.",
-                                                     "A atualização vai direto para a última versão. Baseado no Mystify 0.9.7."
+                                                     "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
+                                                     "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
+                                                     "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
+                                                     "Notas longas na letra ficam elásticas ou líquidas enquanto o cantor segura a voz.",
+                                                     "Mais versos traduzidos: o app junta as traduções de outras edições da mesma música.",
+                                                     "PC: a última música pode começar a tocar sozinha quando o Windows inicia. Ligue em Configurações, Geral.",
+                                                     "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
                                                  ],
                                           "en":  [
-                                                     "Lyrics with depth: the sung line is in front, the others step back, and every word moves with the voice.",
-                                                     "Lines glide into each other and arrive just before the voice. Choose how much moves in Settings, Audio, Living lyrics.",
-                                                     "The colors react to the pointer, to touch and to how the phone is tilted, and are behind the big player as well.",
-                                                     "Phones: a widget for the home screen, and lyrics on the whole screen when the phone lies on its side.",
-                                                     "Songs now fade into each other for 6 seconds. Change that in Settings, Audio, Playback.",
-                                                     "Updates go straight to the last version. Based on Mystify 0.9.7."
+                                                     "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
+                                                     "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
+                                                     "Lyrics follow the voice more closely: more songs know the time of every word now.",
+                                                     "Long notes in the lyrics bend like rubber or liquid while the singer holds them.",
+                                                     "More translated lines: translations of other editions of a song are used as well.",
+                                                     "PC: the last song can go on by itself when Windows starts. Turn it on in Settings, General.",
+                                                     "Clean uninstall in Settings, System: removes the app and everything it has kept."
                                                  ]
                                       },
                         "apk":  {
-                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.7-1.4.0/Mystify-0.9.7-LetrasVivas-1.4.0.apk",
-                                    "soma":  "46fdf90dafedc36985eb60cf857c117a5ca27598895bf6664884a65ba599d78c",
-                                    "tamanho":  35081571
+                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.7-1.5.0/Mystify-0.9.7-LetrasVivas-1.5.0.apk",
+                                    "soma":  "9044068294f558f7d77a50bb4bcdd638d075088f8a9db83ff0ef17caef88ff3b",
+                                    "tamanho":  35134495
                                 }
                     },
                     {

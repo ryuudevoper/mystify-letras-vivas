@@ -1,18 +1,20 @@
 {
   "pt": [
-    "Letra com profundidade: o verso cantado fica na frente, os outros recuam, e cada palavra se move conforme a voz.",
-    "A passagem entre os versos ficou mais suave e chega um pouco antes da voz. A intensidade se ajusta em Configurações, Áudio, Letras Vivas.",
-    "As cores de fundo reagem ao mouse, ao toque e à inclinação do celular, e aparecem também no player grande.",
-    "Celular: widget na tela inicial e letra em tela cheia com o aparelho deitado.",
-    "O crossfade de 6 segundos agora vem ligado. Para mudar, vá em Configurações, Áudio, Reprodução.",
-    "A atualização vai direto para a última versão. Baseado no Mystify 0.9.7."
+    "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
+    "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
+    "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
+    "Notas longas na letra ficam elásticas ou líquidas enquanto o cantor segura a voz.",
+    "Mais versos traduzidos: o app junta as traduções de outras edições da mesma música.",
+    "PC: a última música pode começar a tocar sozinha quando o Windows inicia. Ligue em Configurações, Geral.",
+    "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
   ],
   "en": [
-    "Lyrics with depth: the sung line is in front, the others step back, and every word moves with the voice.",
-    "Lines glide into each other and arrive just before the voice. Choose how much moves in Settings, Audio, Living lyrics.",
-    "The colors react to the pointer, to touch and to how the phone is tilted, and are behind the big player as well.",
-    "Phones: a widget for the home screen, and lyrics on the whole screen when the phone lies on its side.",
-    "Songs now fade into each other for 6 seconds. Change that in Settings, Audio, Playback.",
-    "Updates go straight to the last version. Based on Mystify 0.9.7."
+    "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
+    "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
+    "Lyrics follow the voice more closely: more songs know the time of every word now.",
+    "Long notes in the lyrics bend like rubber or liquid while the singer holds them.",
+    "More translated lines: translations of other editions of a song are used as well.",
+    "PC: the last song can go on by itself when Windows starts. Turn it on in Settings, General.",
+    "Clean uninstall in Settings, System: removes the app and everything it has kept."
   ]
 }
