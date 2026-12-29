@@ -46,8 +46,8 @@ if (Test-Path -LiteralPath $lista) {
 $modificado = Get-Soma $Modificado
 $mesma = $versoes | Where-Object { $_.versao -eq $Versao } | Select-Object -First 1
 $anteriores = @(@($mesma.anteriores) + $mesma.modificado | Where-Object { $_ -and $_ -ne $modificado } | Select-Object -Unique)
-# A diferença anterior sai: quem tem a versão antiga parte sempre do original.
-if ($mesma -and $mesma.diferenca -ne $nome) { Remove-Item -LiteralPath (Join-Path $raiz "diferencas\$($mesma.diferenca)") -ErrorAction SilentlyContinue }
+# As anteriores ficam: um app que leu a lista antes desta versão ainda vai buscar a que viu nela.
+Get-ChildItem (Join-Path $raiz 'diferencas') -Filter "$Versao-*.delta" | Sort-Object LastWriteTime -Descending | Select-Object -Skip 4 | Remove-Item
 $versoes = @([ordered]@{
     versao = $Versao; modificacoes = $Modificacoes; original = Get-Soma $Original; modificado = $modificado
     diferenca = $nome; somaDiferenca = Get-Soma $saida
