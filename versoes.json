@@ -1,6 +1,42 @@
 {
     "versoes":  [
                     {
+                        "versao":  "0.9.7",
+                        "modificacoes":  "1.4.0",
+                        "original":  "694d757ec49462c71dae51eab7e6968a35e5858937fb16206fba202eb1757861",
+                        "modificado":  "8812bd627d71395f3f398a29b6da58186458cdddfeb0cebd0148a55d504468be",
+                        "diferenca":  "0.9.7-1.4.0.delta",
+                        "somaDiferenca":  "4978b424ce9fc88bc4fbf08f89b187265fb0f8c00509bb8d373ed67b6d7cae52",
+                        "tamanho":  33563136,
+                        "tamanhoDiferenca":  2662983,
+                        "anteriores":  [
+
+                                       ],
+                        "novidades":  {
+                                          "pt":  [
+                                                     "Letra com profundidade: o verso cantado fica na frente, os outros recuam, e cada palavra se move conforme a voz.",
+                                                     "A passagem entre os versos ficou mais suave e chega um pouco antes da voz. A intensidade se ajusta em Configurações, Áudio, Letras Vivas.",
+                                                     "As cores de fundo reagem ao mouse, ao toque e à inclinação do celular, e aparecem também no player grande.",
+                                                     "Celular: widget na tela inicial e letra em tela cheia com o aparelho deitado.",
+                                                     "O crossfade de 6 segundos agora vem ligado. Para mudar, vá em Configurações, Áudio, Reprodução.",
+                                                     "A atualização vai direto para a última versão. Baseado no Mystify 0.9.7."
+                                                 ],
+                                          "en":  [
+                                                     "Lyrics with depth: the sung line is in front, the others step back, and every word moves with the voice.",
+                                                     "Lines glide into each other and arrive just before the voice. Choose how much moves in Settings, Audio, Living lyrics.",
+                                                     "The colors react to the pointer, to touch and to how the phone is tilted, and are behind the big player as well.",
+                                                     "Phones: a widget for the home screen, and lyrics on the whole screen when the phone lies on its side.",
+                                                     "Songs now fade into each other for 6 seconds. Change that in Settings, Audio, Playback.",
+                                                     "Updates go straight to the last version. Based on Mystify 0.9.7."
+                                                 ]
+                                      },
+                        "apk":  {
+                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.7-1.4.0/Mystify-0.9.7-LetrasVivas-1.4.0.apk",
+                                    "soma":  "46fdf90dafedc36985eb60cf857c117a5ca27598895bf6664884a65ba599d78c",
+                                    "tamanho":  35081571
+                                }
+                    },
+                    {
                         "versao":  "0.9.6",
                         "modificacoes":  "1.3.1",
                         "original":  "e7604226fb75cae68165823b8f9c47fa0007501bc7c6c89112443b2b49f96aa3",

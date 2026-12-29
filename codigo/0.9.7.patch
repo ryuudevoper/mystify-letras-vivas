@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 980bb3a..0f713aa 100644
+index ad35425..aca513f 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -615,6 +615,17 @@ version = "0.2.2"
@@ -76,13 +76,13 @@ index 980bb3a..0f713aa 100644
  [[package]]
  name = "mach2"
  version = "0.6.0"
-@@ -2022,6 +2052,33 @@ dependencies = [
+@@ -2023,6 +2053,34 @@ dependencies = [
   "zbus",
  ]
  
 +[[package]]
 +name = "mystify-android"
-+version = "0.9.6"
++version = "0.9.7"
 +dependencies = [
 + "base64 0.22.1",
 + "flate2",
@@ -90,6 +90,7 @@ index 980bb3a..0f713aa 100644
 + "image",
 + "jni-sys 0.4.1",
 + "libc",
++ "log",
 + "mystify-core",
 + "mystify-player",
 + "protobuf",
@@ -109,8 +110,8 @@ index 980bb3a..0f713aa 100644
 +
  [[package]]
  name = "mystify-audio"
- version = "0.9.6"
-@@ -3015,6 +3072,62 @@ dependencies = [
+ version = "0.9.7"
+@@ -3016,6 +3074,62 @@ dependencies = [
   "memchr",
  ]
  
@@ -173,7 +174,7 @@ index 980bb3a..0f713aa 100644
  [[package]]
  name = "quote"
  version = "1.0.47"
-@@ -3043,7 +3156,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3044,7 +3158,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41"
  dependencies = [
   "rand_chacha",
@@ -193,7 +194,7 @@ index 980bb3a..0f713aa 100644
  ]
  
  [[package]]
-@@ -3053,7 +3177,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3054,7 +3179,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb"
  dependencies = [
   "ppv-lite86",
@@ -202,7 +203,7 @@ index 980bb3a..0f713aa 100644
  ]
  
  [[package]]
-@@ -3065,6 +3189,21 @@ dependencies = [
+@@ -3066,6 +3191,21 @@ dependencies = [
   "getrandom 0.3.4",
  ]
  
@@ -224,7 +225,7 @@ index 980bb3a..0f713aa 100644
  [[package]]
  name = "range-alloc"
  version = "0.1.5"
-@@ -3217,6 +3356,8 @@ dependencies = [
+@@ -3218,6 +3358,8 @@ dependencies = [
   "native-tls",
   "percent-encoding",
   "pin-project-lite",
@@ -233,7 +234,7 @@ index 980bb3a..0f713aa 100644
   "rustls-pki-types",
   "serde",
   "serde_json",
-@@ -3224,6 +3365,7 @@ dependencies = [
+@@ -3225,6 +3367,7 @@ dependencies = [
   "sync_wrapper",
   "tokio",
   "tokio-native-tls",
@@ -241,7 +242,7 @@ index 980bb3a..0f713aa 100644
   "tower",
   "tower-http",
   "tower-service",
-@@ -3231,6 +3373,7 @@ dependencies = [
+@@ -3232,6 +3375,7 @@ dependencies = [
   "wasm-bindgen",
   "wasm-bindgen-futures",
   "web-sys",
@@ -249,7 +250,7 @@ index 980bb3a..0f713aa 100644
  ]
  
  [[package]]
-@@ -3376,6 +3519,7 @@ version = "1.16.0"
+@@ -3377,6 +3521,7 @@ version = "1.16.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb"
  dependencies = [
@@ -257,7 +258,7 @@ index 980bb3a..0f713aa 100644
   "zeroize",
  ]
  
-@@ -3547,7 +3691,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3548,7 +3693,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8"
  dependencies = [
   "cfg-if",
@@ -266,7 +267,7 @@ index 980bb3a..0f713aa 100644
   "digest",
  ]
  
-@@ -4297,7 +4441,7 @@ dependencies = [
+@@ -4298,7 +4443,7 @@ dependencies = [
   "http",
   "httparse",
   "log",
@@ -275,7 +276,7 @@ index 980bb3a..0f713aa 100644
   "sha1",
   "thiserror 2.0.21",
   "utf-8",
-@@ -4627,6 +4771,15 @@ dependencies = [
+@@ -4628,6 +4773,15 @@ dependencies = [
   "wasm-bindgen",
  ]
  
@@ -292,7 +293,7 @@ index 980bb3a..0f713aa 100644
  name = "wgpu"
  version = "30.0.2"
 diff --git a/Cargo.toml b/Cargo.toml
-index f2344f4..35a2fc4 100644
+index 6367b8f..808c60d 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -6,6 +6,15 @@ members = [
@@ -323,33 +324,33 @@ index f2344f4..35a2fc4 100644
  [profile.release]
 diff --git a/LIVING_NOTES.json b/LIVING_NOTES.json
 new file mode 100644
-index 0000000..37895cc
+index 0000000..ea3d6b8
 --- /dev/null
 +++ b/LIVING_NOTES.json
 @@ -0,0 +1,18 @@
 +{
 +  "pt": [
-+    "As cores atrás da letra trocam com calma, em 5 segundos. A velocidade se ajusta em Configurações, Áudio, Letras Vivas.",
-+    "Baseado no Mystify 0.9.6: usa menos placa de vídeo e memória, e tem ajuste de tom da música.",
-+    "Aparelhos: a música que você escolhe toca no aparelho que já está tocando, e a troca funciona na primeira vez.",
-+    "Celular: menus embaixo e inteiros, arrastar para trocar de música, curtir pela notificação e economia nos dados móveis.",
-+    "Celular: a música continua quando você fecha o app, e os botões de volume mudam o som do outro aparelho.",
-+    "As traduções ficam guardadas: aparecem na hora e funcionam sem internet."
++    "Letra com profundidade: o verso cantado fica na frente, os outros recuam, e cada palavra se move conforme a voz.",
++    "A passagem entre os versos ficou mais suave e chega um pouco antes da voz. A intensidade se ajusta em Configurações, Áudio, Letras Vivas.",
++    "As cores de fundo reagem ao mouse, ao toque e à inclinação do celular, e aparecem também no player grande.",
++    "Celular: widget na tela inicial e letra em tela cheia com o aparelho deitado.",
++    "O crossfade de 6 segundos agora vem ligado. Para mudar, vá em Configurações, Áudio, Reprodução.",
++    "A atualização vai direto para a última versão. Baseado no Mystify 0.9.7."
 +  ],
 +  "en": [
-+    "The colors behind lyrics change calmly, in 5 seconds. Choose the speed in Settings, Audio, Living lyrics.",
-+    "Based on Mystify 0.9.6: less work for the graphics card, less memory, and a pitch control.",
-+    "Devices: a song you choose plays on the device that is already playing, and switching works the first time.",
-+    "Phones: whole menus at the bottom, swipe to change songs, like from the notification, and less mobile data.",
-+    "Phones: music goes on when you close the app, and the volume keys control the other device.",
-+    "Translations are kept, so they show at once and work offline."
++    "Lyrics with depth: the sung line is in front, the others step back, and every word moves with the voice.",
++    "Lines glide into each other and arrive just before the voice. Choose how much moves in Settings, Audio, Living lyrics.",
++    "The colors react to the pointer, to touch and to how the phone is tilted, and are behind the big player as well.",
++    "Phones: a widget for the home screen, and lyrics on the whole screen when the phone lies on its side.",
++    "Songs now fade into each other for 6 seconds. Change that in Settings, Audio, Playback.",
++    "Updates go straight to the last version. Based on Mystify 0.9.7."
 +  ]
 +}
 diff --git a/README.md b/README.md
-index b896e8a..fb24121 100644
+index a0d3e67..ce38f3d 100644
 --- a/README.md
 +++ b/README.md
-@@ -21,6 +21,30 @@
+@@ -21,6 +21,31 @@
    <img src="docs/images/home.webp" alt="Mystify Home page in Liquid Glass layout">
  </p>
  
@@ -361,7 +362,8 @@ index b896e8a..fb24121 100644
 +What this fork adds. All of it is optional: **Settings > Audio > Living lyrics** has one switch that brings back the official lyrics, and one for each part.
 +
 +- **Moving colors** from the cover or the video, with the dark of the app between them. They pulse with the bass, take more room while nobody sings and spread into the next song.
-+- **Focus on the sung line:** the others are blurred until you scroll.
++- **Depth:** the sung line is in front, and the others are smaller, fainter and blurred until you scroll. Words come forward with the voice, and the next line glides in just before it is sung.
++- **Colors that react** to the pointer, to touch and to how a phone is tilted, also behind the big player.
 +- **Translation below each line**, in the language of the app, where the Musixmatch community wrote one. The title, artist, length and Spotify ID of the song are sent there. This access is unofficial and may stop working.
 +- **The song next to the lyrics**, with its video behind the panel.
 +- **The same colors in the mini player.**
@@ -369,7 +371,7 @@ index b896e8a..fb24121 100644
 +## Updates and Android
 +
 +- **Updates:** an icon tells when there is a version of Mystify that living lyrics were adapted to, or a new version of living lyrics. It explains what is new and asks before it installs anything. The app reads the [list of versions](https://github.com/ryuudevoper/mystify-letras-vivas/blob/main/versoes.json) for this. It can be turned off under **Settings > System > Updates**.
-+- **Android:** the same app with a layout of its own for telephones, controls in the notifications and music that goes on in the background. See [docs/android.md](docs/android.md) to build it.
++- **Android:** the same app with a layout of its own for telephones, controls in the notifications and music that goes on in the background, a widget for the home screen and lyrics on the whole screen when the phone lies on its side. See [docs/android.md](docs/android.md) to build it.
 +- **Devices:** a song chosen while another device plays starts on that one, moving playback is asked for again until the device takes it up, and media keys and notifications control what plays.
 +- **Portuguese:** the texts that were still in English are translated.
 +
@@ -382,15 +384,16 @@ index b896e8a..fb24121 100644
  Mystify is an independent desktop client for your Spotify library and local music collection, written from the ground up in Rust. Instead of wrapping a web browser in Electron or Chromium, Mystify draws its interface directly on the GPU using a custom `wgpu` UI toolkit (`rust-glass`). That keeps startup quick, scrolling responsive, and memory and VRAM usage low — even while you leave it open all day alongside games or heavy creative apps.
 diff --git a/android/.gitignore b/android/.gitignore
 new file mode 100644
-index 0000000..dbfaa24
+index 0000000..c521918
 --- /dev/null
 +++ b/android/.gitignore
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,6 @@
 +.gradle/
 +build/
 +app/build/
 +local.properties
 +app/src/main/jniLibs/
++.kotlin/
 diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
 new file mode 100644
 index 0000000..e6562ec
@@ -452,10 +455,10 @@ index 0000000..e6562ec
 +}
 diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
 new file mode 100644
-index 0000000..1258ea8
+index 0000000..8dc1377
 --- /dev/null
 +++ b/android/app/src/main/AndroidManifest.xml
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,57 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 +    <uses-permission android:name="android.permission.INTERNET" />
@@ -500,14 +503,25 @@ index 0000000..1258ea8
 +            android:exported="false"
 +            android:foregroundServiceType="mediaPlayback" />
 +        <receiver android:name=".InstallReceiver" android:exported="false" />
++        <receiver
++            android:name=".PlayerWidget"
++            android:exported="false"
++            android:label="@string/widget_name">
++            <intent-filter>
++                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
++            </intent-filter>
++            <meta-data
++                android:name="android.appwidget.provider"
++                android:resource="@xml/player_widget" />
++        </receiver>
 +    </application>
 +</manifest>
 diff --git a/android/app/src/main/java/vip/nyxz/mystify/Bridge.kt b/android/app/src/main/java/vip/nyxz/mystify/Bridge.kt
 new file mode 100644
-index 0000000..4e649ce
+index 0000000..f06c3cc
 --- /dev/null
 +++ b/android/app/src/main/java/vip/nyxz/mystify/Bridge.kt
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,72 @@
 +package vip.nyxz.mystify
 +
 +import android.content.Intent
@@ -528,6 +542,10 @@ index 0000000..4e649ce
 +
 +    @JvmStatic
 +    private external fun tell(message: String)
++
++    /** How the phone is tilted, which comes too often for a message each time. */
++    @JvmStatic
++    external fun tilt(x: Float, y: Float)
 +
 +    private val main = Handler(Looper.getMainLooper())
 +    var activity: MainActivity? = null
@@ -606,10 +624,10 @@ index 0000000..a6abc9b
 +}
 diff --git a/android/app/src/main/java/vip/nyxz/mystify/MainActivity.kt b/android/app/src/main/java/vip/nyxz/mystify/MainActivity.kt
 new file mode 100644
-index 0000000..f1dd104
+index 0000000..093acb5
 --- /dev/null
 +++ b/android/app/src/main/java/vip/nyxz/mystify/MainActivity.kt
-@@ -0,0 +1,262 @@
+@@ -0,0 +1,374 @@
 +package vip.nyxz.mystify
 +
 +import android.Manifest
@@ -619,8 +637,13 @@ index 0000000..f1dd104
 +import android.content.ClipboardManager
 +import android.content.Context
 +import android.content.Intent
++import android.content.pm.ActivityInfo
 +import android.content.pm.PackageInstaller
 +import android.content.pm.PackageManager
++import android.hardware.Sensor
++import android.hardware.SensorEvent
++import android.hardware.SensorEventListener
++import android.hardware.SensorManager
 +import android.net.ConnectivityManager
 +import android.net.Network
 +import android.net.NetworkCapabilities
@@ -631,9 +654,13 @@ index 0000000..f1dd104
 +import android.system.Os
 +import android.text.InputType
 +import android.view.KeyEvent
++import android.view.OrientationEventListener
++import android.view.Surface
 +import android.view.View
 +import android.view.ViewGroup
 +import android.view.WindowInsets
++import android.view.WindowInsetsController
++import android.view.WindowManager
 +import android.view.inputmethod.BaseInputConnection
 +import android.view.inputmethod.EditorInfo
 +import android.view.inputmethod.InputConnection
@@ -678,6 +705,7 @@ index 0000000..f1dd104
 +        }
 +        Bridge.listen()
 +        watchNetwork()
++        playIfAsked(intent)
 +        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
 +            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
 +        }
@@ -707,9 +735,100 @@ index 0000000..f1dd104
 +        })
 +    }
 +
++    /** Lets the phone turn the screen again, once it has been held upright. */
++    private val upright by lazy {
++        object : OrientationEventListener(this) {
++            override fun onOrientationChanged(angle: Int) {
++                if (angle != ORIENTATION_UNKNOWN && (angle < 25 || angle > 335)) {
++                    disable()
++                    requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
++                }
++            }
++        }
++    }
++
++    /**
++     * Turns the screen on its side, or back. Lying on a table, a phone does not know how it is held and
++     * would stay as it is, so it is told.
++     */
++    private fun rotate(side: Boolean) {
++        upright.disable()
++        if (side) {
++            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
++        } else {
++            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
++            upright.enable()
++        }
++    }
++
++    /** Hides the bars of Android. They come back for a moment with a swipe from the edge. */
++    @Suppress("DEPRECATION")
++    private fun whole(on: Boolean) {
++        if (Build.VERSION.SDK_INT >= 30) {
++            val bars = window.insetsController ?: return
++            bars.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
++            if (on) bars.hide(WindowInsets.Type.systemBars()) else bars.show(WindowInsets.Type.systemBars())
++        } else {
++            val hidden = View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
++            val always = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
++            window.decorView.systemUiVisibility = if (on) always or hidden else always
++        }
++    }
++
++    /** Play was pressed on the home screen while there was no player. */
++    private fun playIfAsked(from: Intent?) {
++        if (from?.getBooleanExtra("play", false) != true) return
++        from.removeExtra("play")
++        Bridge.send("resume")
++    }
++
++    override fun onNewIntent(intent: Intent) {
++        super.onNewIntent(intent)
++        setIntent(intent)
++        playIfAsked(intent)
++    }
++
++    /** Tells the program how the phone is tilted, next to how it was held over the last seconds. */
++    private val tilt = object : SensorEventListener {
++        private var rest: FloatArray? = null
++
++        override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) = Unit
++
++        @Suppress("DEPRECATION")
++        override fun onSensorChanged(e: SensorEvent) {
++            val (x, y) = when (windowManager.defaultDisplay.rotation) {
++                Surface.ROTATION_90 -> -e.values[1] to e.values[0]
++                Surface.ROTATION_180 -> -e.values[0] to -e.values[1]
++                Surface.ROTATION_270 -> e.values[1] to -e.values[0]
++                else -> e.values[0] to e.values[1]
++            }
++            val usual = rest ?: floatArrayOf(x, y).also { rest = it }
++            usual[0] += (x - usual[0]) * 0.008f
++            usual[1] += (y - usual[1]) * 0.008f
++            Bridge.tilt((usual[0] - x) / 4.5f, (y - usual[1]) / 4.5f)
++        }
++
++        fun forget() {
++            rest = null
++            Bridge.tilt(0f, 0f)
++        }
++    }
++    private var tilting = false
++
++    private fun watchTilt(on: Boolean) {
++        val sensors = getSystemService(SensorManager::class.java) ?: return
++        sensors.unregisterListener(tilt)
++        if (on && seen) {
++            sensors.getDefaultSensor(Sensor.TYPE_GRAVITY)?.let { sensors.registerListener(tilt, it, SensorManager.SENSOR_DELAY_GAME) }
++        } else {
++            tilt.forget()
++        }
++    }
++
 +    override fun onStart() {
 +        super.onStart()
 +        seen = true
++        if (tilting) watchTilt(true)
 +    }
 +
 +    override fun onResume() {
@@ -721,6 +840,7 @@ index 0000000..f1dd104
 +
 +    override fun onStop() {
 +        seen = false
++        if (tilting) watchTilt(false)
 +        super.onStop()
 +    }
 +
@@ -740,13 +860,13 @@ index 0000000..f1dd104
 +
 +    @Suppress("DEPRECATION")
 +    private fun tellInsets(insets: WindowInsets) {
-+        val (top, bottom, keyboard) = if (Build.VERSION.SDK_INT >= 30) {
++        val all = if (Build.VERSION.SDK_INT >= 30) {
 +            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-+            Triple(bars.top, bars.bottom, insets.getInsets(WindowInsets.Type.ime()).bottom)
++            listOf(bars.top, bars.bottom, insets.getInsets(WindowInsets.Type.ime()).bottom, bars.left, bars.right)
 +        } else {
-+            Triple(insets.systemWindowInsetTop, insets.stableInsetBottom, insets.systemWindowInsetBottom)
++            listOf(insets.systemWindowInsetTop, insets.stableInsetBottom, insets.systemWindowInsetBottom, insets.systemWindowInsetLeft, insets.systemWindowInsetRight)
 +        }
-+        Bridge.send("insets", JSONArray(listOf(top, bottom, keyboard)))
++        Bridge.send("insets", JSONArray(all))
 +    }
 +
 +    fun handle(m: JSONObject) {
@@ -756,6 +876,16 @@ index 0000000..f1dd104
 +            m.has("paste") -> clipboard().primaryClip?.getItemAt(0)?.coerceToText(this)?.let { Bridge.send("pasted", it.toString()) }
 +            m.has("open") -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(m.getString("open"))))
 +            m.has("share") -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, m.getString("share")), null))
++            m.has("rotate") -> rotate(m.getBoolean("rotate"))
++            m.has("needs") -> {
++                val needs = m.getJSONObject("needs")
++                whole(needs.getBoolean("whole"))
++                if (needs.getBoolean("awake")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
++                if (needs.getBoolean("tilt") != tilting) {
++                    tilting = !tilting
++                    watchTilt(tilting)
++                }
++            }
 +            m.has("leave") -> moveTaskToBack(true)
 +            m.has("music") -> if (checkSelfPermission(MUSIC) == PackageManager.PERMISSION_GRANTED) Bridge.send("music") else requestPermissions(arrayOf(MUSIC), 2)
 +            m.has("install") -> install(File(m.getString("install")))
@@ -874,10 +1004,10 @@ index 0000000..f1dd104
 +}
 diff --git a/android/app/src/main/java/vip/nyxz/mystify/PlayerService.kt b/android/app/src/main/java/vip/nyxz/mystify/PlayerService.kt
 new file mode 100644
-index 0000000..1ecdd88
+index 0000000..c21e510
 --- /dev/null
 +++ b/android/app/src/main/java/vip/nyxz/mystify/PlayerService.kt
-@@ -0,0 +1,233 @@
+@@ -0,0 +1,236 @@
 +package vip.nyxz.mystify
 +
 +import android.app.Notification
@@ -1002,6 +1132,8 @@ index 0000000..1ecdd88
 +        getSystemService(AudioManager::class.java).abandonAudioFocusRequest(focus)
 +        if (awake.isHeld) awake.release()
 +        session.release()
++        // Its buttons start the app from here on.
++        PlayerWidget.refresh(applicationContext)
 +        super.onDestroy()
 +    }
 +
@@ -1091,6 +1223,7 @@ index 0000000..1ecdd88
 +            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2))
 +            .build()
 +        startForeground(NOTE, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
++        PlayerWidget.show(applicationContext, s, picture)
 +    }
 +
 +    private fun fetch(url: String) {
@@ -1109,6 +1242,170 @@ index 0000000..1ecdd88
 +                }
 +            }
 +        }.start()
++    }
++}
+diff --git a/android/app/src/main/java/vip/nyxz/mystify/PlayerWidget.kt b/android/app/src/main/java/vip/nyxz/mystify/PlayerWidget.kt
+new file mode 100644
+index 0000000..092f166
+--- /dev/null
++++ b/android/app/src/main/java/vip/nyxz/mystify/PlayerWidget.kt
+@@ -0,0 +1,158 @@
++package vip.nyxz.mystify
++
++import android.app.PendingIntent
++import android.appwidget.AppWidgetManager
++import android.appwidget.AppWidgetProvider
++import android.content.ComponentName
++import android.content.Context
++import android.content.Intent
++import android.graphics.Bitmap
++import android.graphics.BitmapFactory
++import android.graphics.BitmapShader
++import android.graphics.Canvas
++import android.graphics.Color
++import android.graphics.Paint
++import android.graphics.RectF
++import android.graphics.Shader
++import android.os.Build
++import android.os.Bundle
++import android.util.SizeF
++import android.view.View
++import android.widget.RemoteViews
++import org.json.JSONObject
++import java.io.File
++
++/** The song and its controls on the home screen, in the layout that fits the size it is given. */
++class PlayerWidget : AppWidgetProvider() {
++    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
++        for (id in ids) manager.updateAppWidget(id, views(context, manager.getAppWidgetOptions(id)))
++    }
++
++    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
++        manager.updateAppWidget(id, views(context, options))
++    }
++
++    companion object {
++        private const val SIDE = 360
++        private var drawn: Pair<String, Bitmap>? = null
++
++        private fun song(context: Context) = File(context.filesDir, "widget.json")
++        private fun cover(context: Context) = File(context.filesDir, "widget.jpg")
++
++        /** Shows what plays now, and keeps it for when the app is gone. */
++        fun show(context: Context, song: JSONObject, picture: Bitmap?) {
++            Thread {
++                try {
++                    synchronized(this) {
++                        song(context).writeText(song.toString())
++                        val art = song.optString("art")
++                        if (picture != null && drawn?.first != art) {
++                            cover(context).outputStream().use { picture.compress(Bitmap.CompressFormat.JPEG, 90, it) }
++                            drawn = art to rounded(picture)
++                        }
++                    }
++                    refresh(context)
++                } catch (e: Exception) {
++                    android.util.Log.w("Mystify", "the widget could not be drawn", e)
++                }
++            }.start()
++        }
++
++        fun refresh(context: Context) {
++            val manager = AppWidgetManager.getInstance(context) ?: return
++            for (id in manager.getAppWidgetIds(ComponentName(context, PlayerWidget::class.java))) {
++                manager.updateAppWidget(id, views(context, manager.getAppWidgetOptions(id)))
++            }
++        }
++
++        private fun rounded(from: Bitmap): Bitmap {
++            val size = minOf(from.width, from.height)
++            val square = Bitmap.createBitmap(from, (from.width - size) / 2, (from.height - size) / 2, size, size)
++            val small = Bitmap.createScaledBitmap(square, SIDE, SIDE, true)
++            val out = Bitmap.createBitmap(SIDE, SIDE, Bitmap.Config.ARGB_8888)
++            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = BitmapShader(small, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
++            Canvas(out).drawRoundRect(RectF(0f, 0f, SIDE.toFloat(), SIDE.toFloat()), SIDE * 0.09f, SIDE * 0.09f, paint)
++            return out
++        }
++
++        /** The color of the cover, dark enough for white words. */
++        private fun ground(picture: Bitmap?): Int {
++            val tiny = Bitmap.createScaledBitmap(picture ?: return 0xFF1C1C1E.toInt(), 8, 8, true)
++            var best = 0f
++            val hsv = FloatArray(3)
++            var color = floatArrayOf(0f, 0f, 0.14f)
++            for (y in 1 until 7) for (x in 1 until 7) {
++                Color.colorToHSV(tiny.getPixel(x, y), hsv)
++                val strength = hsv[1] * (0.3f + hsv[2])
++                if (strength > best) {
++                    best = strength
++                    color = hsv.clone()
++                }
++            }
++            return Color.HSVToColor(floatArrayOf(color[0], (color[1] * 0.85f).coerceAtMost(0.75f), color[2].coerceIn(0.18f, 0.34f)))
++        }
++
++        private fun views(context: Context, options: Bundle): RemoteViews {
++            val file = song(context)
++            val song = try { JSONObject(file.readText()) } catch (e: Exception) { JSONObject() }
++            val picture = synchronized(this) {
++                drawn?.second ?: BitmapFactory.decodeFile(cover(context).path)?.let(::rounded)?.also { drawn = song.optString("art") to it }
++            }
++            val color = ground(picture)
++            fun make(layout: Int) = fill(context, layout, song, picture, color)
++            if (Build.VERSION.SDK_INT >= 31) {
++                // The launcher picks the largest one that fits, also while it is being resized.
++                return RemoteViews(
++                    mapOf(
++                        SizeF(48f, 48f) to make(R.layout.widget_small),
++                        SizeF(220f, 48f) to make(R.layout.widget_wide),
++                        SizeF(380f, 48f) to make(R.layout.widget_wider),
++                        SizeF(240f, 92f) to make(R.layout.widget_stacked),
++                        SizeF(180f, 180f) to make(R.layout.widget_large),
++                    )
++                )
++            }
++            val w = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
++            val h = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 60)
++            return make(
++                when {
++                    w >= 180 && h >= 180 -> R.layout.widget_large
++                    w >= 240 && h >= 92 -> R.layout.widget_stacked
++                    w >= 380 -> R.layout.widget_wider
++                    w >= 220 -> R.layout.widget_wide
++                    else -> R.layout.widget_small
++                }
++            )
++        }
++
++        private fun fill(context: Context, layout: Int, song: JSONObject, picture: Bitmap?, color: Int): RemoteViews {
++            val running = PlayerService.running != null
++            val playing = running && song.optBoolean("playing")
++            val liked = song.optBoolean("liked")
++            val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
++            // Without a player, the app has to start before it can play.
++            fun press(control: String): PendingIntent = if (running) {
++                PendingIntent.getForegroundService(context, control.hashCode(), Intent(context, PlayerService::class.java).putExtra("control", control), PendingIntent.FLAG_IMMUTABLE)
++            } else {
++                PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java).setAction("play").putExtra("play", true), PendingIntent.FLAG_IMMUTABLE)
++            }
++            return RemoteViews(context.packageName, layout).apply {
++                setInt(R.id.back, "setColorFilter", color)
++                if (picture != null) setImageViewBitmap(R.id.cover, picture) else setImageViewResource(R.id.cover, R.drawable.icon)
++                setOnClickPendingIntent(android.R.id.background, open)
++                setImageViewResource(R.id.toggle, if (playing) R.drawable.ic_pause else R.drawable.ic_play)
++                setOnClickPendingIntent(R.id.toggle, press(if (playing) "pause" else "play"))
++                if (layout == R.layout.widget_small) return@apply
++                setTextViewText(R.id.title, song.optString("title").ifEmpty { context.getString(R.string.widget_empty) })
++                setTextViewText(R.id.artist, song.optString("artist").ifEmpty { context.getString(R.string.widget_open) })
++                setOnClickPendingIntent(R.id.previous, press("previous"))
++                setOnClickPendingIntent(R.id.next, press("next"))
++                if (layout == R.layout.widget_wide) return@apply
++                // Only the app itself can change the Liked Songs.
++                setViewVisibility(R.id.like, if (running && !Bridge.alone) View.VISIBLE else View.GONE)
++                setImageViewResource(R.id.like, if (liked) R.drawable.ic_heart else R.drawable.ic_heart_outline)
++                setOnClickPendingIntent(R.id.like, press("like"))
++            }
++        }
 +    }
 +}
 diff --git a/android/app/src/main/java/vip/nyxz/mystify/RestartActivity.kt b/android/app/src/main/java/vip/nyxz/mystify/RestartActivity.kt
@@ -1155,6 +1452,16 @@ index 0000000..a743c24
 +<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
 +    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.9" android:strokeLineJoin="round" android:pathData="M12,21L10.6,19.7C5.6,15.2 2.3,12.2 2.3,8.5C2.3,5.5 4.6,3.2 7.6,3.2C9.3,3.2 10.9,4 12,5.3C13.1,4 14.7,3.2 16.4,3.2C19.4,3.2 21.7,5.5 21.7,8.5C21.7,12.2 18.4,15.2 13.4,19.7Z" />
 +</vector>
+diff --git a/android/app/src/main/res/drawable/ic_next.xml b/android/app/src/main/res/drawable/ic_next.xml
+new file mode 100644
+index 0000000..78a25c8
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_next.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
++    <path android:fillColor="#FFFFFFFF" android:pathData="M6,5.4C6,4.7 6.8,4.2 7.4,4.7L15.5,11V5.5H18V18.5H15.5V13L7.4,19.3C6.8,19.8 6,19.3 6,18.6Z" />
++</vector>
 diff --git a/android/app/src/main/res/drawable/ic_note.xml b/android/app/src/main/res/drawable/ic_note.xml
 new file mode 100644
 index 0000000..80842cf
@@ -1163,6 +1470,36 @@ index 0000000..80842cf
 @@ -0,0 +1,3 @@
 +<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
 +    <path android:fillColor="#ffffff" android:pathData="M9,4l11,-2v13.5a3,3 0,1 1,-2 -2.8V7L11,8.3V18a3,3 0,1 1,-2 -2.8z" />
++</vector>
+diff --git a/android/app/src/main/res/drawable/ic_pause.xml b/android/app/src/main/res/drawable/ic_pause.xml
+new file mode 100644
+index 0000000..30149ec
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_pause.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
++    <path android:fillColor="#FFFFFFFF" android:pathData="M7,4.5H10C10.3,4.5 10.5,4.7 10.5,5V19C10.5,19.3 10.3,19.5 10,19.5H7C6.7,19.5 6.5,19.3 6.5,19V5C6.5,4.7 6.7,4.5 7,4.5ZM14,4.5H17C17.3,4.5 17.5,4.7 17.5,5V19C17.5,19.3 17.3,19.5 17,19.5H14C13.7,19.5 13.5,19.3 13.5,19V5C13.5,4.7 13.7,4.5 14,4.5Z" />
++</vector>
+diff --git a/android/app/src/main/res/drawable/ic_play.xml b/android/app/src/main/res/drawable/ic_play.xml
+new file mode 100644
+index 0000000..fcdaaac
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_play.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
++    <path android:fillColor="#FFFFFFFF" android:pathData="M8,5.2C8,4.4 8.9,3.9 9.6,4.3L19.4,11C20,11.4 20,12.6 19.4,13L9.6,19.7C8.9,20.1 8,19.6 8,18.8Z" />
++</vector>
+diff --git a/android/app/src/main/res/drawable/ic_previous.xml b/android/app/src/main/res/drawable/ic_previous.xml
+new file mode 100644
+index 0000000..dbcb9a2
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_previous.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
++    <path android:fillColor="#FFFFFFFF" android:pathData="M18,5.4C18,4.7 17.2,4.2 16.6,4.7L8.5,11V5.5H6V18.5H8.5V13L16.6,19.3C17.2,19.8 18,19.3 18,18.6Z" />
 +</vector>
 diff --git a/android/app/src/main/res/drawable/icon.png b/android/app/src/main/res/drawable/icon.png
 new file mode 100644
@@ -1697,6 +2034,510 @@ WuI34EKve?(0000<MNUMnLSTY9_@Rsd
 literal 0
 HcmV?d00001
 
+diff --git a/android/app/src/main/res/drawable/widget_back.xml b/android/app/src/main/res/drawable/widget_back.xml
+new file mode 100644
+index 0000000..455719b
+--- /dev/null
++++ b/android/app/src/main/res/drawable/widget_back.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#FFFFFFFF" /><corners android:radius="@dimen/widget_radius" /></shape>
+diff --git a/android/app/src/main/res/drawable/widget_dark.xml b/android/app/src/main/res/drawable/widget_dark.xml
+new file mode 100644
+index 0000000..bc6edd5
+--- /dev/null
++++ b/android/app/src/main/res/drawable/widget_dark.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF"><item><shape android:shape="oval"><solid android:color="#99000000" /></shape></item></ripple>
+diff --git a/android/app/src/main/res/drawable/widget_press.xml b/android/app/src/main/res/drawable/widget_press.xml
+new file mode 100644
+index 0000000..b1c15a2
+--- /dev/null
++++ b/android/app/src/main/res/drawable/widget_press.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF"><item android:id="@android:id/mask"><shape android:shape="oval"><solid android:color="#FFFFFFFF" /></shape></item></ripple>
+diff --git a/android/app/src/main/res/layout/widget_large.xml b/android/app/src/main/res/layout/widget_large.xml
+new file mode 100644
+index 0000000..f3850aa
+--- /dev/null
++++ b/android/app/src/main/res/layout/widget_large.xml
+@@ -0,0 +1,95 @@
++<?xml version="1.0" encoding="utf-8"?>
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@android:id/background"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent">
++    <ImageView
++        android:id="@+id/back"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:importantForAccessibility="no"
++        android:scaleType="fitXY"
++        android:src="@drawable/widget_back" />
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:gravity="center_horizontal"
++        android:orientation="vertical"
++        android:padding="12dp">
++        <ImageView
++            android:id="@+id/cover"
++            android:layout_width="match_parent"
++            android:layout_height="0dp"
++            android:adjustViewBounds="true"
++            android:contentDescription="@string/widget_cover"
++            android:scaleType="fitCenter"
++            android:layout_weight="1" />
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:layout_marginTop="8dp"
++            android:orientation="vertical">
++            <TextView
++                android:id="@+id/title"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#FFFFFFFF"
++                android:textSize="16sp"
++                android:textStyle="bold"
++                android:gravity="center_horizontal" />
++            <TextView
++                android:id="@+id/artist"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#CCFFFFFF"
++                android:textSize="13sp"
++                android:gravity="center_horizontal" />
++        </LinearLayout>
++        <LinearLayout
++            android:layout_width="wrap_content"
++            android:layout_height="wrap_content"
++            android:gravity="center"
++            android:orientation="horizontal">
++        <ImageButton
++            android:id="@+id/previous"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_previous"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_previous" />
++        <ImageButton
++            android:id="@+id/toggle"
++            android:layout_width="46dp"
++            android:layout_height="46dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_play"
++            android:padding="9dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_play" />
++        <ImageButton
++            android:id="@+id/next"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_next"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_next" />
++        <ImageButton
++            android:id="@+id/like"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_like"
++            android:padding="11dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_heart_outline" />
++        </LinearLayout>
++    </LinearLayout>
++</FrameLayout>
+diff --git a/android/app/src/main/res/layout/widget_small.xml b/android/app/src/main/res/layout/widget_small.xml
+new file mode 100644
+index 0000000..2f76a69
+--- /dev/null
++++ b/android/app/src/main/res/layout/widget_small.xml
+@@ -0,0 +1,35 @@
++<?xml version="1.0" encoding="utf-8"?>
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@android:id/background"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent">
++    <ImageView
++        android:id="@+id/back"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:importantForAccessibility="no"
++        android:scaleType="fitXY"
++        android:src="@drawable/widget_back" />
++    <FrameLayout
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:padding="6dp">
++        <ImageView
++            android:id="@+id/cover"
++            android:layout_width="match_parent"
++            android:layout_height="match_parent"
++            android:adjustViewBounds="true"
++            android:contentDescription="@string/widget_cover"
++            android:scaleType="fitCenter" />
++        <ImageButton
++            android:id="@+id/toggle"
++            android:layout_width="44dp"
++            android:layout_height="44dp"
++            android:background="@drawable/widget_dark"
++            android:contentDescription="@string/widget_play"
++            android:padding="11dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_play"
++            android:layout_gravity="center" />
++    </FrameLayout>
++</FrameLayout>
+diff --git a/android/app/src/main/res/layout/widget_stacked.xml b/android/app/src/main/res/layout/widget_stacked.xml
+new file mode 100644
+index 0000000..7774b2b
+--- /dev/null
++++ b/android/app/src/main/res/layout/widget_stacked.xml
+@@ -0,0 +1,95 @@
++<?xml version="1.0" encoding="utf-8"?>
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@android:id/background"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent">
++    <ImageView
++        android:id="@+id/back"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:importantForAccessibility="no"
++        android:scaleType="fitXY"
++        android:src="@drawable/widget_back" />
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:gravity="center_vertical"
++        android:orientation="horizontal"
++        android:padding="10dp">
++        <ImageView
++            android:id="@+id/cover"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            android:adjustViewBounds="true"
++            android:contentDescription="@string/widget_cover"
++            android:scaleType="fitCenter"
++            android:maxWidth="120dp" />
++        <LinearLayout
++            android:layout_width="0dp"
++            android:layout_height="wrap_content"
++            android:layout_marginStart="14dp"
++            android:layout_weight="1"
++            android:orientation="vertical">
++            <TextView
++                android:id="@+id/title"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#FFFFFFFF"
++                android:textSize="16sp"
++                android:textStyle="bold" />
++            <TextView
++                android:id="@+id/artist"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#CCFFFFFF"
++                android:textSize="13sp" />
++            <LinearLayout
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:layout_marginStart="-10dp"
++                android:gravity="center_vertical"
++                android:orientation="horizontal">
++        <ImageButton
++            android:id="@+id/previous"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_previous"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_previous" />
++        <ImageButton
++            android:id="@+id/toggle"
++            android:layout_width="46dp"
++            android:layout_height="46dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_play"
++            android:padding="9dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_play" />
++        <ImageButton
++            android:id="@+id/next"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_next"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_next" />
++        <ImageButton
++            android:id="@+id/like"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_like"
++            android:padding="11dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_heart_outline" />
++            </LinearLayout>
++        </LinearLayout>
++    </LinearLayout>
++</FrameLayout>
+diff --git a/android/app/src/main/res/layout/widget_wide.xml b/android/app/src/main/res/layout/widget_wide.xml
+new file mode 100644
+index 0000000..029bf02
+--- /dev/null
++++ b/android/app/src/main/res/layout/widget_wide.xml
+@@ -0,0 +1,80 @@
++<?xml version="1.0" encoding="utf-8"?>
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@android:id/background"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent">
++    <ImageView
++        android:id="@+id/back"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:importantForAccessibility="no"
++        android:scaleType="fitXY"
++        android:src="@drawable/widget_back" />
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:gravity="center_vertical"
++        android:orientation="horizontal"
++        android:padding="8dp">
++        <ImageView
++            android:id="@+id/cover"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            android:adjustViewBounds="true"
++            android:contentDescription="@string/widget_cover"
++            android:scaleType="fitCenter"
++            android:maxWidth="84dp" />
++        <LinearLayout
++            android:layout_width="0dp"
++            android:layout_height="wrap_content"
++            android:layout_marginStart="10dp"
++            android:layout_marginEnd="4dp"
++            android:layout_weight="1"
++            android:orientation="vertical">
++            <TextView
++                android:id="@+id/title"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#FFFFFFFF"
++                android:textSize="14sp"
++                android:textStyle="bold" />
++            <TextView
++                android:id="@+id/artist"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#CCFFFFFF"
++                android:textSize="12sp" />
++        </LinearLayout>
++        <ImageButton
++            android:id="@+id/previous"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_previous"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_previous" />
++        <ImageButton
++            android:id="@+id/toggle"
++            android:layout_width="46dp"
++            android:layout_height="46dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_play"
++            android:padding="9dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_play" />
++        <ImageButton
++            android:id="@+id/next"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_next"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_next" />
++    </LinearLayout>
++</FrameLayout>
+diff --git a/android/app/src/main/res/layout/widget_wider.xml b/android/app/src/main/res/layout/widget_wider.xml
+new file mode 100644
+index 0000000..9558885
+--- /dev/null
++++ b/android/app/src/main/res/layout/widget_wider.xml
+@@ -0,0 +1,89 @@
++<?xml version="1.0" encoding="utf-8"?>
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@android:id/background"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent">
++    <ImageView
++        android:id="@+id/back"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:importantForAccessibility="no"
++        android:scaleType="fitXY"
++        android:src="@drawable/widget_back" />
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:gravity="center_vertical"
++        android:orientation="horizontal"
++        android:padding="8dp">
++        <ImageView
++            android:id="@+id/cover"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            android:adjustViewBounds="true"
++            android:contentDescription="@string/widget_cover"
++            android:scaleType="fitCenter"
++            android:maxWidth="84dp" />
++        <LinearLayout
++            android:layout_width="0dp"
++            android:layout_height="wrap_content"
++            android:layout_marginStart="10dp"
++            android:layout_marginEnd="4dp"
++            android:layout_weight="1"
++            android:orientation="vertical">
++            <TextView
++                android:id="@+id/title"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#FFFFFFFF"
++                android:textSize="14sp"
++                android:textStyle="bold" />
++            <TextView
++                android:id="@+id/artist"
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:ellipsize="end"
++                android:maxLines="1"
++                android:textColor="#CCFFFFFF"
++                android:textSize="12sp" />
++        </LinearLayout>
++        <ImageButton
++            android:id="@+id/previous"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_previous"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_previous" />
++        <ImageButton
++            android:id="@+id/toggle"
++            android:layout_width="46dp"
++            android:layout_height="46dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_play"
++            android:padding="9dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_play" />
++        <ImageButton
++            android:id="@+id/next"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_next"
++            android:padding="10dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_next" />
++        <ImageButton
++            android:id="@+id/like"
++            android:layout_width="42dp"
++            android:layout_height="42dp"
++            android:background="@drawable/widget_press"
++            android:contentDescription="@string/widget_like"
++            android:padding="11dp"
++            android:scaleType="fitCenter"
++            android:src="@drawable/ic_heart_outline" />
++    </LinearLayout>
++</FrameLayout>
+diff --git a/android/app/src/main/res/values-pt/strings.xml b/android/app/src/main/res/values-pt/strings.xml
+new file mode 100644
+index 0000000..a5a0d3f
+--- /dev/null
++++ b/android/app/src/main/res/values-pt/strings.xml
+@@ -0,0 +1,12 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="widget_name">Mystify</string>
++    <string name="widget_about">A música, com os controles</string>
++    <string name="widget_cover">Capa</string>
++    <string name="widget_play">Tocar ou pausar</string>
++    <string name="widget_next">Próxima</string>
++    <string name="widget_previous">Anterior</string>
++    <string name="widget_like">Curtir</string>
++    <string name="widget_empty">Nada tocando</string>
++    <string name="widget_open">Toque para abrir</string>
++</resources>
+diff --git a/android/app/src/main/res/values-v31/dimens.xml b/android/app/src/main/res/values-v31/dimens.xml
+new file mode 100644
+index 0000000..2fb0d1d
+--- /dev/null
++++ b/android/app/src/main/res/values-v31/dimens.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <dimen name="widget_radius">@android:dimen/system_app_widget_background_radius</dimen>
++</resources>
+diff --git a/android/app/src/main/res/values/dimens.xml b/android/app/src/main/res/values/dimens.xml
+new file mode 100644
+index 0000000..3ad46b5
+--- /dev/null
++++ b/android/app/src/main/res/values/dimens.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <dimen name="widget_radius">22dp</dimen>
++</resources>
+diff --git a/android/app/src/main/res/values/strings.xml b/android/app/src/main/res/values/strings.xml
+new file mode 100644
+index 0000000..7107df2
+--- /dev/null
++++ b/android/app/src/main/res/values/strings.xml
+@@ -0,0 +1,12 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="widget_name">Mystify</string>
++    <string name="widget_about">The song, with its controls</string>
++    <string name="widget_cover">Cover</string>
++    <string name="widget_play">Play or pause</string>
++    <string name="widget_next">Next</string>
++    <string name="widget_previous">Previous</string>
++    <string name="widget_like">Like</string>
++    <string name="widget_empty">Nothing playing</string>
++    <string name="widget_open">Tap to open</string>
++</resources>
 diff --git a/android/app/src/main/res/values/styles.xml b/android/app/src/main/res/values/styles.xml
 new file mode 100644
 index 0000000..1262c08
@@ -1723,6 +2564,27 @@ index 0000000..8568395
 +    <cloud-backup><exclude domain="root" path="." /></cloud-backup>
 +    <device-transfer><exclude domain="root" path="." /></device-transfer>
 +</data-extraction-rules>
+diff --git a/android/app/src/main/res/xml/player_widget.xml b/android/app/src/main/res/xml/player_widget.xml
+new file mode 100644
+index 0000000..3c3e319
+--- /dev/null
++++ b/android/app/src/main/res/xml/player_widget.xml
+@@ -0,0 +1,15 @@
++<?xml version="1.0" encoding="utf-8"?>
++<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
++    android:description="@string/widget_about"
++    android:initialLayout="@layout/widget_wide"
++    android:minWidth="250dp"
++    android:minHeight="50dp"
++    android:minResizeWidth="50dp"
++    android:minResizeHeight="50dp"
++    android:previewImage="@drawable/icon"
++    android:previewLayout="@layout/widget_wide"
++    android:resizeMode="horizontal|vertical"
++    android:targetCellWidth="4"
++    android:targetCellHeight="1"
++    android:updatePeriodMillis="0"
++    android:widgetCategory="home_screen" />
 diff --git a/android/build.gradle.kts b/android/build.gradle.kts
 new file mode 100644
 index 0000000..2e807f2
@@ -3040,10 +3902,10 @@ index 0000000..2527068
 +include(":app")
 diff --git a/crates/mystify-android/Cargo.toml b/crates/mystify-android/Cargo.toml
 new file mode 100644
-index 0000000..6b9927e
+index 0000000..96754be
 --- /dev/null
 +++ b/crates/mystify-android/Cargo.toml
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,49 @@
 +# The app of `crates/mystify` as a library that an Android activity loads. Both are built from
 +# the same sources, and only what they are linked with differs. See `docs/android.md`.
 +[package]
@@ -3065,6 +3927,7 @@ index 0000000..6b9927e
 +lab = ["mystify-player/lab"]
 +
 +[target.'cfg(target_os = "android")'.dependencies]
++log = "0.4"
 +rust-glass = { path = "../../vendor/rust-glass" }
 +mystify-core = { path = "../mystify-core" }
 +mystify-player = { path = "../mystify-player" }
@@ -3106,10 +3969,10 @@ index a75efa3..07afc8e 100644
  pub use eq::{EqShared, EQ_BANDS, EQ_FREQUENCIES, EQ_MAX_DB};
  pub use flac::decode_flac;
 diff --git a/crates/mystify-audio/src/spectrum.rs b/crates/mystify-audio/src/spectrum.rs
-index 5abd135..be76a40 100644
+index 5abd135..e3975a5 100644
 --- a/crates/mystify-audio/src/spectrum.rs
 +++ b/crates/mystify-audio/src/spectrum.rs
-@@ -91,10 +91,57 @@ impl Spectrum {
+@@ -91,10 +91,70 @@ impl Spectrum {
      }
  }
  
@@ -3118,8 +3981,15 @@ index 5abd135..be76a40 100644
 +pub struct Bass {
 +    last: usize,
 +    low: [f32; 2],
++    mid: [f32; 2],
++    voice: f32,
 +}
 +impl Bass {
++    /// How strong the tones were in which people sing, at the last [`Self::read`] that heard something.
++    pub fn voice(&self) -> f32 {
++        self.voice
++    }
++
 +    /// `None` while no new samples have come.
 +    pub fn read(&mut self, eq: &EqShared) -> Option<f32> {
 +        const CUTOFF: f32 = 110.;
@@ -3132,15 +4002,21 @@ index 5abd135..be76a40 100644
 +        if count == 0 {
 +            return None;
 +        }
-+        let part = 1. - (-std::f32::consts::TAU * CUTOFF / eq.sample_rate().max(8000) as f32).exp();
-+        let mut power = 0.;
++        let below = |hz: f32| 1. - (-std::f32::consts::TAU * hz / eq.sample_rate().max(8000) as f32).exp();
++        let (part, floor, ceiling) = (below(CUTOFF), below(300.), below(3000.));
++        let (mut power, mut voice) = (0., 0.);
 +        for i in 0..count {
 +            let bits = tap.ring[h.wrapping_sub(count).wrapping_add(i) % CAP].load(Ordering::Relaxed);
 +            let x = (f32::from_bits(bits as u32) + f32::from_bits((bits >> 32) as u32)) * 0.5;
-+            self.low[0] += (if x.is_finite() { x } else { 0. } - self.low[0]) * part;
++            let x = if x.is_finite() { x } else { 0. };
++            self.low[0] += (x - self.low[0]) * part;
++            self.mid[0] += (x - self.mid[0]) * ceiling;
++            self.mid[1] += (self.mid[0] - self.mid[1]) * floor;
++            voice += (self.mid[0] - self.mid[1]).powi(2);
 +            self.low[1] += (self.low[0] - self.low[1]) * part;
 +            power += self.low[1] * self.low[1];
 +        }
++        self.voice = (voice / count as f32).sqrt();
 +        Some((power / count as f32).sqrt())
 +    }
 +}
@@ -4208,10 +5084,10 @@ index f54214d..9677c65 100644
  use mystify_core::{ApiClient, AudioCache, AuthSession, SpClient, SpotifyError};
  
 diff --git a/crates/mystify/Cargo.toml b/crates/mystify/Cargo.toml
-index 1287575..83fd9b1 100644
+index b31a6d9..ab5712d 100644
 --- a/crates/mystify/Cargo.toml
 +++ b/crates/mystify/Cargo.toml
-@@ -34,7 +34,7 @@ rquickjs = { version = "0.15", default-features = false, features = ["std"] }
+@@ -35,7 +35,7 @@ rquickjs = { version = "0.15", default-features = false, features = ["std"] }
  
  [target.'cfg(windows)'.dependencies]
  cpal = "0.18"
@@ -4252,20 +5128,23 @@ index df089ad..59026f6 100644
      if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
 diff --git a/crates/mystify/src/adapted.rs b/crates/mystify/src/adapted.rs
 new file mode 100644
-index 0000000..55dce2a
+index 0000000..88c7c6a
 --- /dev/null
 +++ b/crates/mystify/src/adapted.rs
-@@ -0,0 +1,247 @@
+@@ -0,0 +1,250 @@
 +//! New versions of this copy. `versoes.json` names the official releases that living lyrics were
 +//! adapted to, and what turns the official program into this one.
 +use super::*;
 +use std::path::{Path, PathBuf};
 +
 +/// `gerar.ps1` looks for this in the program, so that the list never promises another version.
-+pub const TAG: &str = "living-lyrics/1.3.1";
++pub const TAG: &str = "living-lyrics/1.4.0";
 +/// The version of what is added to the official app.
 +pub const VERSION: &str = TAG.split_at(14).1;
 +
++/// The same list without the copy that [`SOURCE`] hands out for some minutes. It answers only so
++/// often in an hour, so it is asked when it matters.
++const FRESH: &str = "https://api.github.com/repos/ryuudevoper/mystify-letras-vivas/contents/versoes.json";
 +const SOURCE: &str = "https://raw.githubusercontent.com/ryuudevoper/mystify-letras-vivas/main";
 +
 +#[derive(serde::Deserialize)]
@@ -4335,20 +5214,20 @@ index 0000000..55dce2a
 +    e.novidades.get(language).or_else(|| e.novidades.get("en")).or_else(|| e.novidades.get("pt")).cloned().unwrap_or_default()
 +}
 +
-+pub fn latest(client: &reqwest::blocking::Client) -> Result<Option<updater::UpdateRelease>, String> {
++pub fn latest(client: &reqwest::blocking::Client, fresh: bool) -> Result<Option<updater::UpdateRelease>, String> {
 +    // Other systems have no difference to download yet.
 +    let android = cfg!(target_os = "android");
 +    if !cfg!(windows) && !android {
 +        return Ok(None);
 +    }
-+    let failed = |e: reqwest::Error| format!("update check: {e}");
-+    let list: List = client
-+        .get(format!("{SOURCE}/versoes.json"))
-+        .header("Cache-Control", "no-cache")
-+        .send()
-+        .and_then(|r| r.error_for_status())
-+        .and_then(|r| r.json())
-+        .map_err(failed)?;
++    let read = |url: &str| -> reqwest::Result<List> {
++        let ask = client.get(url).header("Cache-Control", "no-cache").header("Accept", "application/vnd.github.raw+json, */*");
++        ask.send()?.error_for_status()?.json()
++    };
++    let list = match fresh.then(|| read(FRESH)) {
++        Some(Ok(list)) => list,
++        _ => read(&format!("{SOURCE}/versoes.json")).map_err(|e| format!("update check: {e}"))?,
++    };
 +    Ok(pick(list, updater::CURRENT_VERSION, VERSION, android).map(|e| {
 +        let version = &e.versao;
 +        if android {
@@ -4505,10 +5384,10 @@ index 0000000..55dce2a
 +}
 diff --git a/crates/mystify/src/android.rs b/crates/mystify/src/android.rs
 new file mode 100644
-index 0000000..9589b43
+index 0000000..b099316
 --- /dev/null
 +++ b/crates/mystify/src/android.rs
-@@ -0,0 +1,332 @@
+@@ -0,0 +1,363 @@
 +//! The way into the app on Android, and what the activity in `android/` and the app tell each
 +//! other: small JSON objects, one queue for each direction.
 +use super::*;
@@ -4684,6 +5563,27 @@ index 0000000..9589b43
 +    })
 +}
 +
++/// Turns the screen on its side, or lets it be as the phone is held.
++pub fn rotate(side: bool) {
++    ask(json!({ "rotate": side }))
++}
++
++/// Whether the app takes the whole screen, without the bars of Android, whether it has to stay on, and whether anyone looks at how the phone is tilted.
++pub fn needs(whole: bool, awake: bool, tilt: bool) {
++    static LAST: Mutex<Option<(bool, bool, bool)>> = Mutex::new(None);
++    let mut last = LAST.lock().unwrap();
++    if *last != Some((whole, awake, tilt)) {
++        *last = Some((whole, awake, tilt));
++        ask(json!({ "needs": { "whole": whole, "awake": awake, "tilt": tilt } }))
++    }
++}
++
++/// Play was pressed on the home screen before there was a player.
++static RESUME: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++pub fn resumes() -> bool {
++    RESUME.swap(false, Relaxed)
++}
++
 +/// Sends it to the device that plays.
 +fn control(cmd: PlayerCommand) -> Option<()> {
 +    if !connect::control_away(&cmd) {
@@ -4705,7 +5605,7 @@ index 0000000..9589b43
 +    match kind.as_str() {
 +        "insets" => {
 +            let px = |n: usize| value.get(n).and_then(Value::as_u64).unwrap_or(0) as u32;
-+            phone::set_insets(px(0), px(1), px(2));
++            phone::set_insets([px(0), px(1), px(2), px(3), px(4)]);
 +            send(Input::Focus(true))
 +        }
 +        "text" => send(Input::Text(value.as_str()?.into())),
@@ -4747,6 +5647,10 @@ index 0000000..9589b43
 +            rust_glass::android::end(goes_on)
 +        }
 +        "hand_over" => hand_over()?,
++        "resume" => {
++            RESUME.store(true, Relaxed);
++            tray::wake()
++        }
 +        "music" => drop(MUSIC.lock().unwrap().take()?.send(value.as_bool()?)),
 +        "install_failed" => {
 +            *REFUSED.lock().unwrap() = Some(value.as_str()?.into());
@@ -4840,6 +5744,12 @@ index 0000000..9589b43
 +    let Ok(text) = queue().lock().unwrap().recv() else { return std::ptr::null_mut() };
 +    let text: Vec<u16> = text.encode_utf16().collect();
 +    unsafe { ((**env).v1_1.NewString)(env, text.as_ptr(), text.len() as i32) }
++}
++
++
++#[no_mangle]
++extern "system" fn Java_vip_nyxz_mystify_Bridge_tilt(_: *mut JNIEnv, _: jclass, x: f32, y: f32) {
++    phone::set_tilt(x, y)
 +}
 diff --git a/crates/mystify/src/chrome.rs b/crates/mystify/src/chrome.rs
 index 6409300..199c7dc 100644
@@ -5716,10 +6626,19 @@ index edceefb..9db11ff 100644
      fn pause_survives_reconnect_but_not_handoff() {
          let mut s = PlayerState {
 diff --git a/crates/mystify/src/debug_info.rs b/crates/mystify/src/debug_info.rs
-index dd0ec18..85917fd 100644
+index 71a3db5..693728b 100644
 --- a/crates/mystify/src/debug_info.rs
 +++ b/crates/mystify/src/debug_info.rs
-@@ -356,7 +356,7 @@ impl Desk {
+@@ -460,7 +460,7 @@ fn core_text(
+         audio.repeat,
+         if extra.eq_enabled { "on" } else { "off" },
+         extra.pitch_semitones,
+-        if extra.crossfade { "on" } else { "off" },
++        if extra.crossfade.0 { "on" } else { "off" },
+         if !extra.no_normalize { "on" } else { "off" },
+     ));
+     line("Audio", audio_line);
+@@ -980,7 +980,7 @@ impl Desk {
      }
  }
  
@@ -6103,10 +7022,10 @@ index 638bb62..4fec043 100644
   "General": "Ogólne",
 diff --git a/crates/mystify/src/i18n/pt-more.json b/crates/mystify/src/i18n/pt-more.json
 new file mode 100644
-index 0000000..994f2d7
+index 0000000..2443bae
 --- /dev/null
 +++ b/crates/mystify/src/i18n/pt-more.json
-@@ -0,0 +1,298 @@
+@@ -0,0 +1,308 @@
 +{
 + "1 day": "1 dia",
 + "160 kbps": "160 kbps",
@@ -6142,6 +7061,7 @@ index 0000000..994f2d7
 + "Built-in extension": "Extensão incluída",
 + "By Spotify": "Do Spotify",
 + "By you": "Suas",
++ "Calm": "Calmo",
 + "Categories": "Categorias",
 + "Change image…": "Trocar imagem…",
 + "Change themes": "Trocar temas",
@@ -6160,6 +7080,9 @@ index 0000000..994f2d7
 + "Click to inspect details and settings.": "Abra para ver os detalhes e as opções.",
 + "Close artwork": "Fechar capa",
 + "Color change between songs": "Troca de cor entre músicas",
++ "Colors behind the big player": "Cores vivas no player grande",
++ "Colors react to the pointer": "Cores reagem ao mouse",
++ "Colors react to touch and tilt": "Cores reagem ao toque e à inclinação",
 + "Columns": "Colunas",
 + "Comes with Mystify": "Vem com o Mystify",
 + "Configure": "Configurar",
@@ -6226,6 +7149,7 @@ index 0000000..994f2d7
 + "Gradient top": "Degradê, em cima",
 + "Graphics effects, artwork resolution, and frame rate": "Efeitos, resolução das capas e taxa de quadros",
 + "Grid": "Grade",
++ "Held notes move more than quick words, and lines arrive just before they are sung.": "Notas longas se movem mais que palavras rápidas, e o verso chega um pouco antes da voz.",
 + "Hide playlist stats": "Ocultar números da playlist",
 + "Hide recommendations": "Ocultar recomendações",
 + "Hide settings": "Ocultar opções",
@@ -6234,6 +7158,7 @@ index 0000000..994f2d7
 + "Images & Previews": "Imagens e prévias",
 + "Individual sections": "Seções",
 + "Instagram": "Instagram",
++ "Intense": "Intenso",
 + "JavaScript add-ons with playlists, library, and custom settings": "Complementos em JavaScript com playlists, biblioteca e opções próprias",
 + "Keep manually queued songs when you pick another track or playlist.": "Mantém as músicas que você pôs na fila ao escolher outra faixa ou playlist.",
 + "Keep playing when the app is closed": "Continuar tocando com o app fechado",
@@ -6251,12 +7176,14 @@ index 0000000..994f2d7
 + "Listening stats": "Seus números",
 + "Listening time": "Tempo ouvindo",
 + "Listening time includes skipped songs. Only plays without a skip count toward favorites.": "O tempo inclui músicas puladas. Só as ouvidas sem pular contam para os favoritos.",
++ "Lively": "Vivo",
 + "Loading friend activity": "Carregando a atividade dos amigos",
 + "Loading listening history…": "Carregando o histórico…",
 + "Local files can only play on this phone.": "Arquivos locais só tocam neste celular.",
 + "Log": "Registro",
 + "Longer is calmer. It counts for the next song that starts.": "Quanto maior, mais suave. Vale a partir da próxima música.",
 + "Lyrics dictionary licenses": "Licenças dos dicionários das letras",
++ "Lyrics on the whole screen": "Letra na tela inteira",
 + "Manual": "Manual",
 + "Match buttons, highlights, and progress bars to the playing album cover.": "Botões, destaques e barras usam a cor da capa que está tocando.",
 + "Matching start times keep the night theme active all day.": "Com horários iguais, o tema da noite vale o dia todo.",
@@ -6265,6 +7192,7 @@ index 0000000..994f2d7
 + "Most skipped": "Mais puladas",
 + "Move left": "Mover para a esquerda",
 + "Move right": "Mover para a direita",
++ "Movement of the words": "Movimento das palavras",
 + "Mystify": "Mystify",
 + "Mystify’s source code is available under the MIT License and comes without warranty. Some bundled resources have separate terms.": "O código do Mystify está disponível sob a licença MIT e vem sem garantia. Alguns recursos incluídos têm termos próprios.",
 + "Night starts": "A noite começa às",
@@ -6390,6 +7318,7 @@ index 0000000..994f2d7
 + "Visualizer": "Visualizador",
 + "When crossfade is on, keep consecutive album tracks together without overlap.": "Com o crossfade ligado, faixas seguidas de um álbum continuam juntas, sem sobrepor.",
 + "Windows": "Windows",
++ "Words move with the voice": "Palavras se movem com a voz",
 + "Year recap": "Resumo do ano",
 + "Yesterday": "Ontem",
 + "You can also drag and drop a .js file onto this window to install it.": "Você também pode arrastar um arquivo .js para esta janela.",
@@ -6714,10 +7643,10 @@ index 0000000..c34f9de
 +}
 diff --git a/crates/mystify/src/lab/walk/phone.rs b/crates/mystify/src/lab/walk/phone.rs
 new file mode 100644
-index 0000000..4347bda
+index 0000000..cba1ba9
 --- /dev/null
 +++ b/crates/mystify/src/lab/walk/phone.rs
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,153 @@
 +//! The layout for telephones, as large as the screen of a common one.
 +use super::*;
 +
@@ -6741,7 +7670,7 @@ index 0000000..4347bda
 +    let mut w = Walk::scaled((PHONE.0 * 2, PHONE.1 * 2), 2.).await;
 +    w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
 +    i18n::set(i18n::Language::Portuguese);
-+    super::super::super::phone::set_insets(74, 40, 0);
++    super::super::super::phone::set_insets([74, 40, 0, 0, 0]);
 +    super::super::super::phone::HANDHELD.store(true, std::sync::atomic::Ordering::Relaxed);
 +    w.wait().await;
 +    w.save("phone-00-home-empty");
@@ -6811,7 +7740,13 @@ index 0000000..4347bda
 +    w.click(tr("More"));
 +    w.wait().await;
 +    w.save("phone-08-more");
-+    w.tap(Key::Escape);
++    // A press on the bar below it closes the menu, and does not leave it behind.
++    let bar = w.find(tr("Expand player")).unwrap();
++    w.press(bar);
++    w.wait().await;
++    assert!(!w.host.ctx.any_popup_open());
++    w.events(&[E::Back]);
++    w.wait().await;
 +    w.click(tr("Expand player"));
 +    w.wait().await;
 +    assert!(w.desk().v.expanded);
@@ -6848,6 +7783,22 @@ index 0000000..4347bda
 +    w.events(&[E::Back]);
 +    w.wait().await;
 +    assert!(!w.desk().updater.visible());
++}
++
++#[tokio::test(flavor = "multi_thread")]
++#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
++async fn a_phone_on_its_side_shows_large_lyrics() {
++    let mut w = Walk::scaled((PHONE.1 * 2, PHONE.0 * 2), 2.).await;
++    w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
++    i18n::set(i18n::Language::Portuguese);
++    super::super::super::phone::set_insets([48, 0, 0, 60, 90]);
++    super::super::super::phone::HANDHELD.store(true, std::sync::atomic::Ordering::Relaxed);
++    w.play("water", 1, 74_000, true).await;
++    w.save("lying-1-controls");
++    assert!(w.find(tr("Close player")).is_some());
++    w.click(tr("Close player"));
++    w.frames(3);
++    assert!(w.desk().v.lying_closed);
 +}
 diff --git a/crates/mystify/src/library.rs b/crates/mystify/src/library.rs
 index 8741b38..7e6314c 100644
@@ -6905,10 +7856,10 @@ index 8741b38..7e6314c 100644
          self.items(ui, Rect { min: vec2(a.left(), a.top() + y), max: a.max }, true)
 diff --git a/crates/mystify/src/living.rs b/crates/mystify/src/living.rs
 new file mode 100644
-index 0000000..31ae305
+index 0000000..a420cb4
 --- /dev/null
 +++ b/crates/mystify/src/living.rs
-@@ -0,0 +1,465 @@
+@@ -0,0 +1,606 @@
 +//! Lyrics page with the colors of the cover drifting behind the words.
 +use super::*;
 +use rust_glass::paint::Liquid;
@@ -6923,7 +7874,7 @@ index 0000000..31ae305
 +pub const TURN: u8 = 5;
 +pub const LONGEST_TURN: u8 = 10;
 +/// Lines blur by one of these, in em, so that the atlas holds few versions of a letter.
-+const SOFT: [f32; 3] = [0.07, 0.11, 0.15];
++const SOFT: [f32; 3] = [0.08, 0.14, 0.22];
 +
 +/// Dark enough for white words, and never paler than the cover is.
 +fn tame(c: Color) -> Color {
@@ -7028,6 +7979,24 @@ index 0000000..31ae305
 +    bass: mystify_player::Bass,
 +    at: f64,
 +    follow: Follow,
++    /// The strongest voice of the last seconds, and how strong it is next to that, from 0 to 1.
++    loudest: f32,
++    voice: f32,
++}
++impl Pulse {
++    /// As if this had been heard, for films of the interface without sound.
++    #[cfg(feature = "lab")]
++    #[allow(dead_code)]
++    pub fn feign(&mut self, voice: f32, beat: f32, now: f64) {
++        (self.voice, self.loudest, self.at, self.follow.beat) = (voice, 1., now, beat)
++    }
++    pub fn beat(&self, now: f64) -> f32 {
++        if now - self.at < 0.5 { self.follow.beat } else { 0. }
++    }
++    /// How loud someone sings right now, from 0 to 1. One half where that is not known.
++    pub fn voice(&self, now: f64) -> f32 {
++        if self.loudest > 0. && now - self.at < 0.5 { self.voice } else { 0.5 }
++    }
 +}
 +
 +/// Turns the strength of the bass into beats from 0 to 1.
@@ -7073,6 +8042,17 @@ index 0000000..31ae305
 +    pub turn: f32,
 +    /// Whether nobody sings.
 +    pub solo: bool,
++    pub reach: Reach,
++}
++
++/// How someone touches the colors, in parts of the area they fill.
++#[derive(Clone, Copy, Default)]
++pub struct Reach {
++    pub pointer: Option<Vec2>,
++    pub pressed: bool,
++    pub tilt: Vec2,
++    /// Where a word is sung, how much the singer makes of it, and what tells it from the others.
++    pub word: Option<(Vec2, f32, u64)>,
 +}
 +
 +/// What of the moving colors is kept from frame to frame. All places that show them share it.
@@ -7088,10 +8068,21 @@ index 0000000..31ae305
 +    at: f64,
 +    /// Seconds the cover of the next song has been waited for.
 +    waited: f32,
++    /// Where the pointer is, a little behind it as in water, and how much the colors give way.
++    push: [Spring; 2],
++    pushed: Spring,
++    pointer: Vec2,
++    moved: f64,
++    ripple: Vec2,
++    rippled: f32,
++    tilt: [Spring; 2],
++    /// The last word that sent a wave, and the light it left.
++    word: u64,
++    flare: f32,
 +}
 +impl Flow {
 +    fn new(w: &Wash, now: f64) -> Self {
-+        Self { song: w.song, before: w.goal, tones: w.goal, spread: 1., open: 0., time: 0., at: now, waited: 0. }
++        Self { song: w.song, before: w.goal, tones: w.goal, spread: 1., open: 0., time: 0., at: now, waited: 0., push: Default::default(), pushed: Spring::new(0.), pointer: Vec2::ZERO, moved: f64::NEG_INFINITY, ripple: Vec2::ZERO, rippled: 1., tilt: Default::default(), word: 0, flare: 0. }
 +    }
 +
 +    /// Moves on to `now` and tells whether anything is still on its way.
@@ -7127,7 +8118,54 @@ index 0000000..31ae305
 +        if w.playing && !w.still {
 +            self.time += passed * (1. + 0.5 * self.open)
 +        }
-+        moving
++        self.touch(w, now, passed) || moving
++    }
++}
++
++impl Flow {
++    /// Seconds a wave runs, and until a resting pointer is forgotten.
++    const RIPPLE: f32 = 1.5;
++    const RESTS: f64 = 1.6;
++
++    fn touch(&mut self, w: &Wash, now: f64, passed: f32) -> bool {
++        if w.still {
++            (self.pushed, self.rippled, self.tilt) = (Spring::new(0.), 1., Default::default());
++            return false;
++        }
++        if let Some(p) = w.reach.pointer {
++            if (p - self.pointer).length() > 0.002 {
++                if self.pushed.value < 0.02 {
++                    // It comes in where the pointer is, not from where it last was.
++                    self.push = [Spring::new(p.x), Spring::new(p.y)]
++                }
++                (self.pointer, self.moved) = (p, now)
++            }
++            if w.reach.pressed {
++                (self.ripple, self.rippled) = (p, 0.)
++            }
++        }
++        self.flare *= (-passed / 0.45).exp();
++        if let Some((at, heavy, key)) = w.reach.word.filter(|x| x.2 != self.word) {
++            self.word = key;
++            self.flare = self.flare.max(0.08 + 0.42 * heavy);
++            // Long notes go through the colors like a stone through water.
++            if heavy > 0.7 {
++                (self.ripple, self.rippled) = (at, 0.)
++            }
++        }
++        let there = w.reach.pointer.is_some() && now - self.moved < Self::RESTS;
++        let mut moving = self.pushed.step(there as u32 as f32, Tuning::new(if there { 0.5 } else { 1.4 }, 1.), passed);
++        for (s, to) in self.push.iter_mut().zip([self.pointer.x, self.pointer.y]) {
++            moving |= s.step(to, Tuning::new(0.55, 1.), passed)
++        }
++        for (s, to) in self.tilt.iter_mut().zip([w.reach.tilt.x, w.reach.tilt.y]) {
++            moving |= s.step(to, Tuning::new(0.7, 1.), passed)
++        }
++        if self.rippled < 1. {
++            self.rippled = (self.rippled + passed / Self::RIPPLE).min(1.);
++            moving = true
++        }
++        moving || there || self.flare > 0.004
 +    }
 +}
 +
@@ -7144,6 +8182,12 @@ index 0000000..31ae305
 +            pulse.follow = Follow::default();
 +        }
 +        let level = pulse.bass.read(self.player.equalizer());
++        if level.is_some() {
++            let heard = pulse.bass.voice();
++            pulse.loudest = heard.max(pulse.loudest * (-dt / 5.).exp()).max(0.01);
++            let goal = (heard / pulse.loudest).clamp(0., 1.);
++            pulse.voice += (goal - pulse.voice) * (1. - (-dt / if goal > pulse.voice { 0.05 } else { 0.22 }).exp())
++        }
 +        pulse.follow.step(level, dt.min(0.1))
 +    }
 +
@@ -7173,7 +8217,7 @@ index 0000000..31ae305
 +        let beat = if heard { self.beat(now) } else { 0. };
 +        let eco = self.extra.eco;
 +        let blur = !eco && !self.extra.no_lyric_blur && self.extra.graphics != Graphics::Off;
-+        Wash { goal, playing, still, beat, blur, eco, song: id, sure, spread: !self.extra.no_lyric_spread, turn: self.extra.lyric_turn() as f32, solo: false }
++        Wash { goal, playing, still, beat, blur, eco, song: id, sure, spread: !self.extra.no_lyric_spread, turn: self.extra.lyric_turn() as f32, solo: false, reach: Default::default() }
 +    }
 +
 +    /// Whether lyrics that fill the page are drawn in this style.
@@ -7185,12 +8229,55 @@ index 0000000..31ae305
 +    pub fn living_wash(&mut self, ui: &mut Ui, a: Rect, corner: f32, behind: bool, shown: f32) {
 +        if shown > 0.002 {
 +            let mut wash = self.wash(ui.ctx.time, ui.ctx.theme.reduce_motion);
++            self.v.washed = ui.ctx.time;
 +            let (solo, at) = self.v.solo;
 +            // The lyrics are drawn after this and speak of the last frame, unless they are gone.
 +            wash.solo = solo && !wash.still && !self.extra.no_lyric_solo && (!wash.playing || ui.ctx.time - at < 0.5);
++            if self.extra.lively(self.extra.no_lyric_touch) {
++                let input = &ui.ctx.input;
++                let pointer = input.pointer.filter(|p| input.focused && a.contains(*p));
++                // A finger that only rests or scrolls leaves its wave and nothing more.
++                wash.reach = Reach {
++                    pointer: pointer.map(|p| vec2((p.x - a.left()) / a.width().max(1.), (p.y - a.top()) / a.height().max(1.))),
++                    pressed: input.pressed,
++                    tilt: phone::tilt(),
++                    word: None,
++                }
++            }
++            if self.voiced_lyrics() && !wash.still {
++                // The colors lie far behind the lines, so they go along with them, but less.
++                let (by, when) = self.v.lyric_drift;
++                if ui.ctx.time - when < 0.2 {
++                    wash.reach.tilt += vec2(0., (by * 2.6).clamp(-0.8, 0.8))
++                }
++                let (at, heavy, key, when) = self.v.sung_word;
++                wash.reach.word = (ui.ctx.time - when < 0.2 && !wash.still).then(|| (vec2((at.x - a.left()) / a.width().max(1.), (at.y - a.top()) / a.height().max(1.)), heavy, key))
++            }
 +            paint(ui, a, corner, behind, shown, &wash)
 +        }
 +    }
++
++    /// Whether the words of large lyrics move with the voice.
++    pub fn voiced_lyrics(&self) -> bool {
++        self.living() && self.extra.lively(self.extra.no_lyric_voice) && !self.extra.reduce
++    }
++
++    /// Whether the colors move behind the big player as well when it shows no lyrics.
++    pub fn living_player(&self) -> bool {
++        self.living() && self.extra.lively(self.extra.no_player_live)
++    }
++}
++
++/// The strongest color that is seen behind the lyrics, bright enough for words.
++pub fn vivid(ctx: &mut Context) -> Color {
++    let tones = ctx.try_get::<Flow>(Id::new("living-wash")).map_or([Color::WHITE; 4], |f| f.tones);
++    let strength = |c: &Color| { let (_, s, v) = c.to_hsv(); s * (0.3 + v) };
++    let best = tones.into_iter().max_by(|a, b| strength(a).total_cmp(&strength(b))).unwrap_or(Color::WHITE);
++    let (hue, sat, _) = best.to_hsv();
++    // Greys stay white.
++    let c = Color::from_hsv(hue, if sat < 0.12 { 0. } else { sat.clamp(0.45, 0.78) }, 1.);
++    let luma = c.luma();
++    if luma < 0.55 { c.lerp(Color::WHITE, (0.55 - luma) / (1. - luma)) } else { c }
 +}
 +
 +pub fn paint(ui: &mut Ui, a: Rect, corner: f32, behind: bool, shown: f32, wash: &Wash) {
@@ -7205,7 +8292,12 @@ index 0000000..31ae305
 +    // Square corners need none, and it would be looked at for every pixel.
 +    let mask = if corner > 0. { p.add_mask(a, corner, false, Default::default()) } else { 0 };
 +    p.with_mask(mask, |p| {
-+        let look = Liquid { colors: flow.tones, time: flow.time, beat: wash.beat, open: flow.open, spread: 1., corner: 0 };
++        let look = Liquid {
++            colors: flow.tones, time: flow.time, beat: wash.beat.max(flow.flare * 0.85), open: flow.open, spread: 1., corner: 0,
++            push: vec2(flow.push[0].value, flow.push[1].value), pushed: flow.pushed.value,
++            ripple: flow.ripple, rippled: flow.rippled,
++            tilt: vec2(flow.tilt[0].value, flow.tilt[1].value),
++        };
 +        if flow.spread < 1. {
 +            p.liquid(a, &Liquid { colors: flow.before, ..look });
 +        }
@@ -7295,7 +8387,7 @@ index 0000000..31ae305
 +        for (name, goal) in songs {
 +            let mut host = rust_glass::headless::Headless::new(1343, 818, 1.).unwrap();
 +            for (step, beat) in [(0, 0.), (12, 0.), (12, 1.)].into_iter().enumerate().map(|(n, (more, beat))| ((n, more), beat)) {
-+                let mut app = Demo(Wash { goal, playing: true, still: false, beat, blur: true, eco: false, song: 0, sure: true, spread: true, turn: 2.2, solo: false });
++                let mut app = Demo(Wash { goal, playing: true, still: false, beat, blur: true, eco: false, song: 0, sure: true, spread: true, turn: 2.2, solo: false, reach: Default::default() });
 +                for _ in 0..2 + step.1 * 4 {
 +                    host.step(&mut app, 0.25, &[])
 +                }
@@ -7308,7 +8400,7 @@ index 0000000..31ae305
 +    #[test]
 +    fn the_next_song_waits_for_its_cover_and_runs_in() {
 +        let (red, blue) = (from_one(Color::hex(0xa02020)), from_one(Color::hex(0x2040a0)));
-+        let mut w = Wash { goal: red, playing: true, still: false, beat: 0., blur: true, eco: false, song: 1, sure: true, spread: true, turn: 2.2, solo: false };
++        let mut w = Wash { goal: red, playing: true, still: false, beat: 0., blur: true, eco: false, song: 1, sure: true, spread: true, turn: 2.2, solo: false, reach: Default::default() };
 +        let mut f = Flow::new(&w, 0.);
 +        let mut now = 0.;
 +        let mut run = |f: &mut Flow, w: &Wash, seconds: f64| {
@@ -7375,7 +8467,7 @@ index 0000000..31ae305
 +    }
 +}
 diff --git a/crates/mystify/src/main.rs b/crates/mystify/src/main.rs
-index 8100e84..e746b46 100644
+index 3011c5e..2b269df 100644
 --- a/crates/mystify/src/main.rs
 +++ b/crates/mystify/src/main.rs
 @@ -1,4 +1,7 @@
@@ -7462,7 +8554,7 @@ index 8100e84..e746b46 100644
          // A covered window gets no frames, and the next song still needs its transition.
          if let Some(d) = self.desk.as_mut() {
              d.local = d.player.snapshot();
-@@ -1098,6 +1118,9 @@ fn run_app() -> Result<(), String> {
+@@ -1100,6 +1120,9 @@ fn run_app() -> Result<(), String> {
      let stored_graphics = stored.as_ref().map_or(Graphics::default(), |e| e.graphics);
      let stored_reduce = stored.as_ref().is_some_and(|e| e.reduce);
      let stored_skin = stored.as_ref().and_then(|e| e.skin);
@@ -7472,7 +8564,7 @@ index 8100e84..e746b46 100644
      let stored_theme = stored
          .as_ref()
          .map(|e| themes::Library::default().base(&e.theme, e.custom_colors))
-@@ -1230,6 +1253,7 @@ fn larger_monitors_get_a_larger_interface() {
+@@ -1232,6 +1255,7 @@ fn larger_monitors_get_a_larger_interface() {
      assert_eq!(at(8640.), 1.5);
  }
  
@@ -7662,7 +8754,7 @@ index 93df64d..4af2e09 100644
                  &entry.label,
                  14.5,
 diff --git a/crates/mystify/src/menus/actions.rs b/crates/mystify/src/menus/actions.rs
-index 98ad4bc..e25d229 100644
+index 7eb6d92..3f43a28 100644
 --- a/crates/mystify/src/menus/actions.rs
 +++ b/crates/mystify/src/menus/actions.rs
 @@ -69,7 +69,11 @@ impl Desk {
@@ -7795,7 +8887,7 @@ index c9ac383..2f49212 100644
          label,
          14.5,
 diff --git a/crates/mystify/src/mini.rs b/crates/mystify/src/mini.rs
-index 687ab19..03d9648 100644
+index 687ab19..f8e8177 100644
 --- a/crates/mystify/src/mini.rs
 +++ b/crates/mystify/src/mini.rs
 @@ -265,6 +265,8 @@ pub struct Snapshot {
@@ -7964,7 +9056,7 @@ index 687ab19..03d9648 100644
          i18n::set(i18n::Language::English);
 -        for (w,h,dpi) in [(320,388,1.),(400,485,1.25),(640,776,2.),(472,388,1.),(944,776,2.)]{
 +        let orange=living::from_one(Color::hex(0xd8743a));
-+        let wash=living::Wash{goal:orange,playing:true,still:false,beat:0.5,blur:true,eco:false,song:0,sure:true,spread:true,turn:2.2,solo:false};
++        let wash=living::Wash{goal:orange,playing:true,still:false,beat:0.5,blur:true,eco:false,song:0,sure:true,spread:true,turn:2.2,reach:Default::default(),solo:false};
 +        for (w,h,dpi,live) in [(320,388,1.,None),(400,485,1.25,None),(640,776,2.,None),(472,388,1.,None),(944,776,2.,None),
 +            (320,388,1.,Some(wash)),(944,776,2.,Some(wash))]{
              let mut host=Headless::new(w,h,dpi).unwrap();
@@ -7996,20 +9088,23 @@ index 687ab19..03d9648 100644
              app.snapshot.track_key="synthetic:lyrics:none".into();
              app.snapshot.lyrics.page=None;
 diff --git a/crates/mystify/src/model.rs b/crates/mystify/src/model.rs
-index 6023fcd..66463f5 100644
+index ba29459..c79da0d 100644
 --- a/crates/mystify/src/model.rs
 +++ b/crates/mystify/src/model.rs
-@@ -563,6 +563,9 @@ impl Graphics {
+@@ -563,6 +563,12 @@ impl Graphics {
  }
  
  impl Extras {
++    pub fn lyric_force(&self) -> f32 {
++        [1., 0.5, 1.5][usize::from(self.lyric_force.min(2))]
++    }
 +    pub fn lyric_turn(&self) -> u8 {
 +        self.lyric_turn.unwrap_or(living::TURN).clamp(1, living::LONGEST_TURN)
 +    }
      pub fn lighter_animations(&self) -> bool {
          self.eco || self.graphics == Graphics::Medium
      }
-@@ -581,6 +584,11 @@ impl Extras {
+@@ -581,6 +587,11 @@ impl Extras {
          self.track_offsets.get(uri).copied().unwrap_or(0)
      }
  
@@ -8021,7 +9116,47 @@ index 6023fcd..66463f5 100644
      pub fn effective_lyric_offset(&self, uri: &str) -> i64 {
          self.offset as i64 + self.track_offset(uri) as i64
      }
-@@ -1063,6 +1071,10 @@ pub struct Extras {
+@@ -714,6 +725,28 @@ pub fn playlist_sort_order(tracks: &[Track], setting: PlaylistSortSetting) -> Ve
+     });
+     order
+ }
++/// Whether songs fade into each other. They do unless the listener has turned that off.
++#[derive(Clone, Copy, PartialEq, Debug, serde::Serialize, serde::Deserialize)]
++#[serde(transparent)]
++pub struct Fades(pub bool);
++impl Default for Fades {
++    fn default() -> Self {
++        Self(true)
++    }
++}
++#[test]
++fn songs_fade_into_each_other_unless_turned_off() {
++    let new = Extras::default();
++    assert!(new.crossfade.0 && new.crossfade_secs() == 6);
++    // Everyone gets it once, and whoever turns it off after that keeps it off.
++    let mut old: Extras = serde_json::from_str(r#"{"crossfade": false, "crossfade_length": 9}"#).unwrap();
++    assert!(old.begin_fades() && old.crossfade.0 && old.crossfade_secs() == 6);
++    (old.crossfade, old.crossfade_length) = (Fades(false), 3);
++    let mut again: Extras = serde_json::from_str(&serde_json::to_string(&old).unwrap()).unwrap();
++    assert!(!again.begin_fades() && !again.crossfade.0 && again.crossfade_secs() == 3);
++    assert!(serde_json::from_str::<Extras>("{}").unwrap().crossfade.0);
++}
++
+ /// Seconds a crossfade can take.
+ pub const MAX_CROSSFADE: u8 = 12;
+ 
+@@ -996,7 +1029,9 @@ pub struct Extras {
+     pub no_gapless: bool,
+     /// A search in a playlist only filters the view, and the rest still plays.
+     pub search_plays_all: bool,
+-    pub crossfade: bool,
++    pub crossfade: Fades,
++    /// Everyone began with six seconds of it once, see [`Extras::begin_fades`].
++    pub fades_begun: bool,
+     /// 0 is the usual length, see [`Extras::crossfade_secs`].
+     pub crossfade_length: u8,
+     pub canvas: bool,
+@@ -1063,6 +1098,10 @@ pub struct Extras {
      pub plain: bool,
      pub output: Option<String>,
      pub audio_quality: AudioQuality,
@@ -8032,7 +9167,7 @@ index 6023fcd..66463f5 100644
      pub download_quality: AudioQuality,
      pub quality_split: bool,
      /// Change it with [`Desk::set_artwork`].
-@@ -1088,6 +1100,45 @@ pub struct Extras {
+@@ -1088,6 +1127,53 @@ pub struct Extras {
      #[serde(default, skip_serializing_if = "HashMap::is_empty")]
      pub track_offsets: HashMap<String, i32>,
      pub lyric_mode: LyricMode,
@@ -8057,6 +9192,14 @@ index 6023fcd..66463f5 100644
 +    /// Those of the next song fade in everywhere at once.
 +    #[serde(default)]
 +    pub no_lyric_spread: bool,
++    /// The colors do not give way to the pointer, a finger or a tilted phone.
++    pub no_lyric_touch: bool,
++    /// Nothing moves behind the big player unless it shows lyrics.
++    pub no_player_live: bool,
++    /// Words move as in the official app.
++    pub no_lyric_voice: bool,
++    /// How much they do so: 0 lively, 1 calm, 2 intense.
++    pub lyric_force: u8,
 +    /// Seconds for the colors behind lyrics to turn into those of the next song.
 +    #[serde(skip_serializing_if = "Option::is_none")]
 +    pub lyric_turn: Option<u8>,
@@ -8078,7 +9221,33 @@ index 6023fcd..66463f5 100644
      /// Kana above kanji.
      #[serde(default)]
      pub no_furigana: bool,
-@@ -1383,6 +1434,9 @@ pub struct View {
+@@ -1186,15 +1272,23 @@ pub const EQ_PRESETS: &[(&str, [f32; EQ_BANDS])] = &[
+     ("Vocal Booster", [-1.0, -2.0, 0.0, 3.0, 3.0, 2.0]),
+ ];
+ impl Extras {
++    /// Turns the fade on for everyone, once. What is chosen after that stays. Returns whether it did.
++    pub fn begin_fades(&mut self) -> bool {
++        let first = !std::mem::replace(&mut self.fades_begun, true);
++        if first {
++            (self.crossfade, self.crossfade_length) = (Fades(true), 6)
++        }
++        first
++    }
+     pub fn crossfade_secs(&self) -> u8 {
+-        if self.crossfade_length == 0 { 5 } else { self.crossfade_length.min(MAX_CROSSFADE) }
++        if self.crossfade_length == 0 { 6 } else { self.crossfade_length.min(MAX_CROSSFADE) }
+     }
+     /// Tells the player how loud songs are, and how they follow each other.
+     pub fn apply_sound(&self, player: &Player) {
+         player.set_level((!self.no_normalize).then(|| self.volume_level.lufs()));
+         player.send(PlayerCommand::SetTransitions {
+             gapless: !self.no_gapless,
+-            crossfade_ms: if self.crossfade { u64::from(self.crossfade_secs()) * 1000 } else { 0 },
++            crossfade_ms: if self.crossfade.0 { u64::from(self.crossfade_secs()) * 1000 } else { 0 },
+         });
+     }
+     pub fn toggle_mute(&mut self, current: f32) -> f32 {
+@@ -1383,6 +1477,9 @@ pub struct View {
      pub test_interface: Option<std::path::PathBuf>,
      pub card_seq: u64,
      pub eq: equalizer::Editor,
@@ -8088,16 +9257,26 @@ index 6023fcd..66463f5 100644
      pub plan: String,
      pub market: String,
      pub edit_when_ready: Option<String>,
-@@ -1472,6 +1526,8 @@ pub struct View {
+@@ -1472,6 +1569,18 @@ pub struct View {
      pub head_actions: Rect,
      /// Full-page synced lyrics open independently of the right side panel (so Lyrics + Queue work together).
      pub lyrics_open: bool,
 +    /// The song next to the lyrics opened with them, and closes with them.
 +    pub lyrics_side: bool,
++    /// Where the last word was sung, how much the singer made of it, its key, and when it was seen.
++    pub sung_word: (Vec2, f32, u64, f64),
++    /// How far the lines still have to go, in parts of the page, and when that was seen.
++    pub lyric_drift: (f32, f64),
++    /// Lyrics without anything around them, on a phone that lies on its side.
++    pub bare_lyrics: bool,
++    pub lying_closed: bool,
++    pub lying_touched: f64,
++    /// When the moving colors were last drawn.
++    pub washed: f64,
      /// Available displays (`(id, label)`) populated from the host window for Settings → General.
      pub monitors: Vec<(String, String)>,
      /// What the sidebar showed last, and what fades out of it since `pane_at`.
-@@ -1484,6 +1540,8 @@ pub struct View {
+@@ -1484,6 +1593,8 @@ pub struct View {
      /// Credits of the song in the sidebar, once they are there.
      pub side_credits: (String, Option<TrackCredits>),
      /// By song. `None` while they are worked out.
@@ -8167,10 +9346,10 @@ index d54f64d..45d6995 100644
          let combo = if flat { sub(a, a.width() - w, 11., w, 34.) } else { sub(a, 0., 2., w, 34.) };
 diff --git a/crates/mystify/src/phone.rs b/crates/mystify/src/phone.rs
 new file mode 100644
-index 0000000..c7f297c
+index 0000000..d9e000d
 --- /dev/null
 +++ b/crates/mystify/src/phone.rs
-@@ -0,0 +1,500 @@
+@@ -0,0 +1,607 @@
 +//! The layout for telephones and other narrow screens. The pages, the big player and the panels
 +//! are those of the large layouts, so what is changed there is changed here as well.
 +use super::*;
@@ -8185,13 +9364,13 @@ index 0000000..c7f297c
 +const BAR: f32 = 56.;
 +pub const SIDE: f32 = 16.;
 +
-+/// What the system draws over the top and the bottom of the screen, and the height of the
-+/// keyboard, in pixels.
-+static INSETS: [AtomicU32; 3] = [const { AtomicU32::new(0) }; 3];
++/// What the system draws over the top and the bottom of the screen, the height of the keyboard,
++/// and what it draws over the left and the right, in pixels.
++static INSETS: [AtomicU32; 5] = [const { AtomicU32::new(0) }; 5];
 +
 +#[cfg_attr(not(target_os = "android"), allow(dead_code))]
-+pub fn set_insets(top: u32, bottom: u32, keyboard: u32) {
-+    for (to, px) in INSETS.iter().zip([top, bottom, keyboard]) {
++pub fn set_insets(all: [u32; 5]) {
++    for (to, px) in INSETS.iter().zip(all) {
 +        to.store(px, Ordering::Relaxed)
 +    }
 +}
@@ -8203,6 +9382,25 @@ index 0000000..c7f297c
 +
 +pub fn narrow(ctx: &Context) -> bool {
 +    ctx.screen.width() < WIDEST
++}
++
++/// Whether this is a telephone that lies on its side.
++pub fn lying(ctx: &Context) -> bool {
++    handheld() && ctx.screen.width() > ctx.screen.height() && ctx.screen.height() < WIDEST
++}
++
++static TILT: [AtomicU32; 2] = [const { AtomicU32::new(0) }; 2];
++
++/// How far the device is tilted from how it is usually held, from -1 to 1.
++pub fn tilt() -> Vec2 {
++    let [x, y] = [0, 1].map(|n: usize| f32::from_bits(TILT[n].load(Ordering::Relaxed)));
++    vec2(x, y)
++}
++#[cfg_attr(not(target_os = "android"), allow(dead_code))]
++pub fn set_tilt(x: f32, y: f32) {
++    for (to, v) in TILT.iter().zip([x, y]) {
++        to.store(if v.is_finite() { v.clamp(-1., 1.) } else { 0. }.to_bits(), Ordering::Relaxed)
++    }
 +}
 +
 +/// Whether this runs on something held in the hand, where there are no windows, keys or folders.
@@ -8320,6 +9518,89 @@ index 0000000..c7f297c
 +            #[cfg(target_os = "android")]
 +            android::leave()
 +        }
++    }
++
++    /// Large lyrics over the whole screen of a telephone that lies on its side, for a desk or a
++    /// stand. The controls come with a touch and go again. `false` where there is nothing to show.
++    pub fn phone_lying(&mut self, ctx: &mut Context) -> bool {
++        if !lying(ctx) {
++            self.v.lying_closed = false;
++            return false
++        }
++        let Some(song) = self.audio.now_playing.clone().filter(|_| !self.v.lying_closed) else { return false };
++        if std::mem::take(&mut ctx.input.back) {
++            self.stand_up();
++            return true
++        }
++        let all = ctx.screen;
++        let px = |n: usize| INSETS[n].load(Ordering::Relaxed) as f32 / ctx.pixels_per_point.max(0.1);
++        let s = Rect { min: all.min + vec2(px(3), px(0).min(12.)), max: all.max - vec2(px(4), px(1).min(12.)) };
++        let words = self.stage_has_lyrics(&song);
++        self.dj_button(rect(-99., -99., 32., 32.));
++        let color = self.cover_color(Some((&song.art, song.color)));
++        let playing = self.audio.is_playing();
++        let shown = ctx.time - self.v.lying_touched < 4. || !playing || !words;
++        if ctx.input.pressed {
++            self.v.lying_touched = ctx.time
++        } else if shown && playing && words {
++            ctx.request_repaint_after(Duration::from_millis(200))
++        }
++        let t = ctx.animate_bool(Id::new("lying-tools"), shown, Tuning::new(0.34, 1.)).clamp(0., 1.);
++        region(ctx, "lying", all, |ui| {
++            ui.clip = all;
++            ui.painter().fill(all, 0., Color::BLACK);
++            if self.living() {
++                self.living_wash(ui, all, 0., false, 1.)
++            } else {
++                ui.painter().gradient(all, 0., color.lerp(Color::BLACK, 0.45), color.lerp(Color::BLACK, 0.85), vec2(0., 1.))
++            }
++            let a = s.shrink2(vec2(34., 8.));
++            if words {
++                self.v.bare_lyrics = true;
++                self.verse(ui, a, &song, self.audio.position_ms, true);
++                self.v.bare_lyrics = false
++            } else {
++                let z = (a.height() - 120.).max(80.);
++                let art = sub(a, 0., 14., z, z);
++                ui.painter().shadow(art, 8., 26., Color::black(0.45));
++                self.now_cover(ui, art);
++                let left = z + 32.;
++                text(ui, sub(a, left, 14. + z * 0.5 - 40., a.width() - left - 60., 40.), item_title(&song.uri, &song.title), 30., Weight::Bold, WHITE);
++                text(ui, sub(a, left, 14. + z * 0.5 + 6., a.width() - left - 60., 26.), &song.artist_names, 18., Weight::Medium, Color::white(0.72))
++            }
++            if !shown {
++                // The first touch only brings the controls, and does not jump to a line.
++                let veil = ui.make_id("lying-veil");
++                ui.ctx.interact(veil, all, all, ui.layer, Sense::Click);
++            }
++            if t < 0.01 {
++                return
++            }
++            ui.opacity *= t;
++            ui.enabled &= shown;
++            let foot = sub(all, 0., all.height() - 150., all.width(), 150.);
++            ui.painter().gradient(foot, 0., Color::black(0.), Color::black(0.86), vec2(0., 1.));
++            ui.painter().gradient(sub(all, 0., 0., all.width(), 70.), 0., Color::black(0.45), Color::black(0.), vec2(0., 1.));
++            if icon(ui, "lying-close", sub(a, a.width() - 34., 2., 40., 40.), Icon::Close, tr("Close player"), false) {
++                self.stand_up()
++            }
++            let row = sub(a, 0., a.height() - 62. + (1. - t) * 10., a.width(), 50.);
++            let side = (row.width() * 0.5 - 150.).max(60.);
++            if words {
++                self.now_cover(ui, sub(row, 0., 2., 46., 46.));
++                text(ui, sub(row, 58., 4., side - 100., 22.), item_title(&song.uri, &song.title), 15., Weight::Semibold, WHITE);
++                text(ui, sub(row, 58., 25., side - 100., 20.), &song.artist_names, 13., Weight::Regular, Color::white(0.7));
++            }
++            self.transport(ui, row.center(), 1.);
++            self.heart(ui, "lying-like", sub(row, row.width() - 40., 5., 40., 40.), &song, 1.1);
++            self.phone_progress(ui, sub(row, 0., -40., row.width(), 40.))
++        });
++        true
++    }
++    fn stand_up(&mut self) {
++        self.v.lying_closed = true;
++        #[cfg(target_os = "android")]
++        android::rotate(false)
 +    }
 +
 +    pub fn phone_layout(&mut self, ctx: &mut Context) {
@@ -8530,7 +9811,7 @@ index 0000000..c7f297c
 +            ui.clip = all;
 +            let dark = css::active().bg_top.unwrap_or(Color::BLACK);
 +            ui.painter().gradient(all, 0., color.lerp(dark, 0.30), color.lerp(dark, 0.88), vec2(0., 1.));
-+            let wash = ui.ctx.animate_bool(Id::new("living-stage"), words && self.living(), Tuning::SMOOTH).clamp(0., 1.);
++            let wash = ui.ctx.animate_bool(Id::new("living-stage"), if words { self.living() } else { self.living_player() && !film }, Tuning::SMOOTH).clamp(0., 1.);
 +            if wash > 0.002 {
 +                ui.painter().fill(all, 0., Color::black(wash));
 +                self.living_wash(ui, all, 0., false, wash)
@@ -8607,7 +9888,8 @@ index 0000000..c7f297c
 +                self.phone_progress(ui, line)
 +            }
 +            self.transport(ui, vec2(a.center().x, mid), (a.width() / 268.).clamp(1., 1.45));
-+            let n = 4.;
++            let turns = words && cfg!(target_os = "android");
++            let n = if turns { 5. } else { 4. };
 +            let step = (tools.width() - 40.) / (n - 1.);
 +            let at = |i: f32| rect(tools.left() - 8. + i * (step + 16. / (n - 1.)), tools.top(), 40., 40.);
 +            let away = self.away_name();
@@ -8623,6 +9905,10 @@ index 0000000..c7f297c
 +            }
 +            if icon(ui, "stage-words", at(2.), Icon::Lyrics, tr("Lyrics"), self.v.stage.mode == 1) {
 +                self.show_mode(1 - self.v.stage.mode.min(1))
++            }
++            #[cfg(target_os = "android")]
++            if turns && icon(ui, "stage-turn", at(4.), Icon::Expand, tr("Lyrics on the whole screen"), false) {
++                android::rotate(true)
 +            }
 +            if icon(ui, "stage-next", at(3.), Icon::MusicQueue, tr("Queue"), self.v.pane == Pane::Queue) {
 +                self.flip(Pane::Queue)
@@ -8849,7 +10135,7 @@ index 1db6acc..32328c8 100644
              self.skip(1)
          } else {
 diff --git a/crates/mystify/src/session.rs b/crates/mystify/src/session.rs
-index bbbb66d..3f27727 100644
+index bbbb66d..082bf25 100644
 --- a/crates/mystify/src/session.rs
 +++ b/crates/mystify/src/session.rs
 @@ -165,6 +165,7 @@ fn seek_target(from: u64, by: i64, duration: u64) -> u64 {
@@ -8860,7 +10146,15 @@ index bbbb66d..3f27727 100644
          "Rate limited" => tr("Spotify Connect is rate limited. Try again in a minute.").into(),
          "Refreshing session" => tr("Refreshing Spotify session…").into(),
          "Connect request timed out" | "Connect unavailable" => {
-@@ -319,6 +320,7 @@ impl PreloadedDesk {
+@@ -312,6 +313,7 @@ impl PreloadedDesk {
+             }
+             extra.quality_split = true;
+         }
++        let fades_migrated = extra.begin_fades();
+         let close_migrated = !extra.close_behavior_v2;
+         if close_migrated {
+             extra.close_behavior = CloseBehavior::Quit;
+@@ -319,6 +321,7 @@ impl PreloadedDesk {
          }
          extra.validate_eq();
          mystify_core::spclient::set_audio_quality(extra.audio_quality);
@@ -8868,7 +10162,16 @@ index bbbb66d..3f27727 100644
          let cached_access = extra.dj_access;
          let skin = extra.skin.unwrap_or_default();
          crate::crash::record(
-@@ -861,10 +863,7 @@ impl Desk {
+@@ -480,7 +483,7 @@ impl PreloadedDesk {
+             loading,
+             serial,
+             restore,
+-            needs_save: language_first || new_id || search_history_migrated || close_migrated,
++            needs_save: language_first || new_id || search_history_migrated || fades_migrated || close_migrated,
+             net_ctl,
+         }
+     }
+@@ -861,10 +864,7 @@ impl Desk {
      }
      /// Closes the lyrics where they lie over the page.
      fn uncover(&mut self) {
@@ -8880,7 +10183,7 @@ index bbbb66d..3f27727 100644
      }
      pub fn switch(&mut self, r: Route) {
          self.v.menu = None;
-@@ -1289,7 +1288,7 @@ impl Desk {
+@@ -1289,7 +1289,7 @@ impl Desk {
              state.cluster.as_ref().filter(|c| c.active_is_remote(&self.extra.connect_id))
                  .map(|c| c.active_device_id.as_str())
          } else { None };
@@ -8889,7 +10192,7 @@ index bbbb66d..3f27727 100644
              let receipt = self.connect.seek_ab(key, ms);
              self.v.remote_ab.requested(receipt, Instant::now(), ms);
          }
-@@ -1297,7 +1296,7 @@ impl Desk {
+@@ -1297,7 +1297,7 @@ impl Desk {
  
      fn active_remote_id(&self, local: &PlayerState) -> Option<String> {
          // The local queue drives DLNA even though the local audio output is paused.
@@ -8898,7 +10201,7 @@ index bbbb66d..3f27727 100644
              return None;
          }
          let cluster = self.v.connect.cluster.as_ref()?;
-@@ -1309,6 +1308,40 @@ impl Desk {
+@@ -1309,6 +1309,40 @@ impl Desk {
          }
          cluster.active().map(|_| cluster.active_device_id.clone())
      }
@@ -8939,7 +10242,7 @@ index bbbb66d..3f27727 100644
      fn pause_active(&mut self) {
          if self.upnp_pause() { return; }
          if let Some(id) = self.remote_target().map(str::to_owned) {
-@@ -1422,13 +1455,31 @@ impl Desk {
+@@ -1422,13 +1456,31 @@ impl Desk {
      }
      /// Moves what plays on the active device to `to`.
      pub fn connect_transfer(&mut self, ctx: &mut Context, to: &str) {
@@ -8973,7 +10276,7 @@ index bbbb66d..3f27727 100644
              return;
          }
          if from == self.v.connect.local_id
-@@ -1440,7 +1491,7 @@ impl Desk {
+@@ -1440,7 +1492,7 @@ impl Desk {
          {
              ctx.toast(
                  Some(Icon::Info),
@@ -8982,7 +10285,7 @@ index bbbb66d..3f27727 100644
              );
              return;
          }
-@@ -1523,7 +1574,7 @@ impl Desk {
+@@ -1523,7 +1575,7 @@ impl Desk {
              .or_else(|| {
                  device.map(|d| {
                      if d.is_self {
@@ -8991,7 +10294,7 @@ index bbbb66d..3f27727 100644
                      } else {
                          tf("Playing on {device}", &[("device", &d.name)])
                      }
-@@ -1574,6 +1625,7 @@ impl Desk {
+@@ -1574,6 +1626,7 @@ impl Desk {
              self.v.connect = snapshot;
              if error_changed {
                  if let Some(message) = error {
@@ -8999,7 +10302,7 @@ index bbbb66d..3f27727 100644
                      ctx.toast(Some(Icon::Warning), connect_toast(&message));
                  }
              }
-@@ -1610,7 +1662,7 @@ impl Desk {
+@@ -1610,7 +1663,7 @@ impl Desk {
                  .as_ref()
                  .map(|c| c.active_device_id.as_str())
                  .unwrap_or_default();
@@ -9008,7 +10311,7 @@ index bbbb66d..3f27727 100644
                  self.v.connect_pending = None;
              }
          }
-@@ -1766,6 +1818,9 @@ impl Desk {
+@@ -1766,6 +1819,9 @@ impl Desk {
          self.v.last_tray = Some((tip, playing));
      }
      pub fn start(&mut self, label: &str, uri: &str, ts: &[Track], idx: usize) {
@@ -9018,7 +10321,7 @@ index bbbb66d..3f27727 100644
          if ts.is_empty() {
              return;
          }
-@@ -1788,8 +1843,14 @@ impl Desk {
+@@ -1788,8 +1844,14 @@ impl Desk {
          }
          // By place, not by song: a list may have the same one twice.
          let start = ts.iter().take(idx).filter(|t| !self.track_blocked(t)).count().min(tracks.len() - 1);
@@ -9034,7 +10337,7 @@ index bbbb66d..3f27727 100644
      }
      pub fn single(&mut self, t: &Track) {
          if !t.is_playable() || self.track_blocked(t) {
-@@ -1801,7 +1862,9 @@ impl Desk {
+@@ -1801,7 +1863,9 @@ impl Desk {
          self.v.started = true;
          self.v.pending_play = None;
          self.v.restore = None;
@@ -9045,7 +10348,7 @@ index bbbb66d..3f27727 100644
      }
      pub fn play_route(&mut self, ctx: &mut Context, r: Route) {
          // A pressed play button picks from DJ; opening the card only opens the menu.
-@@ -2008,16 +2071,17 @@ impl Desk {
+@@ -2008,16 +2072,17 @@ impl Desk {
          let ab_device = if self.v.connect_pending.is_none() && !self.v.connect_remote.is_empty() {
              Some(self.v.connect_remote.as_str())
          } else { None };
@@ -9065,7 +10368,7 @@ index bbbb66d..3f27727 100644
          self.track_transition(ctx, &display);
          self.audio = self.apply_upnp_display(&display);
          self.tick_listening();
-@@ -2039,6 +2103,10 @@ impl Desk {
+@@ -2039,6 +2104,10 @@ impl Desk {
                  self.refresh_playlist_if_stale(&liked);
              }
          }
@@ -9076,7 +10379,7 @@ index bbbb66d..3f27727 100644
          self.v.was_focused = focused;
          self.extra.graphics.apply(ctx, self.extra.eco, self.extra.reduce);
          self.jobs.woken.store(false, std::sync::atomic::Ordering::Release);
-@@ -2105,7 +2173,9 @@ impl Desk {
+@@ -2105,7 +2174,9 @@ impl Desk {
          self.v.startup_deferred_done = true;
          if !cfg!(test) {
              self.jobs.dj_access();
@@ -9087,7 +10390,7 @@ index bbbb66d..3f27727 100644
          }
          if !self.v.history_loading && self.v.history_at == 0. {
              self.v.history_loading = true;
-@@ -2204,6 +2274,19 @@ impl Desk {
+@@ -2204,6 +2275,22 @@ impl Desk {
              }
          }
      }
@@ -9099,6 +10402,9 @@ index bbbb66d..3f27727 100644
 +        if let Some(m) = &mut self.media {
 +            (m.liked, m.stops) = (liked, stops)
 +        }
++        if self.audio.now_playing.is_some() && android::resumes() && !self.audio.is_playing() {
++            self.toggle()
++        }
 +        android::sleep_at(match &self.v.sleep {
 +            Some(SleepTimer::Minutes { until, .. }) => Some(*until),
 +            _ => None,
@@ -9107,7 +10413,7 @@ index bbbb66d..3f27727 100644
      pub fn windows(&mut self, win: Option<&Window>, now: f64) {
          let Some(w) = win else { return };
          self.desktop.set_window(w);
-@@ -2212,8 +2295,16 @@ impl Desk {
+@@ -2212,8 +2299,16 @@ impl Desk {
              self.v.media_tried = false
          } else if !self.v.media_tried && now > 0.25 {
              self.v.media_tried = true;
@@ -9155,7 +10461,7 @@ index 9215f8b..4fcb873 100644
              Event::ConnectTracks(requested, tracks) => self.remote_tracks_loaded(requested, tracks),
              Event::Earlier(tracks) => self.player.send(PlayerCommand::SetEarlier(tracks)),
 diff --git a/crates/mystify/src/settings.rs b/crates/mystify/src/settings.rs
-index c64eee5..2edde90 100644
+index c64eee5..25b656e 100644
 --- a/crates/mystify/src/settings.rs
 +++ b/crates/mystify/src/settings.rs
 @@ -192,7 +192,7 @@ impl Desk {
@@ -9229,6 +10535,22 @@ index c64eee5..2edde90 100644
                  // Always reserve the status row height so skipping songs never shifts the page layout.
                  let a = row(ui, 26.);
                  let format = &this.audio.format_label;
+@@ -555,12 +578,12 @@ impl Desk {
+             tr("Playback"),
+             tr("Transitions and track advancement"),
+             |this, ui| {
+-                if this.setting_switch(ui, tr("Crossfade songs"), this.extra.crossfade) {
+-                    this.extra.crossfade ^= true;
++                if this.setting_switch(ui, tr("Crossfade songs"), this.extra.crossfade.0) {
++                    this.extra.crossfade.0 ^= true;
+                     this.extra.apply_sound(&this.player);
+                     this.save()
+                 }
+-                if this.extra.crossfade {
++                if this.extra.crossfade.0 {
+                     this.crossfade_length(ui)
+                 }
+                 setting_hint(ui, tr("The end of a song fades into the start of the next one."));
 @@ -664,24 +687,24 @@ impl Desk {
                      this.extra.wide_bar ^= true;
                      this.save()
@@ -9258,7 +10580,7 @@ index c64eee5..2edde90 100644
                      this.extra.custom_css ^= true;
                      this.save();
                  }
-@@ -787,6 +810,54 @@ impl Desk {
+@@ -787,6 +810,77 @@ impl Desk {
          );
      }
  
@@ -9292,9 +10614,32 @@ index c64eee5..2edde90 100644
 +                switch(ui, tr("More color while nobody sings"), |e| &mut e.no_lyric_solo);
 +                switch(ui, tr("Colors spread into the next song"), |e| &mut e.no_lyric_spread);
 +                switch(ui, tr("Colors follow the video"), |e| &mut e.no_lyric_film);
++                switch(ui, tr(if phone::handheld() { "Colors react to touch and tilt" } else { "Colors react to the pointer" }), |e| &mut e.no_lyric_touch);
++                switch(ui, tr("Colors behind the big player"), |e| &mut e.no_player_live);
 +                switch(ui, tr("Blur lines that aren't sung"), |e| &mut e.no_lyric_blur);
 +                switch(ui, tr("Colors in the mini player"), |e| &mut e.no_lyric_mini);
 +                this.color_turn(ui);
++            }
++            let mut switch = |ui: &mut Ui, label: &str, pick: Pick| {
++                let off = *pick(&mut this.extra);
++                if this.setting_switch(ui, label, !off) {
++                    *pick(&mut this.extra) = !off;
++                    this.save()
++                }
++                !off
++            };
++            let voiced = switch(ui, tr("Words move with the voice"), |e| &mut e.no_lyric_voice);
++            setting_hint(ui, tr("Held notes move more than quick words, and lines arrive just before they are sung."));
++            if voiced {
++                let b = this.setting(ui, tr("Movement of the words"));
++                // Lively is what one begins with, but it belongs between the others.
++                let order = [1u8, 0, 2];
++                let mut at = order.iter().position(|f| *f == this.extra.lyric_force).unwrap_or(1);
++                let labels = [tr("Calm"), tr("Lively"), tr("Intense")];
++                if ui.in_rect("lyric-force", b, |ui| ui.add(Segmented::new(&mut at, &labels).width(b.width()))).changed() {
++                    this.extra.lyric_force = order[at];
++                    this.save()
++                }
 +            }
 +            let mut switch = |ui: &mut Ui, label: &str, pick: Pick| {
 +                let off = *pick(&mut this.extra);
@@ -9313,7 +10658,7 @@ index c64eee5..2edde90 100644
      /// How lyrics are shown.
      fn lyrics_settings(&mut self, ui: &mut Ui) {
          self.settings_card(
-@@ -937,6 +1008,7 @@ impl Desk {
+@@ -937,6 +1031,7 @@ impl Desk {
                      this.save();
                  }
                  setting_hint(ui, tr(this.extra.download_quality.detail()));
@@ -9321,7 +10666,7 @@ index c64eee5..2edde90 100644
                  let a = this.setting(ui, tr("Download folder"));
                  if pill(ui, "download-folder", a, tr("Change…"), Some(Icon::Folder), false) {
                      this.pick_download_folder(ui.ctx, None);
-@@ -945,6 +1017,7 @@ impl Desk {
+@@ -945,6 +1040,7 @@ impl Desk {
                  let a = row(ui, 22.);
                  let l = clamp(ui, &folder, 12.5, Weight::Regular, (a.width() - 12.).max(40.), 1);
                  ui.painter().text(vec2(a.left() + 12., a.center().y - l.size.y * 0.5), &l, faint_color());
@@ -9329,7 +10674,7 @@ index c64eee5..2edde90 100644
                  this.download_list(ui);
                  if let Some(exp) = this.v.export.as_ref() {
                      let (done, total, current, canceling) =
-@@ -1060,6 +1133,7 @@ impl Desk {
+@@ -1060,6 +1156,7 @@ impl Desk {
                      &[("version", updater::CURRENT_VERSION)],
                  );
                  setting_hint(ui, &about);
@@ -9337,7 +10682,7 @@ index c64eee5..2edde90 100644
                  if this.fold(ui, "legal", tr("Legal notices and licenses"), "") {
                      this.fold_body(ui, |this, ui| {
                          para(ui, tr("Spotify and the Spotify logo are trademarks of Spotify or its licensors. Music, artwork, lyrics and other content belong to their respective rights holders."));
-@@ -1089,11 +1163,11 @@ impl Desk {
+@@ -1089,11 +1186,11 @@ impl Desk {
                  if pill(ui, "copy-debug-info", sub(u, u.width() - debug_w, 2., debug_w, 38.), tr("Copy debug info"), Some(Icon::Copy), false) {
                      this.v.copy_debug_info = true
                  }
@@ -9351,7 +10696,7 @@ index c64eee5..2edde90 100644
                  setting_hint(ui, tr("For bug reports: this build, your system, recent errors and any crash summary. No account, file or song names."));
                  setting_hint(ui, tr("PlayPlay resources by SpotiRip-Lossless, CC BY-NC-SA 4.0."));
                  ui.hyperlink(
-@@ -1110,6 +1184,14 @@ impl Desk {
+@@ -1110,6 +1207,14 @@ impl Desk {
              tr("Updates"),
              tr("Check for newer Mystify releases"),
              |this, ui| {
@@ -9366,7 +10711,7 @@ index c64eee5..2edde90 100644
                  let checking = this.updater.checking();
                  let a = row(ui, 36.);
                  let offset = if checking && !this.extra.reduce {
-@@ -1129,6 +1211,24 @@ impl Desk {
+@@ -1129,6 +1234,24 @@ impl Desk {
          );
      }
  
@@ -9392,7 +10737,7 @@ index c64eee5..2edde90 100644
          let b = self.setting(ui, tr("Crossfade length"));
          let mut secs = self.extra.crossfade_secs() as f32;
 diff --git a/crates/mystify/src/shell.rs b/crates/mystify/src/shell.rs
-index b29ee40..78b269d 100644
+index b29ee40..d144ec2 100644
 --- a/crates/mystify/src/shell.rs
 +++ b/crates/mystify/src/shell.rs
 @@ -76,7 +76,7 @@ pub fn step_hover_sidebar(
@@ -9432,33 +10777,39 @@ index b29ee40..78b269d 100644
              self.keys(ctx);
          }
          self.v.editing = false;
-@@ -460,6 +465,7 @@ impl Desk {
+@@ -460,6 +465,13 @@ impl Desk {
                  ctx.theme.glass_tint = opacity.clamp(0., 1.);
              }
          }
 +        phone::cover_edges(ctx);
++        #[cfg(target_os = "android")]
++        {
++            let lying = phone::lying(ctx) && !self.v.lying_closed && self.audio.now_playing.is_some();
++            let tilt = self.living() && self.extra.lively(self.extra.no_lyric_touch) && ctx.time - self.v.washed < 1.;
++            android::needs(lying, lying && self.audio.is_playing(), tilt)
++        }
          let desktop = self.desktop_background(ctx, true);
          if css::spotify() {
              let all = ctx.screen;
-@@ -471,7 +477,7 @@ impl Desk {
+@@ -471,7 +483,7 @@ impl Desk {
                      self.backdrop(ctx, g);
                  }
              }
 -            self.spotify_layout(ctx)
-+            if phone::narrow(ctx) { self.phone_layout(ctx) } else { self.spotify_layout(ctx) }
++            if self.phone_lying(ctx) {} else if phone::narrow(ctx) { self.phone_layout(ctx) } else { self.spotify_layout(ctx) }
          } else {
              if desktop {
                  // It is painted already.
-@@ -493,7 +499,7 @@ impl Desk {
+@@ -493,7 +505,7 @@ impl Desk {
              } else {
                  self.backdrop(ctx, g);
              }
 -            self.layout(ctx)
-+            if phone::narrow(ctx) { self.phone_layout(ctx) } else { self.layout(ctx) }
++            if self.phone_lying(ctx) {} else if phone::narrow(ctx) { self.phone_layout(ctx) } else { self.layout(ctx) }
          }
          self.overlays(ctx, show_news);
          if let Some(input) = preview_input {
-@@ -512,8 +518,10 @@ impl Desk {
+@@ -512,8 +524,10 @@ impl Desk {
                      || !self.prefs.repeat.eq_ignore_ascii_case(match self.local.repeat {
                          RepeatMode::Off => "off", RepeatMode::Context => "context", RepeatMode::Track => "track",
                      }))));
@@ -9471,7 +10822,7 @@ index b29ee40..78b269d 100644
              self.save();
          }
          #[cfg(feature = "lab")]
-@@ -626,6 +634,9 @@ impl Desk {
+@@ -626,6 +640,9 @@ impl Desk {
              };
              region(ctx, "glass-lyrics-page", lyrics_box, |ui| {
                  ui.opacity = (1. - expand * 2.).max(0.) * lang_alpha;
@@ -9649,7 +11000,7 @@ index d460869..e599468 100644
          })
      }
 diff --git a/crates/mystify/src/stage.rs b/crates/mystify/src/stage.rs
-index add9182..9d85896 100644
+index add9182..2081785 100644
 --- a/crates/mystify/src/stage.rs
 +++ b/crates/mystify/src/stage.rs
 @@ -182,7 +182,7 @@ impl Desk {
@@ -9686,7 +11037,7 @@ index add9182..9d85896 100644
              .unwrap_or_else(accent_color);
          region(ctx, "stage", area.translate(vec2(0., 12. * (1. - t))), |ui| {
              ui.opacity = t;
-+            let wash = ui.ctx.animate_bool(Id::new("living-stage"), words && self.living(), Tuning::SMOOTH).clamp(0., 1.);
++            let wash = ui.ctx.animate_bool(Id::new("living-stage"), if words { self.living() } else { self.living_player() && !self.video_behind() }, Tuning::SMOOTH).clamp(0., 1.);
 +            let screen = ui.ctx.screen;
 +            self.living_wash(ui, screen, 0., true, wash * t);
              let a = ui.available();
@@ -9738,10 +11089,225 @@ index add9182..9d85896 100644
              self.now_cover(ui, a)
          }
 diff --git a/crates/mystify/src/sung.rs b/crates/mystify/src/sung.rs
-index 585b80b..15d4a84 100644
+index 585b80b..cb57d6e 100644
 --- a/crates/mystify/src/sung.rs
 +++ b/crates/mystify/src/sung.rs
-@@ -250,6 +250,21 @@ pub fn rows(l: &lyrics::Lyrics, duration: u64) -> Vec<Row> {
+@@ -180,7 +180,7 @@ pub fn looks(words: &[Word], text: &str, l: &TextLayout, now: u64, rtl: bool, wh
+         if !held {
+             // Words that fly by would only tremble.
+             let up = (since / time * std::f32::consts::PI).sin().max(0.) * (time / 260.).min(1.);
+-            out.push((w.start, Sung { lit, lift: 0.1 * up, grow: 0.018 * up, center: (left + right) * 0.5, glow: glow.fade(0.5 * up), reach: 0.26 }));
++            out.push((w.start, Sung { lit, lift: 0.1 * up, grow: 0.018 * up, center: (left + right) * 0.5, glow: glow.fade(0.5 * up), reach: 0.26, ..Default::default() }));
+             continue;
+         }
+         for (at, c) in text[w.start..w.end].char_indices() {
+@@ -191,11 +191,204 @@ pub fn looks(words: &[Word], text: &str, l: &TextLayout, now: u64, rtl: bool, wh
+             let t = moment(w, x, place);
+             let rise = smooth((now as f32 - (t - 180.).max(w.from as f32)) / 260.);
+             let up = rise * (1. - smooth((now as f32 - t - 120.) / (SETTLE as f32 - 120.)));
+-            out.push((at, Sung { lit, lift: 0.12 * up, grow: 0.03 * up, center, glow: glow.fade(0.8 * up), reach: 0.36 }))
++            out.push((at, Sung { lit, lift: 0.12 * up, grow: 0.03 * up, center, glow: glow.fade(0.8 * up), reach: 0.36, ..Default::default() }))
+         }
+     }
+     out
+ }
++/// A word begins to rise this long before it is sung, so that it is up when the voice comes.
++const AHEAD: u64 = 90;
++/// Lines without word timings light up within this.
++const SWEEP: u64 = 1100;
++/// How far sung words stay up until their line is over, and how far below the others wait, in em.
++const UP: f32 = 0.03;
++const LOW: f32 = 0.035;
++
++/// What drives the words besides their timing.
++#[derive(Clone, Copy)]
++pub struct Voice {
++    /// How strong the voice is, from 0 to 1.
++    pub loud: f32,
++    /// How much of everything there is. 1 is lively.
++    pub force: f32,
++    /// The color of the song. Words flash up in it and cool down to white.
++    pub hue: Color,
++}
++
++/// From 0 to 1 without a corner at either end, most of it within a third of a second.
++fn arrive(t: f32) -> f32 {
++    if t <= 0. { 0. } else { 1. - (1. + 13. * t) * (-13. * t).exp() }
++}
++
++/// How much the singer makes of a word: 0 for one that flies by, 1 for a long note.
++fn weight(w: &Word) -> f32 {
++    let time = (w.until - w.from) as f32;
++    // Long words take longer without being held.
++    let per = time / (w.letters.max(1) as f32).sqrt();
++    smooth((per - 110.) / 620.)
++}
++/// A word is still settling for this long after it was sung.
++fn settles(w: &Word) -> u64 {
++    260 + (240. * weight(w)) as u64
++}
++/// The words of a line whose words nobody has timed. The light runs over all of it as it begins,
++/// as anything finer would only be a guess that is seen to be wrong.
++pub fn swept(words: &[Word], from: u64) -> Vec<Word> {
++    let end = words.last().map_or(from, |w| w.until);
++    let whole = (end - from.min(end)).max(1);
++    let part = ((whole / 2).min(SWEEP)) as f64 / whole as f64;
++    let at = |t: u64| from + (t.saturating_sub(from) as f64 * part) as u64;
++    words.iter().map(|w| Word { from: at(w.from), until: at(w.until).max(at(w.from) + 1), cues: w.cues.iter().map(|c| (c.0, at(c.1))).collect(), ..w.clone() }).collect()
++}
++/// [`rest`] for [`voiced`].
++pub fn rest_voiced(words: &[Word], now: u64) -> Option<u64> {
++    if words.iter().any(|w| w.from.saturating_sub(AHEAD) <= now && now < w.until + settles(w)) {
++        return Some(0);
++    }
++    words.iter().find(|w| w.from > now).map(|w| w.from - AHEAD - now)
++}
++/// Like [`looks`], but every word comes forward as it is sung. The words that wait lie a little
++/// behind, so they are smaller. With the voice they come to the front, with a touch of the color of
++/// the song, and stay there until the line is over. The longer a note and the stronger the voice,
++/// the closer the word, and the letters of a held one follow one another.
++#[allow(clippy::too_many_arguments)]
++pub fn voiced(words: &[Word], text: &str, l: &TextLayout, now: u64, rtl: bool, whole: bool, glow: Color, v: Voice) -> Vec<(usize, Sung)> {
++    let mut out = Vec::with_capacity(words.len() + 8);
++    let em = l.font_size;
++    let power = v.force * (0.65 + 0.70 * v.loud.clamp(0., 1.));
++    let (low, small) = (LOW * v.force.min(1.2), 0.045 * v.force);
++    let now = now as f32;
++    for w in words {
++        let (from, until) = (w.from as f32, w.until as f32);
++        let Some((left, right)) = l.span(w.start, w.end) else { continue };
++        let middle = (left + right) * 0.5;
++        if now < from - AHEAD as f32 {
++            out.push((w.start, Sung { lift: -low, grow: -small, center: middle, ..Default::default() }));
++            continue;
++        }
++        let time = until - from;
++        let heavy = weight(w);
++        if now >= until + settles(w) as f32 {
++            out.push((w.start, Sung { lit: Lit::Part(1.), lift: UP, ..Default::default() }));
++            continue;
++        }
++        let width = (right - left).max(1.);
++        let place = |at: usize| {
++            let part = if at <= w.start { None } else { l.span(w.start, at) };
++            part.map_or(0., |(a, b)| (b - a) / width)
++        };
++        // Wide enough to flow through the letters instead of cutting them.
++        let soft = (width * 0.24).clamp(em * 0.20, em * 0.70);
++        let lit = if now < from {
++            Lit::Part(0.)
++        } else if now >= until {
++            Lit::Part(1.)
++        } else if whole {
++            Lit::Part(smooth((now - from) / RISE as f32))
++        } else {
++            let on = progress(w, now as u64, place) * (width + 2. * soft) - soft;
++            if rtl { Lit::Edge { at: right - on, soft: -soft } } else { Lit::Edge { at: left + on, soft } }
++        };
++        // Up fast, down slowly, and both without a corner.
++        let down = settles(w) as f32;
++        let swell = |at: f32, up: f32, end: f32| smooth((now - at + AHEAD as f32) / up) * (1. - smooth((now - end) / down));
++        let look = |at: f32, up: f32, center: f32| {
++            let land = arrive((now - at + AHEAD as f32) / 1000.);
++            Sung {
++                lit,
++                lift: -low + (UP + low) * land + up * 0.022 * heavy * power,
++                grow: -small * (1. - land) + up * (0.012 + 0.052 * heavy) * power,
++                center,
++                glow: glow.lerp(v.hue.alpha(glow.a), 0.35).fade((up * (0.10 + 0.34 * heavy) * power).min(0.7)),
++                reach: 0.24 + 0.08 * heavy,
++                hue: v.hue.fade((up * (0.10 + 0.20 * heavy) * v.force).min(0.5)),
++            }
++        };
++        if heavy < 0.35 || w.letters < 3 || whole {
++            // Words that fly by have no time for all of it.
++            let calm = (time / 200.).clamp(0.45, 1.);
++            out.push((w.start, look(from, swell(from, 130., until - 60.) * calm, middle)));
++            continue;
++        }
++        for (at, c) in text[w.start..w.end].char_indices() {
++            let at = w.start + at;
++            let Some((a, b)) = l.span(at, at + c.len_utf8()) else { continue };
++            let center = (a + b) * 0.5;
++            let x = if rtl { right - center } else { center - left } / width;
++            // Each letter comes up with the light and holds on while the note does.
++            // They land close together, however long the note is.
++            let t = moment(w, x, place).min(from + 50. + 230. * x);
++            let up = swell(t - 40., 220., t.max(until - time * 0.30));
++            let mut s = look(t - 40., up, middle * 0.35 + center * 0.65);
++            s.lift += (now * 0.0300 - x * 4.5).sin() * 0.006 * up * heavy * power;
++            out.push((at, s))
++        }
++    }
++    out
++}
++
++/// Where the voice is within a line at `now`: from the left of its layout, the top and height of
++/// that row, how much there is of it, and the word with what the singer makes of it.
++pub fn spot(words: &[Word], l: &TextLayout, now: u64, rtl: bool) -> Option<(f32, (f32, f32), f32, usize, f32)> {
++    let w = &words[words.partition_point(|w| w.from <= now).checked_sub(1)?];
++    let (left, right) = l.span(w.start, w.end)?;
++    let width = (right - left).max(1.);
++    let on = progress(w, now, |at| if at <= w.start { 0. } else { l.span(w.start, at).map_or(0., |(a, b)| (b - a) / width) });
++    let there = 1. - smooth(now.saturating_sub(w.until) as f32 / 240.);
++    Some((if rtl { right - on * width } else { left + on * width }, l.row_of(w.start)?, there, w.start, weight(w)))
++}
++
++/// How the lines go on to the next one: the sung line leads, and those behind it follow a little
++/// later, the further away the later. Each keeps its own spring, so nothing ever jumps.
++#[derive(Clone, Default)]
++pub struct Cascade {
++    /// Each line follows a first spring with a second one, so that it sets off as softly as it arrives.
++    shifts: Vec<[Spring; 2]>,
++    focus: usize,
++    at: f64,
++    down: bool,
++}
++impl Cascade {
++    /// Seconds between one line and the next.
++    const STEP: f64 = 0.028;
++    const MOST: usize = 6;
++
++    const PACE: Tuning = Tuning::new(0.52, 1.);
++
++    /// The page has moved by `by` points and now shows line `focus`. The lines stay where they were seen.
++    pub fn go(&mut self, lines: usize, focus: usize, by: f32, now: f64) {
++        self.shifts.resize(lines, [Spring::new(0.); 2]);
++        for s in self.shifts.iter_mut().flatten() {
++            s.value += by
++        }
++        (self.focus, self.at, self.down) = (focus, now, by < 0.)
++    }
++    /// Lets them follow, and tells whether any still does.
++    pub fn step(&mut self, now: f64, dt: f32) -> bool {
++        let (focus, since, down) = (self.focus, now - self.at, self.down);
++        let mut moving = false;
++        for (n, s) in self.shifts.iter_mut().enumerate() {
++            if s.iter().all(|s| s.value == 0. && s.velocity == 0.) {
++                continue;
++            }
++            // Those in the way go first.
++            let behind = if down { focus.saturating_sub(n) } else { n.saturating_sub(focus) };
++            moving = true;
++            if since >= behind.min(Self::MOST) as f64 * Self::STEP {
++                let ahead = s[0].step_within(0., Self::PACE, dt, 0.02);
++                let goal = s[0].value;
++                if !s[1].step_within(goal, Self::PACE, dt, 0.05) && !ahead {
++                    *s = [Spring::new(0.); 2]
++                }
++            }
++        }
++        moving
++    }
++    pub fn shift(&self, n: usize) -> f32 {
++        self.shifts.get(n).map_or(0., |s| s[1].value)
++    }
++}
++
+ /// The entry of [`looks`] a byte belongs to.
+ pub fn look_of(looks: &[(usize, Sung)], byte: usize) -> Sung {
+     looks[..looks.partition_point(|l| l.0 <= byte)].last().or(looks.first()).map_or(Sung::default(), |l| l.1)
+@@ -250,6 +443,21 @@ pub fn rows(l: &lyrics::Lyrics, duration: u64) -> Vec<Row> {
      out
  }
  
@@ -9763,7 +11329,72 @@ index 585b80b..15d4a84 100644
  /// Focuses the primary row for smooth scrolling. Keeps scroll anchored on an
  /// earlier still-singing lead line when the latest row is a supporting vocal,
  /// has already finished, or is a shorter ad-lib nested inside that lead's span.
-@@ -505,6 +520,17 @@ mod tests {
+@@ -392,6 +600,64 @@ mod tests {
+         w.iter().map(|w| (w.start, w.end, w.from, w.until)).collect()
+     }
+ 
++    #[test]
++    fn words_move_as_they_are_sung() {
++        let mut ctx = Context::new();
++        let l = ctx.text.layout("go hooold", &TextStyle::new(40.));
++        // A word that flies by, then a long note.
++        let line = line("go hooold", 1000, vec![cue(0, 1000, Some(1160)), cue(3, 1200, Some(3200))]);
++        let words = words(&line, 3000);
++        let look = |now: u64, byte: usize| look_of(&voiced(&words, "go hooold", &l, now, false, false, WHITE, Voice { loud: 0.5, force: 1., hue: Color::hex(0xff8040) }), byte);
++        // It waits below, and is on its way up when the voice comes.
++        assert!(look(800, 0).lift < -0.02 && look(800, 0).grow < -0.03 && look(800, 0).lit == Lit::Part(0.));
++        assert!(look(1000, 0).lift > look(800, 0).lift && matches!(look(1000, 0).lit, Lit::Edge { .. }));
++        let most = |byte: usize| (900..4400).step_by(10).map(|t| look(t, byte).grow).fold(0f32, f32::max);
++        assert!(most(4) > most(0) * 1.5, "{} {}", most(4), most(0));
++        // Sung words stay up, and nothing jumps on the way.
++        assert!(look(2000, 0).lift == UP && look(6000, 5).lift == UP);
++        for byte in [0, 3, 6, 8] {
++            for t in 850..4400 {
++                let (a, b) = (look(t, byte), look(t + 1, byte));
++                assert!((a.lift - b.lift).abs() < 0.005 && (a.grow - b.grow).abs() < 0.005, "{t} {byte} {a:?} {b:?}");
++            }
++        }
++        // It flashes in the color of the song and is white in the end.
++        assert!(look(1080, 0).hue.a > 0.05 && look(6000, 0).hue.a == 0.);
++        let (x, _, there, word, heavy) = spot(&words, &l, 2200, false).unwrap();
++        assert!(word == 3 && heavy > 0.8 && there == 1. && x > look(2200, 3).center * 0.5);
++        assert!(spot(&words, &l, 900, false).is_none());
++        assert_eq!(rest_voiced(&words, 1500), Some(0));
++        assert_eq!(rest_voiced(&words, 6000), None);
++    }
++
++    #[test]
++    fn a_line_that_nobody_timed_lights_up_as_it_begins() {
++        let line = line("one two three four", 2000, vec![]);
++        let words = swept(&words(&line, 6000), 2000);
++        assert!(words[0].from == 2000 && words.last().unwrap().until <= 2000 + SWEEP + 1);
++        assert!(words.windows(2).all(|w| w[0].until <= w[1].from + 1));
++    }
++
++    #[test]
++    fn lines_follow_one_after_the_other() {
++        let mut c = Cascade::default();
++        c.go(12, 3, 80., 10.);
++        let mut now = 10.;
++        let mut before = 80.;
++        assert_eq!(c.shift(3), 80.);
++        let mut frames = 0;
++        while c.step(now, 1. / 120.) {
++            now += 1. / 120.;
++            frames += 1;
++            // The one that is sung is ahead of those below it, which never run into it.
++            assert!(c.shift(3) <= c.shift(4) + 0.6 && c.shift(4) <= c.shift(9) + 0.6, "{} {} {}", c.shift(3), c.shift(4), c.shift(9));
++            assert!((c.shift(3) - before).abs() < 4.);
++            before = c.shift(3);
++        }
++        assert!((60..300).contains(&frames), "{frames}");
++        assert!((0..12).all(|n| c.shift(n) == 0.));
++    }
++
+     #[test]
+     fn interval_uses_server_end_and_bounds() {
+         let mut l = lyrics::Lyrics::default();
+@@ -505,6 +771,17 @@ mod tests {
          assert_eq!(next_supporting_transition(&l, 18_000), Some(3_000));
      }
  
@@ -9833,7 +11464,7 @@ index ac8a170..f30915f 100644
          urls(art).find_map(|u| self.images.get(&*u).map(|i| i.avg))
      }
 diff --git a/crates/mystify/src/updater.rs b/crates/mystify/src/updater.rs
-index bc1a1e3..10dfaea 100644
+index bc1a1e3..225fc3c 100644
 --- a/crates/mystify/src/updater.rs
 +++ b/crates/mystify/src/updater.rs
 @@ -12,30 +12,33 @@ use std::sync::Arc;
@@ -9991,7 +11622,7 @@ index bc1a1e3..10dfaea 100644
 -        sha256,
 -    }))
 +    adapted::prune();
-+    adapted::latest(&http_client(18)?)
++    adapted::latest(&http_client(18)?, false)
  }
  
  fn update_dir() -> PathBuf {
@@ -10220,7 +11851,19 @@ index bc1a1e3..10dfaea 100644
          } else {
              self.status.clone()
          }
-@@ -910,6 +937,10 @@ impl Updater {
+@@ -903,13 +930,21 @@ impl Updater {
+         let p = progress.clone();
+         let r = release.clone();
+         std::thread::spawn(move || {
+-            let _ = tx.send(download_update(&r, &p));
++            // The list was read when the app started. Go to the last version at once, not to the
++            // one that was the last then, whose files may even be gone.
++            let newest = http_client(18).and_then(|c| adapted::latest(&c, true)).ok().flatten();
++            let result = download_update(newest.as_ref().unwrap_or(&r), &p);
++            let _ = tx.send(result);
+         });
+         self.transfer = Some(Transfer { progress, rx });
+     }
  
      pub fn show(&mut self, ctx: &mut Context, reduce: bool) -> bool {
          let now = ctx.time;
@@ -10231,7 +11874,7 @@ index bc1a1e3..10dfaea 100644
          // Poll the background update check.
          if self.check_rx.is_some() {
              let polled = match self.check_rx.as_ref().unwrap().try_recv() {
-@@ -928,7 +959,7 @@ impl Updater {
+@@ -928,7 +963,7 @@ impl Updater {
                          Ok(Ok(Some(release))) => {
                              self.status = tf(
                                  "Update available: Mystify {version}",
@@ -10240,7 +11883,7 @@ index bc1a1e3..10dfaea 100644
                              );
                              self.available = Some(release.clone());
                              if !quiet {
-@@ -1011,7 +1042,13 @@ impl Updater {
+@@ -1011,7 +1046,13 @@ impl Updater {
          }
          let release = self.offer.clone().unwrap();
          let screen = ctx.screen;
@@ -10255,7 +11898,7 @@ index bc1a1e3..10dfaea 100644
          let layer = ctx.layer(Id::new("update-modal-scrim"), Order::Modal);
          ctx.interact(
              Id::new("update-modal-block"),
-@@ -1087,13 +1124,7 @@ impl Updater {
+@@ -1087,13 +1128,7 @@ impl Updater {
                  } else if failed {
                      self.status.clone()
                  } else {
@@ -10270,7 +11913,7 @@ index bc1a1e3..10dfaea 100644
                  };
                  center(
                      ui,
-@@ -1103,6 +1134,28 @@ impl Updater {
+@@ -1103,6 +1138,28 @@ impl Updater {
                      Weight::Medium,
                      MUTED,
                  );
@@ -10299,7 +11942,7 @@ index bc1a1e3..10dfaea 100644
                  let primary_label = if downloading {
                      if paused {
                          tr("Resume")
-@@ -1139,6 +1192,8 @@ impl Updater {
+@@ -1139,6 +1196,8 @@ impl Updater {
              } else if self.ready.is_some() {
                  let mut staged = self.ready.take().unwrap();
                  match staged.install() {
@@ -10308,7 +11951,7 @@ index bc1a1e3..10dfaea 100644
                      Ok(()) => {
                          self.installed = true;
                          self.restarting = true;
-@@ -1436,7 +1491,19 @@ fn parse_changelog(markdown: &str) -> Vec<ChangelogLine> {
+@@ -1436,7 +1495,19 @@ fn parse_changelog(markdown: &str) -> Vec<ChangelogLine> {
  
  // Keep the full in-app changelog available offline, including for manual upgrades.
  fn changelog_items() -> Vec<ChangelogLine> {
@@ -10329,7 +11972,7 @@ index bc1a1e3..10dfaea 100644
  }
  
  #[cfg(test)]
-@@ -1485,7 +1552,8 @@ impl News {
+@@ -1485,7 +1556,8 @@ impl News {
              return None;
          }
          let dir = user_data::data_dir();
@@ -10339,7 +11982,7 @@ index bc1a1e3..10dfaea 100644
              pending: Some(dir),
              ..Self::default()
          })
-@@ -1636,12 +1704,11 @@ mod tests {
+@@ -1636,12 +1708,11 @@ mod tests {
      use super::*;
  
      #[test]
@@ -10354,7 +11997,7 @@ index bc1a1e3..10dfaea 100644
          }
      }
  
-@@ -1667,6 +1734,7 @@ mod tests {
+@@ -1667,6 +1738,7 @@ mod tests {
          // The release workflow asks for the same.
          assert_eq!(include_str!("../../../RELEASE_NOTES.md").lines().next(), Some(&*format!("# Mystify {CURRENT_VERSION}")));
          assert!((1..=3).contains(&highlights().count()));
@@ -10362,7 +12005,7 @@ index bc1a1e3..10dfaea 100644
          let full = changelog_items();
          assert!(full.len() >= highlights().count());
          assert!(full.iter().all(|l| !l.text.contains('`') && !l.text.contains("**")));
-@@ -1712,16 +1780,19 @@ mod tests {
+@@ -1712,16 +1784,19 @@ mod tests {
      fn quiet_update_banner_respects_dismiss_and_manual_open() {
          let mut up = Updater::default();
          up.available = Some(UpdateRelease {
@@ -10390,7 +12033,7 @@ index bc1a1e3..10dfaea 100644
          assert!(up.visible());
          assert_eq!(up.banner_version(""), None);
 diff --git a/crates/mystify/src/verse.rs b/crates/mystify/src/verse.rs
-index a945c51..8434a29 100644
+index a945c51..2f310be 100644
 --- a/crates/mystify/src/verse.rs
 +++ b/crates/mystify/src/verse.rs
 @@ -1,12 +1,13 @@
@@ -10399,16 +12042,27 @@ index a945c51..8434a29 100644
  use rust_glass::{
 +    paint::Sung,
      text::TextLayout,
-     widgets::scroll::{scroll_to, set_scroll_offset},
+-    widgets::scroll::{scroll_to, set_scroll_offset},
++    widgets::scroll::{scroll_position, scroll_to, set_scroll_offset},
  };
  use mystify_core::readings::{self, LineReading};
  use std::rc::Rc;
 -use sung::{attached_supporting_words, focused_row, is_row_active, look_of, looks, next_lyric_transition, next_supporting_transition, rest, rows, Row};
-+use sung::{alone, attached_supporting_words, focused_row, is_row_active, look_of, looks, next_lyric_transition, next_supporting_transition, rest, rows, Row};
++use sung::{alone, attached_supporting_words, focused_row, is_row_active, look_of, looks, next_lyric_transition, next_supporting_transition, rest, rest_voiced, rows, spot, swept, voiced, Cascade, Row, Voice};
  
  /// Computes the repaint delay for synced lyrics so unfocused visible windows stay
  /// in sync with lyric transitions instead of stalling for 1000 ms, while capping
-@@ -69,7 +70,7 @@ impl Stack {
+@@ -37,6 +38,9 @@ const RUBY_LEADING: f32 = 1.5;
+ 
+ /// The player tells its position 40 times a second, which light that moves over a letter shows.
+ /// This goes on evenly in between.
++/// A line comes into place this long before it is sung.
++const ARRIVES: u64 = 420;
++
+ fn clock(ui: &mut Ui, pos: u64, playing: bool) -> u64 {
+     let (id, time) = (ui.make_id("clock"), ui.ctx.time);
+     let ms = match ui.ctx.try_get::<(f64, f64)>(id) {
+@@ -69,7 +73,7 @@ impl Stack {
          words: &str,
          translation_text: Option<&str>,
          reading: Option<&LineReading>,
@@ -10417,7 +12071,7 @@ index a945c51..8434a29 100644
          style: &TextStyle,
      ) -> Self {
          let size = style.size;
-@@ -91,7 +92,7 @@ impl Stack {
+@@ -91,7 +95,7 @@ impl Stack {
          let tr_style = TextStyle { size: (size * 0.62).max(13.), weight: Weight::Medium, ..*style };
          let translation = translation_text
              .map(str::trim)
@@ -10426,7 +12080,7 @@ index a945c51..8434a29 100644
              .map(|t| (after_latin + size * 0.14, ui.layout_text(t, &tr_style)));
          let height = translation
              .as_ref()
-@@ -113,6 +114,25 @@ fn dots(ui: &mut Ui, at: Vec2, size: f32, part: f32, shown: f32, dim: Color, sti
+@@ -113,6 +117,25 @@ fn dots(ui: &mut Ui, at: Vec2, size: f32, part: f32, shown: f32, dim: Color, sti
      }
  }
  
@@ -10452,7 +12106,7 @@ index a945c51..8434a29 100644
  /// A quiet switch below the lyrics.
  fn chip(ui: &mut Ui, key: &str, a: Rect, label: &str, on: bool) -> bool {
      let (r, h) = hit(ui, key, a, label);
-@@ -173,6 +193,10 @@ fn has_copyable_lyrics(l: &lyrics::Lyrics) -> bool {
+@@ -173,6 +196,10 @@ fn has_copyable_lyrics(l: &lyrics::Lyrics) -> bool {
      })
  }
  
@@ -10463,7 +12117,7 @@ index a945c51..8434a29 100644
  /// Joins all non-empty lyric lines into clean plain text for copying, skipping instrumental markers.
  pub fn format_lyrics_text(l: &lyrics::Lyrics) -> String {
      let mut out = Vec::with_capacity(l.lines.len());
-@@ -436,6 +460,25 @@ impl Desk {
+@@ -436,6 +463,25 @@ impl Desk {
          true
      }
  
@@ -10489,7 +12143,7 @@ index a945c51..8434a29 100644
      /// How the lines of a song are read, once that is worked out.
      fn readings(&mut self, uri: &str, l: &lyrics::Lyrics) -> Option<Arc<Vec<LineReading>>> {
          let (furigana, latin) = readings::wanted(l.lines.iter().map(|l| l.words.as_str()));
-@@ -455,7 +498,11 @@ impl Desk {
+@@ -455,7 +501,11 @@ impl Desk {
      /// How the lyrics can be read, where there is a choice.
      fn verse_foot(&mut self, ui: &mut Ui, a: Rect, l: &lyrics::Lyrics, flat: bool) {
          let (furigana, latin) = readings::wanted(l.lines.iter().map(|l| l.words.as_str()));
@@ -10502,7 +12156,7 @@ index a945c51..8434a29 100644
          let chips: Vec<_> = chips.into_iter().filter(|c| c.0).map(|c| (c.1, ui.ctx.measure(c.1, 12., Weight::Semibold).x + 20., c.2, c.3)).collect();
          let mut taken = chips.iter().map(|c| c.1 + 6.).sum::<f32>();
          // Three buttons stand next to them.
-@@ -492,6 +539,9 @@ impl Desk {
+@@ -492,6 +542,9 @@ impl Desk {
              self.ensure(&key)
          }
          let page = self.pages.get(&key).cloned();
@@ -10512,7 +12166,7 @@ index a945c51..8434a29 100644
          let Some(Page::Lyrics(l)) = page.as_deref() else {
              if self.v.offline && !is_local {
                  state(
-@@ -523,23 +573,26 @@ impl Desk {
+@@ -523,23 +576,28 @@ impl Desk {
              return;
          };
          let found = self.readings(&song.uri, l);
@@ -10528,7 +12182,10 @@ index a945c51..8434a29 100644
 +        let flat = big && !live && css::spotify();
          // Black text needs a cover that is bright enough, and the big player is dark at the bottom.
          let dark = self.v.expanded || self.cover_color(Some((&song.art, song.color))).luma() < 0.36;
-         let size = if flat {
+-        let size = if flat {
++        let size = if self.v.bare_lyrics {
++            (a.height() * 0.118).clamp(28., 60.)
++        } else if flat {
              (width * 0.034).clamp(18., 48.)
 +        } else if live {
 +            (width * 0.043).clamp(if phone::narrow(ui.ctx) { 25. } else { 20. }, 60.)
@@ -10542,7 +12199,18 @@ index a945c51..8434a29 100644
          let wrap = width * if big { 0.83 } else { 0.90 };
          let style = TextStyle::new(size).weight(Weight::Bold).wrap(wrap).align(if centered {
              TextAlign::Center
-@@ -572,7 +625,7 @@ impl Desk {
+@@ -549,8 +607,8 @@ impl Desk {
+             TextAlign::Left
+         });
+         let (furigana, latin) = readings::wanted(l.lines.iter().map(|l| l.words.as_str()));
+-        let b = rect(a.center().x - width * 0.5, a.top(), width, (a.height() - 40.).max(1.));
+-        if !l.lines.is_empty() && self.find_lyrics(ui, b, song, l, synced) { return; }
++        let b = rect(a.center().x - width * 0.5, a.top(), width, (a.height() - if self.v.bare_lyrics { 0. } else { 40. }).max(1.));
++        if !self.v.bare_lyrics && !l.lines.is_empty() && self.find_lyrics(ui, b, song, l, synced) { return; }
+         let done = ui.in_rect(("verse", &song.uri, big), b, |ui| {
+             let offset = self.extra.effective_lyric_offset(&song.uri);
+             let now = clock(ui, pos, playing).saturating_add_signed(offset);
+@@ -572,7 +630,7 @@ impl Desk {
                              let mut h = Stack::new(ui, &lyric.words, lyric.translation.as_deref(), reading(i), show, row_style).height;
                              if !lyric.is_background {
                                  if let Some(bg_text) = lyric.background_words.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
@@ -10551,29 +12219,73 @@ index a945c51..8434a29 100644
                                  }
                              }
                              h + if lyric.is_background { pad * 0.65 } else { pad }
-@@ -588,6 +641,9 @@ impl Desk {
+@@ -587,7 +645,19 @@ impl Desk {
+             if laid.0.is_empty() {
                  return false;
              }
-             let active = if synced { focused_row(&laid.0, l, now) } else { None };
+-            let active = if synced { focused_row(&laid.0, l, now) } else { None };
++            let voice = live && synced && self.voiced_lyrics();
++            let mut active = if synced { focused_row(&laid.0, l, now) } else { None };
++            if let Some(next) = active.filter(|_| voice).and_then(|_| focused_row(&laid.0, l, now + ARRIVES)) {
++                // The next line comes into place just before it is sung, unless the last word still sounds.
++                if active.is_some_and(|n| laid.0[n].words.last().is_none_or(|w| w.until <= now + 40)) {
++                    active = Some(next)
++                }
++            }
++            let sound = Voice { loud: self.v.pulse.voice(ui.ctx.time), force: self.extra.lyric_force(), hue: living::vivid(ui.ctx) };
++            let throb = if voice { self.v.pulse.beat(ui.ctx.time) * 0.006 * sound.force } else { 0. };
 +            // Ends a little early, so that the page is itself again when the voice comes back.
 +            let solo = live && active.is_some_and(|n| alone(&laid.0, n, now, song.duration_ms));
 +            self.v.solo = (solo, ui.ctx.time);
              // The first line stands at the top until the song has got far enough to scroll.
              // Dots take no room before and after their time.
              let height = |n: usize| if laid.0[n].line.is_some() || active == Some(n) { laid.1[n] } else { 0. };
-@@ -607,11 +663,20 @@ impl Desk {
+@@ -607,22 +677,80 @@ impl Desk {
              if let Some(ms) = next_supporting_transition(l, now) {
                  wake(ms);
              }
++            if voice {
++                if let Some(r) = laid.0.get(laid.0.partition_point(|r| r.from <= now + ARRIVES)) {
++                    wake(r.from - ARRIVES - now)
++                }
++            }
++            let cascade = id.with("cascade");
++            let mut fall: Cascade = ui.ctx.try_get(cascade).unwrap_or_default();
++            if voice && fall.step(ui.ctx.time, ui.ctx.dt) {
++                wake(0);
++                ui.ctx.request_repaint();
++                ui.ctx.set(cascade, fall.clone())
++            }
++            if voice {
++                self.v.lyric_drift = (fall.shift(n) / b.height().max(1.), ui.ctx.time)
++            }
 +            let blur = !self.extra.eco && !self.extra.no_lyric_blur && self.extra.graphics != Graphics::Off;
 +            let reading_ahead = ui.ctx.time < resume;
 +            if live && reading_ahead {
 +                ui.ctx.request_repaint_after(Duration::from_secs_f64((resume - ui.ctx.time).max(0.02)))
 +            }
              let fade = (b.height() * 0.22).min(size * 2.7);
+-            ScrollArea::new().id("lines").height(b.height()).fade(fade, fade).show(ui, |ui| {
 +            let solo = solo && !reading_ahead && !self.extra.no_lyric_solo;
-+            let faint = 1. - 0.55 * ui.ctx.animate_bool(id.with("solo"), solo, Tuning::new(0.9, 1.)).clamp(0., 1.);
-             ScrollArea::new().id("lines").height(b.height()).fade(fade, fade).show(ui, |ui| {
++            let faint = 1. - if voice { 0.30 } else { 0.55 } * ui.ctx.animate_bool(id.with("solo"), solo, Tuning::new(0.9, 1.)).clamp(0., 1.);
++            // The light that runs along with the voice, one for each line that still has some. They lie
++            // under the list, whose edges would cut them, and so are those of the last frame.
++            let lights = id.with("lights");
++            let shining: Vec<(Vec2, f32, f32)> = ui.ctx.try_get(lights).unwrap_or_default();
++            if voice && !shining.is_empty() {
++                let side = if a.width() < 652. { 24. } else { 64. };
++                let list = std::mem::replace(&mut ui.clip, a.shrink2(vec2(-side, -16.)));
++                for (at, wide, strong) in shining {
++                    let body = Rect::from_center_size(at, vec2(wide, size * 0.35));
++                    ui.painter().shadow(body, Corner::Capsule, size * 0.85, sound.hue.fade((0.20 * strong * sound.force).min(0.4)))
++                }
++                ui.clip = list
++            }
++            let mut shine: Vec<(Vec2, f32, f32)> = Vec::new();
++            // It moves by itself there, and the bar would lie over the buttons of the page.
++            let bars = ui.ctx.theme.scroll_bars;
++            ui.ctx.theme.scroll_bars = bars && !(big && synced);
++            ScrollArea::new().id("lines").height(b.height()).fade(fade, fade).bar_top(if big { 44. } else { 0. }).show(ui, |ui| {
                  ui.spacing = 0.;
                  ui.space(lead);
 +                let opacity = ui.opacity;
@@ -10581,23 +12293,38 @@ index a945c51..8434a29 100644
 +                    ui.opacity = opacity * if line.line.is_some() { faint } else { 1. };
                      let standalone_bg = line.line.is_some_and(|i| l.lines[i].is_background);
                      let on = synced && is_row_active(&laid.0, l, n, active, now);
-                     let lit = ui.ctx.animate_bool(id.with(("focus", n)), on, Tuning::new(0.42, 0.86)).clamp(0., 1.);
-@@ -620,9 +685,14 @@ impl Desk {
+-                    let lit = ui.ctx.animate_bool(id.with(("focus", n)), on, Tuning::new(0.42, 0.86)).clamp(0., 1.);
+-                    let r = row(ui, if line.line.is_some() { *full } else { full * lit });
++                    let lit = ui.ctx.animate_bool(id.with(("focus", n)), on, if voice { Tuning::new(0.62, 1.) } else { Tuning::new(0.42, 0.86) }).clamp(0., 1.);
++                    // How many lines behind the sung one it lies, from there to there without a step.
++                    let depth = if voice {
++                        ui.ctx.animate(id.with(("depth", n)), if on { 0. } else { n.abs_diff(active.unwrap_or(0)).clamp(1, 6) as f32 }, Tuning::new(0.85, 1.)).max(0.)
++                    } else {
++                        0.
++                    };
++                    let r = row(ui, if line.line.is_some() { *full } else { full * lit }).translate(vec2(0., if voice { fall.shift(n) } else { 0. }));
++                    // What lies further back is seen closer together.
++                    let r = if voice && !reading_ahead { r.translate(vec2(0., (b.center().y - r.center().y) * 0.09 * sound.force.min(1.2))) } else { r };
+                     if !ui.clip.intersects(&r) {
                          continue;
                      }
                      let distance = ((r.center().y - b.center().y) / b.height()).abs();
 +                    // Blurred while others are sung, and sharp for whoever reads ahead.
-+                    let soft = if live && synced && blur { ui.ctx.animate_bool(id.with(("soft", n)), !reading_ahead && !on, Tuning::new(0.42, 1.)).clamp(0., 1.) } else { 0. };
++                    let soft = if live && synced && blur { ui.ctx.animate_bool(id.with(("soft", n)), !reading_ahead && !on, if voice { Tuning::new(0.70, 1.) } else { Tuning::new(0.42, 1.) }).clamp(0., 1.) } else { 0. };
 +                    let reach = living::softness(n.abs_diff(active.unwrap_or(0)));
                      let shade = |sung: bool, h: f32| {
                          if !synced {
                              WHITE
++                        } else if voice {
++                            // The air between makes them fainter.
++                            let seen = if reading_ahead { 0.62 } else { 0.66 * 0.70f32.powf((depth - 0.35).max(0.)) };
++                            Color::white(seen.clamp(0.09, 0.62)).lerp(WHITE, h * 0.5)
 +                        } else if live {
 +                            Color::white((0.60 - distance * 0.55).clamp(0.24, 0.60)).lerp(WHITE, h * 0.5)
                          } else if flat {
                              match (sung, dark) {
                                  (true, _) => Color::white(0.7),
-@@ -669,17 +739,18 @@ impl Desk {
+@@ -669,27 +797,71 @@ impl Desk {
                      let Stack { main, base, ruby, latin, translation, height: lead_h } =
                          Stack::new(ui, words, lyric.translation.as_deref(), reading(i), show, row_style);
                      let attached = if standalone_bg { None } else { attached_supporting_words(lyric) };
@@ -10608,8 +12335,15 @@ index a945c51..8434a29 100644
                      let left = |x: &TextLayout| origin.x - x.size.x * if centered { 0.5 } else if l.is_rtl { 1. } else { 0. };
                      let at = vec2(left(&main), r.center().y - total_h * 0.5);
 -                    let grow_factor = if standalone_bg { 0.04 } else if flat { 0.07 } else if big { 0.12 } else { 0.065 };
+-                    let scale = 1. + if self.extra.reduce { 0. } else { lit * grow_factor };
 +                    let grow_factor = if standalone_bg { 0.04 } else if live { 0.045 } else if flat { 0.07 } else if big { 0.12 } else { 0.065 };
-                     let scale = 1. + if self.extra.reduce { 0. } else { lit * grow_factor };
++                    let scale = if voice {
++                        // Smaller by the same part with every line further back.
++                        let far = if reading_ahead { depth.min(1.) } else { depth };
++                        (1. + 0.055 * sound.force.min(1.3)) * (1. - 0.105 * sound.force.min(1.3)).powf(far) + throb * lit
++                    } else {
++                        1. + if self.extra.reduce { 0. } else { lit * grow_factor }
++                    };
                      let sung = !on && (active.is_some_and(|x| n < x) || (synced && now >= line.until));
                      let base_dim = shade(sung, h);
                      let dim = if standalone_bg { base_dim.fade(0.78) } else { base_dim };
@@ -10619,22 +12353,57 @@ index a945c51..8434a29 100644
                      // The last letters settle while the next line begins.
                      if synced && mode != LyricMode::Line && (on || lit > 0.01) {
                          let glow = peak.fade(if on { 1. } else { lit });
-@@ -689,7 +760,14 @@ impl Desk {
-                                 (l.1.lift, l.1.grow) = (l.1.lift * lit, l.1.grow * lit)
+-                        let mut looks = looks(&line.words, words, &main, now, l.is_rtl, mode == LyricMode::Word, glow);
+-                        if !on {
++                        let sung;
++                        let timed = if voice && lyric.syllables.is_empty() {
++                            sung = swept(&line.words, line.from);
++                            &sung
++                        } else {
++                            &line.words
++                        };
++                        let mut looks = if voice {
++                            voiced(timed, words, &main, now, l.is_rtl, mode == LyricMode::Word, glow, sound)
++                        } else {
++                            looks(timed, words, &main, now, l.is_rtl, mode == LyricMode::Word, glow)
++                        };
++                        if !on || voice {
+                             for l in &mut looks {
+-                                (l.1.lift, l.1.grow) = (l.1.lift * lit, l.1.grow * lit)
++                                (l.1.lift, l.1.grow, l.1.hue) = (l.1.lift * lit, l.1.grow * lit, l.1.hue.fade(lit))
                              }
                          }
-+                        if live {
++                        if voice {
++                            if let Some((x, (top, height), there, word, heavy)) = spot(timed, &main, now, l.is_rtl) {
++                                // It belongs to its word: it goes where that goes, and out together with it.
++                                let x = ui.ctx.animate(id.with(("light-x", n)), x, Tuning::new(0.20, 1.));
++                                let strong = ui.ctx.animate(id.with(("light", n)), there * (0.25 + 0.75 * heavy) * (0.55 + 0.75 * sound.loud), Tuning::new(0.24, 1.)) * lit;
++                                let place = origin + (at + vec2(x, top + height * 0.52) - origin) * scale;
++                                if strong > 0.003 {
++                                    shine.push((place, size * scale * (0.7 + 1.1 * heavy), strong))
++                                }
++                                if on && n == active.unwrap_or(0) {
++                                    self.v.sung_word = (place, heavy, id.with(("word", n, word)).0, ui.ctx.time)
++                                }
++                            }
++                        }
++                        if live && !voice {
 +                            for l in &mut looks {
 +                                (l.1.lift, l.1.grow, l.1.reach) = (l.1.lift * 0.8, l.1.grow * 2., l.1.reach * 1.35)
 +                            }
 +                        }
 +                        let (dim, bright) = (dim.fade(1. - soft), bright.fade(1. - soft));
++                        if voice && lit > 0.02 {
++                            // It stands in front of the others and of the colors, so it throws a soft shadow.
++                            let below = vec2(0., size * (0.05 + 0.09 * lit));
++                            soften(ui, at + below, &main, Color::black(0.62 * lit), scale, origin + below, 1., living::softness(3))
++                        }
                          ui.painter().text_sung(at, &main, [dim, bright], scale, origin, |byte| look_of(&looks, byte));
 +                        soften(ui, at, &main, base_bright, scale, origin, soft, reach);
                          for (start, end, to, kana) in &ruby {
                              // Kana go with the kanji they stand over.
                              let word = &words[*start..*end];
-@@ -699,24 +777,26 @@ impl Desk {
+@@ -699,24 +871,26 @@ impl Desk {
                                  let n = ((x * count as f32) as usize).min(count - 1);
                                  start + word.char_indices().nth(n).map_or(0, |c| c.0)
                              };
@@ -10642,7 +12411,8 @@ index a945c51..8434a29 100644
 +                            ui.painter().text_sung(at + *to, kana, [dim, bright], scale, origin, |byte| look_of(&looks, below(byte)).beside(to.x, RUBY));
 +                            soften(ui, at + *to, kana, base_bright, scale, origin, soft, reach)
                          }
-                         if let Some(ms) = rest(&line.words, now).filter(|_| on) {
+-                        if let Some(ms) = rest(&line.words, now).filter(|_| on) {
++                        if let Some(ms) = if voice { rest_voiced(timed, now) } else { rest(timed, now) }.filter(|_| on) {
                              wake(ms)
                          }
                      } else {
@@ -10667,7 +12437,24 @@ index a945c51..8434a29 100644
                          let bg_y = at.y + lead_h + bg_gap;
                          let bg_at = vec2(left(&bg_layout), bg_y);
                          let bg_sounding = synced && bg_window.is_some_and(|(s, e)| now >= s && now < e);
-@@ -737,10 +817,14 @@ impl Desk {
+@@ -726,23 +900,33 @@ impl Desk {
+                         let bg_bright = bg_dim.lerp(bg_peak, bg_lit);
+                         if synced && mode != LyricMode::Line && !bg_words.is_empty() && (on || lit > 0.01 || bg_sounding) {
+                             let bg_glow = bg_peak.fade(if bg_sounding || on { 0.85 } else { lit * 0.7 });
+-                            let mut bg_looks = looks(&bg_words, bg_text, &bg_layout, now, l.is_rtl, mode == LyricMode::Word, bg_glow);
++                            let mut bg_looks = if voice {
++                                voiced(&bg_words, bg_text, &bg_layout, now, l.is_rtl, mode == LyricMode::Word, bg_glow, Voice { force: sound.force * 0.6, ..sound })
++                            } else {
++                                looks(&bg_words, bg_text, &bg_layout, now, l.is_rtl, mode == LyricMode::Word, bg_glow)
++                            };
+                             if !bg_sounding && !on {
+                                 for l in &mut bg_looks {
+                                     (l.1.lift, l.1.grow) = (l.1.lift * lit, l.1.grow * lit)
+                                 }
+                             }
+                             ui.painter().text_sung(bg_at, &bg_layout, [bg_dim, bg_bright], scale, origin, |byte| look_of(&bg_looks, byte));
+-                            if let Some(ms) = rest(&bg_words, now).filter(|_| bg_sounding || on) {
++                            if let Some(ms) = if voice { rest_voiced(&bg_words, now) } else { rest(&bg_words, now) }.filter(|_| bg_sounding || on) {
                                  wake(ms);
                              }
                          } else {
@@ -10682,10 +12469,32 @@ index a945c51..8434a29 100644
 +                ui.opacity = opacity;
                  ui.space(tail);
              });
++            ui.ctx.theme.scroll_bars = bars;
++            ui.ctx.set(lights, shine);
              if let Some(ms) = next.filter(|_| synced && playing) {
-@@ -767,7 +851,7 @@ impl Desk {
+                 match lyric_repaint_delay(ms, ui.ctx.input.focused, self.extra.eco, ui.ctx.quality) {
+                     None => ui.ctx.request_repaint(),
+@@ -754,6 +938,13 @@ impl Desk {
+                 if last.is_none() {
+                     set_scroll_offset(ui, "lines", vec2(0., y));
+                     ui.ctx.request_repaint()
++                } else if voice && (y - scroll_position(ui, "lines").y).abs() < b.height() * 1.1 {
++                    // The page is there at once, and the lines follow from where they were.
++                    let by = y - scroll_position(ui, "lines").y;
++                    fall.go(laid.0.len(), n, by, ui.ctx.time);
++                    ui.ctx.set(cascade, fall);
++                    set_scroll_offset(ui, "lines", vec2(0., y));
++                    ui.ctx.request_repaint()
+                 } else {
+                     scroll_to(ui, "lines", vec2(0., y))
+                 }
+@@ -766,8 +957,11 @@ impl Desk {
+             center(ui, a, tr("Instrumental"), 22., Weight::Bold, MUTED);
              return;
          }
++        if self.v.bare_lyrics {
++            return;
++        }
          let foot = &self.v.collection_tools.lyrics;
 -        if (furigana || latin) && !foot.open {
 +        if (furigana || latin || !self.extra.no_living && has_translation(l)) && !foot.open {
@@ -10693,7 +12502,7 @@ index a945c51..8434a29 100644
          }
      }
 diff --git a/crates/mystify/src/worker.rs b/crates/mystify/src/worker.rs
-index 1fb7a3c..1dc4b91 100644
+index 17b87d9..22ea037 100644
 --- a/crates/mystify/src/worker.rs
 +++ b/crates/mystify/src/worker.rs
 @@ -61,6 +61,8 @@ pub enum Event {
@@ -10722,7 +12531,7 @@ index 1fb7a3c..1dc4b91 100644
                      Route::Item(u, _) => offline
                          .get(u)
                          .map(|p| Page::List(p.to_page()))
-@@ -899,6 +902,19 @@ impl Jobs {
+@@ -891,6 +894,19 @@ impl Jobs {
          let j = self.clone();
          tokio::task::spawn_blocking(move || j.send(Event::Readings(uri, mystify_core::readings::read(&lines))));
      }
@@ -10744,10 +12553,10 @@ index 1fb7a3c..1dc4b91 100644
          tokio::spawn(async move {
 diff --git a/docs/android.md b/docs/android.md
 new file mode 100644
-index 0000000..83850e2
+index 0000000..14eaa42
 --- /dev/null
 +++ b/docs/android.md
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,46 @@
 +# Mystify on Android
 +
 +The Android app is this app. `crates/mystify-android` builds the sources of `crates/mystify` as a library, and `android/` holds the little that Android wants in Java around it. A change to a page, the player, the lyrics or a translation is a change on both.
@@ -10792,6 +12601,7 @@ index 0000000..83850e2
 +
 +- arm64 with Android 10 or newer and Vulkan.
 +- Swiping the app away from the recent apps leaves the music on. The next start takes it over in a new process, with a short gap, as the program can only open one window in its life.
++- The widget shows the last song when the app is not running, and starts the app to play.
 +- No mini player window, tray, global shortcuts, or folders of your own choice: local files come from the Music folder.
 diff --git a/vendor/rust-glass/Cargo.toml b/vendor/rust-glass/Cargo.toml
 index 4989920..499c517 100644
@@ -10821,7 +12631,7 @@ index 4989920..499c517 100644
  smithay-clipboard = "0.7.2"
 diff --git a/vendor/rust-glass/examples/weigh.rs b/vendor/rust-glass/examples/weigh.rs
 new file mode 100644
-index 0000000..e1c9658
+index 0000000..cb4ba4b
 --- /dev/null
 +++ b/vendor/rust-glass/examples/weigh.rs
 @@ -0,0 +1,68 @@
@@ -10852,7 +12662,7 @@ index 0000000..e1c9658
 +                        let m = p.add_mask(all, 20.0, false, Default::default());
 +                        p.with_mask(m, |p| p.fill(all, 20.0, c))
 +                    }
-+                    "liquid" => p.liquid(all, &Liquid { colors: [c.alpha(1.0); 4], time: t, beat: 0.0, open: 0.0, spread: 1.0, corner: 0 }),
++                    "liquid" => p.liquid(all, &Liquid { colors: [c.alpha(1.0); 4], time: t, beat: 0.0, open: 0.0, spread: 1.0, corner: 0, push: Vec2::ZERO, pushed: 0., ripple: Vec2::ZERO, rippled: 1., tilt: Vec2::ZERO }),
 +                    _ => (),
 +                }
 +            }
@@ -10965,10 +12775,10 @@ index 0000000..a80e214
 +    }
 +}
 diff --git a/vendor/rust-glass/src/app.rs b/vendor/rust-glass/src/app.rs
-index 8fe7d92..ebe6c58 100644
+index 8155f61..9d2d184 100644
 --- a/vendor/rust-glass/src/app.rs
 +++ b/vendor/rust-glass/src/app.rs
-@@ -203,6 +203,11 @@ impl Default for Options {
+@@ -213,6 +213,11 @@ impl Default for Options {
  #[derive(Debug)]
  pub(crate) enum HostEvent {
      Access(accesskit_winit::Event),
@@ -10980,7 +12790,7 @@ index 8fe7d92..ebe6c58 100644
      Wake,
  }
  
-@@ -511,6 +516,8 @@ struct Host<A: App> {
+@@ -521,6 +526,8 @@ struct Host<A: App> {
      peaks: Peaks,
      trace: Option<Trace>,
      window_dark: Option<bool>,
@@ -10989,7 +12799,7 @@ index 8fe7d92..ebe6c58 100644
  }
  
  /// Opens a window and runs `app` until the window closes.
-@@ -520,8 +527,15 @@ struct Host<A: App> {
+@@ -530,8 +537,15 @@ struct Host<A: App> {
  /// Returns an error when the window or the GPU cannot be set up.
  pub fn run(options: Options, app: impl App + 'static) -> Result<(), String> {
      let start = Instant::now();
@@ -11006,7 +12816,7 @@ index 8fe7d92..ebe6c58 100644
      let wake_proxy = proxy.clone();
      let ctx = Context::new_with_text(crate::text::TextEngine::new_deferred(move || {
          let _ = wake_proxy.send_event(HostEvent::Wake);
-@@ -553,8 +567,16 @@ pub fn run(options: Options, app: impl App + 'static) -> Result<(), String> {
+@@ -563,8 +577,16 @@ pub fn run(options: Options, app: impl App + 'static) -> Result<(), String> {
          peaks: Peaks::default(),
          trace: Trace::open(),
          window_dark: None,
@@ -11023,7 +12833,7 @@ index 8fe7d92..ebe6c58 100644
      host.app.closed();
      ran?;
      match host.error {
-@@ -845,6 +867,8 @@ impl<A: App> Host<A> {
+@@ -855,6 +877,8 @@ impl<A: App> Host<A> {
              match self.ctx.ime_area {
                  Some(r) => {
                      if live.ime.is_none() {
@@ -11032,7 +12842,7 @@ index 8fe7d92..ebe6c58 100644
                          live.window.set_ime_allowed(true);
                      }
                      live.window.set_ime_cursor_area(
-@@ -852,7 +876,11 @@ impl<A: App> Host<A> {
+@@ -862,7 +886,11 @@ impl<A: App> Host<A> {
                          PhysicalSize::new(r.width().max(1.0) * ppp, r.height().max(1.0) * ppp),
                      );
                  }
@@ -11045,7 +12855,7 @@ index 8fe7d92..ebe6c58 100644
              }
              live.ime = self.ctx.ime_area;
          }
-@@ -1115,6 +1143,18 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
+@@ -1136,6 +1164,18 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
          use accesskit_winit::WindowEvent as W;
          let ev = match ev {
              HostEvent::Access(ev) => ev,
@@ -11064,7 +12874,7 @@ index 8fe7d92..ebe6c58 100644
              HostEvent::Wake => {
                  self.redraw = true;
                  self.app.woken(&mut self.ctx);
-@@ -1142,7 +1182,27 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
+@@ -1163,7 +1203,27 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
          self.clipboard = None;
      }
  
@@ -11092,7 +12902,7 @@ index 8fe7d92..ebe6c58 100644
          if self.live.is_some() || self.parked.is_some() {
              return;
          }
-@@ -1275,6 +1335,12 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
+@@ -1296,6 +1356,12 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
                      command: if cfg!(target_os = "macos") { s.super_key() } else { s.control_key() },
                  }));
              }
@@ -11105,7 +12915,7 @@ index 8fe7d92..ebe6c58 100644
              WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => {
                  // A whole chord may arrive between redraws. Use the most
                  // recent queued modifiers, not just the previous frame.
-@@ -2001,6 +2067,14 @@ fn open_url_windows(u: &str) -> std::io::Result<()> {
+@@ -2022,6 +2088,14 @@ fn open_url_windows(u: &str) -> std::io::Result<()> {
      }
  }
  
@@ -11237,10 +13047,10 @@ index 5b35e62..c6f2ace 100644
      pub fn popup_open(&self, id: Id) -> bool {
          self.open_popups.get(&id).copied().unwrap_or(false)
 diff --git a/vendor/rust-glass/src/gpu/mod.rs b/vendor/rust-glass/src/gpu/mod.rs
-index 25192c2..9dd41aa 100644
+index 1f77c24..717fe6e 100644
 --- a/vendor/rust-glass/src/gpu/mod.rs
 +++ b/vendor/rust-glass/src/gpu/mod.rs
-@@ -573,7 +573,7 @@ impl Damage {
+@@ -579,7 +579,7 @@ impl Damage {
              let mut k = 0;
              for item in &pass.items {
                  match *item {
@@ -11249,7 +13059,7 @@ index 25192c2..9dd41aa 100644
                          for s in &plan.shapes[start as usize..end as usize] {
                              let r = shape_extent(s).intersect(&Px::new(s.clip)).intersect(&screen);
                              if !r.empty() {
-@@ -630,10 +630,78 @@ impl Damage {
+@@ -636,10 +636,78 @@ impl Damage {
  
  #[derive(Clone, Copy, Debug)]
  enum Item {
@@ -11329,7 +13139,7 @@ index 25192c2..9dd41aa 100644
  /// A glass element in a pass.
  #[derive(Clone, Copy, Debug)]
  struct GlassUse {
-@@ -850,6 +918,11 @@ pub struct Renderer {
+@@ -856,6 +924,11 @@ pub struct Renderer {
      device: wgpu::Device,
      queue: wgpu::Queue,
      shape_pipe: wgpu::RenderPipeline,
@@ -11341,7 +13151,7 @@ index 25192c2..9dd41aa 100644
      glass_pipe: wgpu::RenderPipeline,
      half_pipe: wgpu::RenderPipeline,
      see_through: Option<SeeThrough>,
-@@ -1090,19 +1163,11 @@ impl Renderer {
+@@ -1096,19 +1169,11 @@ impl Renderer {
                  operation: wgpu::BlendOperation::Add,
              },
          };
@@ -11365,7 +13175,7 @@ index 25192c2..9dd41aa 100644
                  });
                  let h_glass = s.spawn(|| {
                      pipe(
-@@ -1189,7 +1254,7 @@ impl Renderer {
+@@ -1195,7 +1260,7 @@ impl Renderer {
                      cache: None,
                  });
                  (
@@ -11374,7 +13184,7 @@ index 25192c2..9dd41aa 100644
                      h_glass.join().expect("glass pipeline"),
                      h_half.join().expect("half pipeline"),
                      h_blur.join().expect("blur pipeline"),
-@@ -1273,6 +1338,11 @@ impl Renderer {
+@@ -1279,6 +1344,11 @@ impl Renderer {
              device,
              queue,
              shape_pipe,
@@ -11386,7 +13196,7 @@ index 25192c2..9dd41aa 100644
              glass_pipe,
              half_pipe,
              see_through,
-@@ -1783,13 +1853,28 @@ impl Renderer {
+@@ -1789,13 +1859,28 @@ impl Renderer {
                          let level = drawn.saturating_sub(1).max(shade);
                          grid.mark(&r, level + 1);
                          grow(level as usize, passes, spare, pass_shapes);
@@ -11418,7 +13228,7 @@ index 25192c2..9dd41aa 100644
                          }
                      }
                  }
-@@ -2281,17 +2366,29 @@ impl Renderer {
+@@ -2287,17 +2372,29 @@ impl Renderer {
              }
              for item in &p.items {
                  match *item {
@@ -11456,28 +13266,53 @@ index 25192c2..9dd41aa 100644
                      }
                      Item::Glass(index) => {
 diff --git a/vendor/rust-glass/src/gpu/shape.wgsl b/vendor/rust-glass/src/gpu/shape.wgsl
-index 2b126ea..99871de 100644
+index 2b126ea..a1f79b2 100644
 --- a/vendor/rust-glass/src/gpu/shape.wgsl
 +++ b/vendor/rust-glass/src/gpu/shape.wgsl
-@@ -63,6 +63,63 @@ fn waves(uv: vec2f, dark: f32, m: vec4f, pixel: vec2f) -> vec3f {
+@@ -63,6 +63,90 @@ fn waves(uv: vec2f, dark: f32, m: vec4f, pixel: vec2f) -> vec3f {
      return (col + noise) / 255.;
  }
  
 +// Four lights over black that wander about. Their edges bend like a liquid, and between them the
 +// black stays.
++// Two values that `both` in `paint.rs` put into one number.
++fn apart(x: f32) -> vec2f {
++    let a = floor(x / 4096.);
++    return vec2f(a, x - a * 4096.) / 4095.;
++}
++
 +fn liquid(p: vec2f, s: Shape) -> vec4f {
 +    let size = max(s.rect.zw - s.rect.xy, vec2f(1.));
 +    let uv = (p - s.rect.xy) / size;
 +    let t = s.soft;
-+    let beat = s.color2.a;
-+    let open = s.uv.w;
++    let beating = apart(s.color2.a);
++    let opening = apart(s.uv.w);
++    let beat = beating.x;
++    let open = opening.x;
++    let red = apart(s.radius.x);
++    let green = apart(s.radius.y);
++    let blue = apart(s.stroke);
++    let spreading = apart(s.power);
++    let tilt = vec2f(red.y, green.y) * 2. - 1.;
++    let places = u32(s.pad);
++    let push = vec2f(f32((places >> 2u) & 1023u), f32(places >> 12u)) / 1023.;
 +    // Bent twice, the second time finer. Not so far that a light would fold over itself.
 +    var q = uv * vec2f(clamp(size.x / size.y, 0.6, 2.2), 1.);
 +    var bend = 0.075 * vec2f(sin(q.y * 4.3 + t * 0.23 + 1.7), cos(q.x * 3.7 - t * 0.19 + 2.9));
 +    q += bend * 2.;
 +    bend += 0.035 * vec2f(sin(q.y * 7.9 - t * 0.27 + 0.6), cos(q.x * 7.1 + t * 0.31 + 4.4));
-+    let at = uv + bend;
-+    let colors = array<vec3f, 4>(s.color.rgb, s.color2.rgb, s.uv.xyz, vec3f(s.radius, s.stroke));
++    var at = uv + bend;
++    // The lights give way to a finger, and a touch sends a ring through them.
++    let shape = vec2f(size.x / size.y, 1.) / max(1., size.x / size.y);
++    let away = (uv - push) * shape;
++    let near = exp(-dot(away, away) / 0.055) * beating.y;
++    at -= away * near * 0.95;
++    let ringed = (uv - vec2f(blue.y, spreading.y)) * shape;
++    let far = length(ringed);
++    let fading = (1. - opening.y) * (1. - opening.y);
++    let ring = exp(-pow((far - opening.y * 1.15) / (0.06 + 0.10 * opening.y), 2.)) * fading;
++    at -= ringed / max(far, 0.02) * ring * 0.075;
++    let colors = array<vec3f, 4>(s.color.rgb, s.color2.rgb, s.uv.xyz, vec3f(red.x, green.x, blue.x));
 +    // Where each light is, how far it goes, how fast, and how large it is.
 +    let mid = array<vec2f, 4>(vec2f(0.72, 0.30), vec2f(0.22, 0.78), vec2f(0.60, 0.92), vec2f(0.12, 0.12));
 +    let way = array<vec2f, 4>(vec2f(0.20, 0.22), vec2f(0.18, 0.18), vec2f(0.28, 0.14), vec2f(0.16, 0.20));
@@ -11489,23 +13324,25 @@ index 2b126ea..99871de 100644
 +    var c = s.color.rgb * 0.08;
 +    for (var i = 3; i >= 0; i--) {
 +        let phase = f32(i) * 1.9;
-+        let o = mid[i] + way[i] * vec2f(sin(t * pace[i].x + phase), cos(t * pace[i].y + phase * 1.3));
++        // The near ones move further when the device is tilted.
++        let o = mid[i] + tilt * (0.10 - 0.022 * f32(i)) + way[i] * vec2f(sin(t * pace[i].x + phase), cos(t * pace[i].y + phase * 1.3));
 +        let reach = side * 0.5 * large[i] * (1. + 0.1 * sin(t * 0.21 + phase))
 +            * (1. + 0.20 * open) * (1. + beat * swell[i] * (1. + 0.9 * open));
 +        let r = clamp(1. - length((at - o) * size / reach), 0., 1.);
 +        c = mix(c, mix(colors[i], vec3f(1.), beat * 0.07), r * r * (3. - 2. * r) * (0.90 + beat * (0.08 + 0.02 * open)));
 +    }
++    c *= 1. + 0.16 * near + 0.55 * ring;
 +    // Words start on the left, so it stays calmer there.
 +    c *= mix(mix(0.66, 0.88, open), 0.94, uv.x);
 +    // New colors run in from a corner like ink. The front carries the strongest of them, or black
 +    // would come first where no light is.
 +    var cover = 1.;
-+    if (s.power < 1.) {
-+        let far = abs(at - vec2f(f32(u32(s.pad) & 1u), f32(u32(s.pad) >> 1u)));
-+        let front = s.power * 1.75 - length(far) / 1.4142;
++    if (spreading.x < 1.) {
++        let corner = abs(at - vec2f(f32(places & 1u), f32((places >> 1u) & 1u)));
++        let front = spreading.x * 1.75 - length(corner) / 1.4142;
 +        cover = smoothstep(0., 0.45, front);
 +        let crest = smoothstep(0.05, 0.35, front) * (1. - smoothstep(0.35, 0.80, front));
-+        c = mix(c, s.color.rgb, crest * 0.60 * (1. - s.power * s.power));
++        c = mix(c, s.color.rgb, crest * 0.60 * (1. - spreading.x * spreading.x));
 +    }
 +    return vec4f(clamp(c, vec3f(0.), vec3f(1.)), 1.) * cover;
 +}
@@ -11523,7 +13360,7 @@ index 2b126ea..99871de 100644
  struct VOut {
      @builtin(position) pos: vec4f,
      @location(0) p: vec2f,
-@@ -93,15 +150,195 @@ fn vs(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VOut
+@@ -93,15 +177,195 @@ fn vs(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VOut
      return o;
  }
  
@@ -11722,7 +13559,7 @@ index 2b126ea..99871de 100644
      if (s.kind == WAVES) {
          let rgb = waves(in.t, s.color.r, s.color2, p);
          return vec4f(rgb, 1.) * s.color.a * clip_coverage(s.clip, p) * mask_coverage(s.mask, p);
-@@ -123,17 +360,7 @@ fn fs(in: VOut) -> @location(0) vec4f {
+@@ -123,17 +387,7 @@ fn fs(in: VOut) -> @location(0) vec4f {
          let t = textureSampleLevel(image, samp, in.t, 0.0);
          return t * clip_coverage(s.clip, p) * mask_coverage(s.mask, p);
      }
@@ -11741,7 +13578,7 @@ index 2b126ea..99871de 100644
          let a = s.rect.xy;
          let ab = s.rect.zw - a;
          let h = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-5), 0.0, 1.0);
-@@ -162,35 +389,7 @@ fn fs(in: VOut) -> @location(0) vec4f {
+@@ -162,35 +416,7 @@ fn fs(in: VOut) -> @location(0) vec4f {
          }
          color = mix(s.color, s.color2, at);
      } else {
@@ -11793,7 +13630,7 @@ index 2a73b5f..6c0f4a1 100644
  pub mod app;
  mod clipboard;
 diff --git a/vendor/rust-glass/src/paint.rs b/vendor/rust-glass/src/paint.rs
-index 2b7e670..15ef10e 100644
+index 2b7e670..fa5cbc5 100644
 --- a/vendor/rust-glass/src/paint.rs
 +++ b/vendor/rust-glass/src/paint.rs
 @@ -97,14 +97,15 @@ pub(crate) struct GlassInst {
@@ -11827,7 +13664,7 @@ index 2b7e670..15ef10e 100644
                      {
                          *end += 1;
                          if im.0 == u32::MAX {
-@@ -269,6 +270,27 @@ impl Paint {
+@@ -269,6 +270,42 @@ impl Paint {
  
  /// Marks a shape that does not care which image is bound.
  const ANY_IMAGE: ImageId = ImageId(u32::MAX);
@@ -11851,11 +13688,40 @@ index 2b7e670..15ef10e 100644
 +    pub spread: f32,
 +    /// 0 to 3: top left, top right, bottom left, bottom right.
 +    pub corner: u32,
++    /// A finger or pointer they give way to, from 0 to 1 over `rect`.
++    pub push: Vec2,
++    /// How much they give way to `push`, from 0 to 1.
++    pub pushed: f32,
++    /// Where a wave began, from 0 to 1 over `rect`.
++    pub ripple: Vec2,
++    /// How far the wave from `ripple` has run, from 0 to 1. At 1 there is none.
++    pub rippled: f32,
++    /// How far the device is tilted, from -1 to 1.
++    pub tilt: Vec2,
++}
++/// Two values from 0 to 1 in one number, in steps of 1/4095.
++fn both(a: f32, b: f32) -> f32 {
++    let step = |x: f32| (x.clamp(0., 1.) * 4095.).round();
++    step(a) * 4096. + step(b)
 +}
  
  /// Draws shapes, text, images and glass into one layer. Get one from
  /// [`Ui::painter`](crate::Ui::painter) or
-@@ -503,6 +525,21 @@ impl Painter<'_> {
+@@ -317,10 +354,12 @@ pub struct Sung {
+     pub glow: Color,
+     /// How far that reaches, in em.
+     pub reach: f32,
++    /// Mixed into what is sung of it, by its opacity.
++    pub hue: Color,
+ }
+ impl Default for Sung {
+     fn default() -> Self {
+-        Self { lit: Lit::Part(0.0), lift: 0.0, grow: 0.0, center: 0.0, glow: Color::TRANSPARENT, reach: 0.0 }
++        Self { lit: Lit::Part(0.0), lift: 0.0, grow: 0.0, center: 0.0, glow: Color::TRANSPARENT, reach: 0.0, hue: Color::TRANSPARENT }
+     }
+ }
+ impl Sung {
+@@ -503,6 +542,22 @@ impl Painter<'_> {
          self.push(s, ANY_IMAGE);
      }
  
@@ -11864,24 +13730,45 @@ index 2b7e670..15ef10e 100644
 +        let [a, b, c, d] = look.colors;
 +        let mut s = self.base(rect, a.alpha(1.));
 +        s.kind = LIQUID;
-+        s.color2 = [b.r, b.g, b.b, look.beat];
-+        s.uv = [c.r, c.g, c.b, look.open];
-+        s.radius = [d.r, d.g];
-+        s.stroke = d.b;
++        s.color2 = [b.r, b.g, b.b, both(look.beat, look.pushed)];
++        s.uv = [c.r, c.g, c.b, both(look.open, look.rippled)];
++        s.radius = [both(d.r, look.tilt.x * 0.5 + 0.5), both(d.g, look.tilt.y * 0.5 + 0.5)];
++        s.stroke = both(d.b, look.ripple.x);
 +        s.soft = look.time;
-+        s.power = look.spread;
-+        s.pad = look.corner as f32;
++        s.power = both(look.spread, look.ripple.y);
++        let place = |x: f32| (x.clamp(0., 1.) * 1023.).round();
++        s.pad = look.corner as f32 + 4. * place(look.push.x) + 4096. * place(look.push.y);
 +        self.push(s, LIQUID_IMAGE);
 +    }
 +
      /// Display only the visible luma rectangle of a streamed NV12 surface.
      pub fn video_nv12(&mut self, rect: Rect, image: ImageId, width: u32, height: u32) {
          let mut s = self.base(rect, Color::WHITE);
+@@ -615,6 +670,7 @@ impl Painter<'_> {
+             }
+             min.y -= sung.lift * want;
+             max.y -= sung.lift * want;
++            let colors = [colors[0], colors[1].lerp(sung.hue.alpha(colors[1].a), sung.hue.a)];
+             let mut s = self.base(Rect::default(), c);
+             s.rect = [min.x, min.y, max.x, max.y];
+             s.uv = e.uv;
 diff --git a/vendor/rust-glass/src/text.rs b/vendor/rust-glass/src/text.rs
-index 9f73fb1..6a3ad53 100644
+index 9f73fb1..22bfa3c 100644
 --- a/vendor/rust-glass/src/text.rs
 +++ b/vendor/rust-glass/src/text.rs
-@@ -324,6 +324,8 @@ impl TextEngine {
+@@ -172,6 +172,11 @@ impl TextLayout {
+         })
+     }
+ 
++    /// Top and height of the row a byte lies in.
++    pub fn row_of(&self, byte: usize) -> Option<(f32, f32)> {
++        self.lines.iter().find(|l| l.start <= byte && byte < l.end).map(|l| (l.top, l.height))
++    }
++
+     /// Returns the byte index closest to `point`.
+     pub fn hit(&self, point: Vec2) -> usize {
+         let p = point;
+@@ -324,6 +329,8 @@ impl TextEngine {
      fn load_system_db() -> (fontdb::Database, String, String) {
          let mut db = fontdb::Database::new();
          db.load_system_fonts();
@@ -11890,7 +13777,7 @@ index 9f73fb1..6a3ad53 100644
          let has =
              |db: &fontdb::Database, name: &str| db.faces().any(|f| f.families.iter().any(|x| x.0 == name));
          let pick =
-@@ -338,6 +340,7 @@ impl TextEngine {
+@@ -338,6 +345,7 @@ impl TextEngine {
                  "Segoe UI Variable",
                  "Segoe UI",
                  "Cantarell",
@@ -11898,7 +13785,7 @@ index 9f73fb1..6a3ad53 100644
                  "Noto Sans",
                  "DejaVu Sans",
                  "Arial",
-@@ -346,7 +349,7 @@ impl TextEngine {
+@@ -346,7 +354,7 @@ impl TextEngine {
          .unwrap_or_else(|| "sans-serif".into());
          let mono = pick(
              &db,
@@ -11908,7 +13795,7 @@ index 9f73fb1..6a3ad53 100644
          .unwrap_or_else(|| "monospace".into());
          (db, sans, mono)
 diff --git a/vendor/rust-glass/src/widgets/popup.rs b/vendor/rust-glass/src/widgets/popup.rs
-index 2a64c69..1d96909 100644
+index 2a64c69..792b9eb 100644
 --- a/vendor/rust-glass/src/widgets/popup.rs
 +++ b/vendor/rust-glass/src/widgets/popup.rs
 @@ -59,8 +59,8 @@ pub fn popup_at(ctx: &mut Context, id: Id, anchor: Rect, at: Option<Vec2>, width
@@ -11922,7 +13809,17 @@ index 2a64c69..1d96909 100644
      };
      let target = if open { full } else { anchor };
      let (pt, st) = if open {
-@@ -163,7 +163,8 @@ fn place(anchor: Rect, size: Vec2, screen: Rect) -> Rect {
+@@ -125,7 +125,8 @@ pub fn popup_at(ctx: &mut Context, id: Id, anchor: Rect, at: Option<Vec2>, width
+     let young = ctx.frame <= s.born + 1;
+     ctx.set(key, s);
+     if open && !young {
+-        let outside = ctx.pressed_outside(shape.union(anchor));
++        // What lies between the two is neither.
++        let outside = ctx.pressed_outside(shape) && ctx.pressed_outside(anchor);
+         if outside || ctx.input.take_key(Key::Escape) {
+             ctx.set_popup(id, false);
+         }
+@@ -163,7 +164,8 @@ fn place(anchor: Rect, size: Vec2, screen: Rect) -> Rect {
  /// Shows `text` in a small bubble above `anchor` after the pointer rests on
  /// it. Call it every frame the anchor is hovered.
  pub fn tooltip(ctx: &mut Context, id: Id, anchor: Rect, text: &str) {
@@ -11933,10 +13830,38 @@ index 2a64c69..1d96909 100644
      }
      let key = id.with("tooltip");
 diff --git a/vendor/rust-glass/src/widgets/scroll.rs b/vendor/rust-glass/src/widgets/scroll.rs
-index 0779962..ff86d51 100644
+index 0779962..b71d6cb 100644
 --- a/vendor/rust-glass/src/widgets/scroll.rs
 +++ b/vendor/rust-glass/src/widgets/scroll.rs
-@@ -293,6 +293,12 @@ pub(crate) fn autoscroll_velocity(delta: f32) -> f32 {
+@@ -28,6 +28,7 @@ pub struct ScrollArea {
+     inset_top: f32,
+     inset_bottom: f32,
+     bar_inset: f32,
++    bar_top: f32,
+     follow: Option<(f32, bool)>,
+     id: &'static str,
+ }
+@@ -70,6 +71,7 @@ impl ScrollArea {
+             inset_top: 0.0,
+             inset_bottom: 0.0,
+             bar_inset: 0.0,
++            bar_top: 0.0,
+             follow: None,
+             id: "scroll",
+         }
+@@ -116,6 +118,11 @@ impl ScrollArea {
+         self.content_width = Some(w);
+         self
+     }
++    /// Keeps the vertical bar this far below the top of the area, where something else lies.
++    pub fn bar_top(mut self, top: f32) -> Self {
++        self.bar_top = top.max(0.0);
++        self
++    }
+     /// Distance of the scroll bars from the edges of the area, in points.
+     /// The default is 4.
+     pub fn bar_inset(mut self, inset: f32) -> Self {
+@@ -293,6 +300,12 @@ pub(crate) fn autoscroll_velocity(delta: f32) -> f32 {
                  ax.target = ax.target.clamp(0.0, max[a]) + if o.abs() < 0.4 { 0.0 } else { o * back };
                  ui.ctx.request_repaint();
              }
@@ -11949,7 +13874,16 @@ index 0779962..ff86d51 100644
              if ax.offset.step_within(ax.target, Tuning::new(0.17, 1.0), dt, POINTS) {
                  s.last_move = ui.ctx.time;
                  ui.ctx.request_repaint();
-@@ -597,6 +603,63 @@ mod tests {
+@@ -387,7 +400,7 @@ pub(crate) fn autoscroll_velocity(delta: f32) -> f32 {
+                 continue;
+             }
+             let (t0, t1) = if a == 1 {
+-                (view.min.y + self.inset_top.max(6.0), view.max.y - self.inset_bottom.max(6.0))
++                (view.min.y + self.inset_top.max(6.0).max(self.bar_top), view.max.y - self.inset_bottom.max(6.0))
+             } else {
+                 (view.min.x + 6.0, view.max.x - if on[1] && max[1] > 1.0 { 14.0 } else { 6.0 })
+             };
+@@ -597,6 +610,63 @@ mod tests {
          assert_eq!(ScrollArea::autoscroll_velocity(-5000.0), -16000.0);
      }
  
