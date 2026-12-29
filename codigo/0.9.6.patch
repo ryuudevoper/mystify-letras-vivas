@@ -323,12 +323,13 @@ index f2344f4..35a2fc4 100644
  [profile.release]
 diff --git a/LIVING_NOTES.json b/LIVING_NOTES.json
 new file mode 100644
-index 0000000..38a55ae
+index 0000000..37895cc
 --- /dev/null
 +++ b/LIVING_NOTES.json
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +{
 +  "pt": [
++    "As cores atrás da letra trocam com calma, em 5 segundos. A velocidade se ajusta em Configurações, Áudio, Letras Vivas.",
 +    "Baseado no Mystify 0.9.6: usa menos placa de vídeo e memória, e tem ajuste de tom da música.",
 +    "Aparelhos: a música que você escolhe toca no aparelho que já está tocando, e a troca funciona na primeira vez.",
 +    "Celular: menus embaixo e inteiros, arrastar para trocar de música, curtir pela notificação e economia nos dados móveis.",
@@ -336,6 +337,7 @@ index 0000000..38a55ae
 +    "As traduções ficam guardadas: aparecem na hora e funcionam sem internet."
 +  ],
 +  "en": [
++    "The colors behind lyrics change calmly, in 5 seconds. Choose the speed in Settings, Audio, Living lyrics.",
 +    "Based on Mystify 0.9.6: less work for the graphics card, less memory, and a pitch control.",
 +    "Devices: a song you choose plays on the device that is already playing, and switching works the first time.",
 +    "Phones: whole menus at the bottom, swipe to change songs, like from the notification, and less mobile data.",
@@ -4250,7 +4252,7 @@ index df089ad..59026f6 100644
      if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
 diff --git a/crates/mystify/src/adapted.rs b/crates/mystify/src/adapted.rs
 new file mode 100644
-index 0000000..2119925
+index 0000000..55dce2a
 --- /dev/null
 +++ b/crates/mystify/src/adapted.rs
 @@ -0,0 +1,247 @@
@@ -4260,7 +4262,7 @@ index 0000000..2119925
 +use std::path::{Path, PathBuf};
 +
 +/// `gerar.ps1` looks for this in the program, so that the list never promises another version.
-+pub const TAG: &str = "living-lyrics/1.3.0";
++pub const TAG: &str = "living-lyrics/1.3.1";
 +/// The version of what is added to the official app.
 +pub const VERSION: &str = TAG.split_at(14).1;
 +
@@ -6101,10 +6103,10 @@ index 638bb62..4fec043 100644
   "General": "Ogólne",
 diff --git a/crates/mystify/src/i18n/pt-more.json b/crates/mystify/src/i18n/pt-more.json
 new file mode 100644
-index 0000000..5550115
+index 0000000..994f2d7
 --- /dev/null
 +++ b/crates/mystify/src/i18n/pt-more.json
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,298 @@
 +{
 + "1 day": "1 dia",
 + "160 kbps": "160 kbps",
@@ -6157,6 +6159,7 @@ index 0000000..5550115
 + "Click any extension to view its full description, images, examples, and settings. Drag and drop a .js file onto this window to install it.": "Abra uma extensão para ver a descrição, as imagens, os exemplos e as opções dela. Arraste um arquivo .js para esta janela para instalar.",
 + "Click to inspect details and settings.": "Abra para ver os detalhes e as opções.",
 + "Close artwork": "Fechar capa",
++ "Color change between songs": "Troca de cor entre músicas",
 + "Columns": "Colunas",
 + "Comes with Mystify": "Vem com o Mystify",
 + "Configure": "Configurar",
@@ -6252,6 +6255,7 @@ index 0000000..5550115
 + "Loading listening history…": "Carregando o histórico…",
 + "Local files can only play on this phone.": "Arquivos locais só tocam neste celular.",
 + "Log": "Registro",
++ "Longer is calmer. It counts for the next song that starts.": "Quanto maior, mais suave. Vale a partir da próxima música.",
 + "Lyrics dictionary licenses": "Licenças dos dicionários das letras",
 + "Manual": "Manual",
 + "Match buttons, highlights, and progress bars to the playing album cover.": "Botões, destaques e barras usam a cor da capa que está tocando.",
@@ -6901,10 +6905,10 @@ index 8741b38..7e6314c 100644
          self.items(ui, Rect { min: vec2(a.left(), a.top() + y), max: a.max }, true)
 diff --git a/crates/mystify/src/living.rs b/crates/mystify/src/living.rs
 new file mode 100644
-index 0000000..f88d4a8
+index 0000000..31ae305
 --- /dev/null
 +++ b/crates/mystify/src/living.rs
-@@ -0,0 +1,464 @@
+@@ -0,0 +1,465 @@
 +//! Lyrics page with the colors of the cover drifting behind the words.
 +use super::*;
 +use rust_glass::paint::Liquid;
@@ -6915,10 +6919,9 @@ index 0000000..f88d4a8
 +const HUES: usize = 12;
 +/// A cover is judged by about this many of its pixels.
 +const SAMPLES: usize = 4096;
-+/// Seconds for the colors of one song to turn into those of the next.
-+const TURN: f32 = 1.4;
-+/// Seconds until the colors of the next song have reached the far corner.
-+const SPREAD: f32 = 2.2;
++/// Seconds until the colors of the next song are everywhere, if the listener has not chosen.
++pub const TURN: u8 = 5;
++pub const LONGEST_TURN: u8 = 10;
 +/// Lines blur by one of these, in em, so that the atlas holds few versions of a letter.
 +const SOFT: [f32; 3] = [0.07, 0.11, 0.15];
 +
@@ -7066,6 +7069,8 @@ index 0000000..f88d4a8
 +    pub sure: bool,
 +    /// Whether the next song runs in from a corner.
 +    pub spread: bool,
++    /// Seconds until the colors of the next song are everywhere.
++    pub turn: f32,
 +    /// Whether nobody sings.
 +    pub solo: bool,
 +}
@@ -7106,13 +7111,13 @@ index 0000000..f88d4a8
 +            }
 +            (self.song, self.waited) = (w.song, 0.);
 +            for (c, to) in self.tones.iter_mut().zip(w.goal) {
-+                *c = c.lerp(to, near(TURN));
++                *c = c.lerp(to, near(w.turn));
 +                let off = (c.r - to.r).abs().max((c.g - to.g).abs()).max((c.b - to.b).abs());
 +                if off < 0.004 { *c = to } else { moving = true }
 +            }
 +        }
 +        if self.spread < 1. {
-+            self.spread = if w.still { 1. } else { (self.spread + passed / SPREAD).min(1.) };
++            self.spread = if w.still { 1. } else { (self.spread + passed / w.turn).min(1.) };
 +            moving = true
 +        }
 +        let open = if w.solo { 1. } else { 0. };
@@ -7168,7 +7173,7 @@ index 0000000..f88d4a8
 +        let beat = if heard { self.beat(now) } else { 0. };
 +        let eco = self.extra.eco;
 +        let blur = !eco && !self.extra.no_lyric_blur && self.extra.graphics != Graphics::Off;
-+        Wash { goal, playing, still, beat, blur, eco, song: id, sure, spread: !self.extra.no_lyric_spread, solo: false }
++        Wash { goal, playing, still, beat, blur, eco, song: id, sure, spread: !self.extra.no_lyric_spread, turn: self.extra.lyric_turn() as f32, solo: false }
 +    }
 +
 +    /// Whether lyrics that fill the page are drawn in this style.
@@ -7290,7 +7295,7 @@ index 0000000..f88d4a8
 +        for (name, goal) in songs {
 +            let mut host = rust_glass::headless::Headless::new(1343, 818, 1.).unwrap();
 +            for (step, beat) in [(0, 0.), (12, 0.), (12, 1.)].into_iter().enumerate().map(|(n, (more, beat))| ((n, more), beat)) {
-+                let mut app = Demo(Wash { goal, playing: true, still: false, beat, blur: true, eco: false, song: 0, sure: true, spread: true, solo: false });
++                let mut app = Demo(Wash { goal, playing: true, still: false, beat, blur: true, eco: false, song: 0, sure: true, spread: true, turn: 2.2, solo: false });
 +                for _ in 0..2 + step.1 * 4 {
 +                    host.step(&mut app, 0.25, &[])
 +                }
@@ -7303,7 +7308,7 @@ index 0000000..f88d4a8
 +    #[test]
 +    fn the_next_song_waits_for_its_cover_and_runs_in() {
 +        let (red, blue) = (from_one(Color::hex(0xa02020)), from_one(Color::hex(0x2040a0)));
-+        let mut w = Wash { goal: red, playing: true, still: false, beat: 0., blur: true, eco: false, song: 1, sure: true, spread: true, solo: false };
++        let mut w = Wash { goal: red, playing: true, still: false, beat: 0., blur: true, eco: false, song: 1, sure: true, spread: true, turn: 2.2, solo: false };
 +        let mut f = Flow::new(&w, 0.);
 +        let mut now = 0.;
 +        let mut run = |f: &mut Flow, w: &Wash, seconds: f64| {
@@ -7790,7 +7795,7 @@ index c9ac383..2f49212 100644
          label,
          14.5,
 diff --git a/crates/mystify/src/mini.rs b/crates/mystify/src/mini.rs
-index 687ab19..a3efbf7 100644
+index 687ab19..03d9648 100644
 --- a/crates/mystify/src/mini.rs
 +++ b/crates/mystify/src/mini.rs
 @@ -265,6 +265,8 @@ pub struct Snapshot {
@@ -7959,7 +7964,7 @@ index 687ab19..a3efbf7 100644
          i18n::set(i18n::Language::English);
 -        for (w,h,dpi) in [(320,388,1.),(400,485,1.25),(640,776,2.),(472,388,1.),(944,776,2.)]{
 +        let orange=living::from_one(Color::hex(0xd8743a));
-+        let wash=living::Wash{goal:orange,playing:true,still:false,beat:0.5,blur:true,eco:false,song:0,sure:true,spread:true,solo:false};
++        let wash=living::Wash{goal:orange,playing:true,still:false,beat:0.5,blur:true,eco:false,song:0,sure:true,spread:true,turn:2.2,solo:false};
 +        for (w,h,dpi,live) in [(320,388,1.,None),(400,485,1.25,None),(640,776,2.,None),(472,388,1.,None),(944,776,2.,None),
 +            (320,388,1.,Some(wash)),(944,776,2.,Some(wash))]{
              let mut host=Headless::new(w,h,dpi).unwrap();
@@ -7991,10 +7996,20 @@ index 687ab19..a3efbf7 100644
              app.snapshot.track_key="synthetic:lyrics:none".into();
              app.snapshot.lyrics.page=None;
 diff --git a/crates/mystify/src/model.rs b/crates/mystify/src/model.rs
-index 6023fcd..1ed27b0 100644
+index 6023fcd..66463f5 100644
 --- a/crates/mystify/src/model.rs
 +++ b/crates/mystify/src/model.rs
-@@ -581,6 +581,11 @@ impl Extras {
+@@ -563,6 +563,9 @@ impl Graphics {
+ }
+ 
+ impl Extras {
++    pub fn lyric_turn(&self) -> u8 {
++        self.lyric_turn.unwrap_or(living::TURN).clamp(1, living::LONGEST_TURN)
++    }
+     pub fn lighter_animations(&self) -> bool {
+         self.eco || self.graphics == Graphics::Medium
+     }
+@@ -581,6 +584,11 @@ impl Extras {
          self.track_offsets.get(uri).copied().unwrap_or(0)
      }
  
@@ -8006,7 +8021,7 @@ index 6023fcd..1ed27b0 100644
      pub fn effective_lyric_offset(&self, uri: &str) -> i64 {
          self.offset as i64 + self.track_offset(uri) as i64
      }
-@@ -1063,6 +1068,10 @@ pub struct Extras {
+@@ -1063,6 +1071,10 @@ pub struct Extras {
      pub plain: bool,
      pub output: Option<String>,
      pub audio_quality: AudioQuality,
@@ -8017,7 +8032,7 @@ index 6023fcd..1ed27b0 100644
      pub download_quality: AudioQuality,
      pub quality_split: bool,
      /// Change it with [`Desk::set_artwork`].
-@@ -1088,6 +1097,42 @@ pub struct Extras {
+@@ -1088,6 +1100,45 @@ pub struct Extras {
      #[serde(default, skip_serializing_if = "HashMap::is_empty")]
      pub track_offsets: HashMap<String, i32>,
      pub lyric_mode: LyricMode,
@@ -8042,6 +8057,9 @@ index 6023fcd..1ed27b0 100644
 +    /// Those of the next song fade in everywhere at once.
 +    #[serde(default)]
 +    pub no_lyric_spread: bool,
++    /// Seconds for the colors behind lyrics to turn into those of the next song.
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub lyric_turn: Option<u8>,
 +    /// Lines that aren't sung stay sharp.
 +    #[serde(default)]
 +    pub no_lyric_blur: bool,
@@ -8060,7 +8078,7 @@ index 6023fcd..1ed27b0 100644
      /// Kana above kanji.
      #[serde(default)]
      pub no_furigana: bool,
-@@ -1383,6 +1428,9 @@ pub struct View {
+@@ -1383,6 +1434,9 @@ pub struct View {
      pub test_interface: Option<std::path::PathBuf>,
      pub card_seq: u64,
      pub eq: equalizer::Editor,
@@ -8070,7 +8088,7 @@ index 6023fcd..1ed27b0 100644
      pub plan: String,
      pub market: String,
      pub edit_when_ready: Option<String>,
-@@ -1472,6 +1520,8 @@ pub struct View {
+@@ -1472,6 +1526,8 @@ pub struct View {
      pub head_actions: Rect,
      /// Full-page synced lyrics open independently of the right side panel (so Lyrics + Queue work together).
      pub lyrics_open: bool,
@@ -8079,7 +8097,7 @@ index 6023fcd..1ed27b0 100644
      /// Available displays (`(id, label)`) populated from the host window for Settings → General.
      pub monitors: Vec<(String, String)>,
      /// What the sidebar showed last, and what fades out of it since `pane_at`.
-@@ -1484,6 +1534,8 @@ pub struct View {
+@@ -1484,6 +1540,8 @@ pub struct View {
      /// Credits of the song in the sidebar, once they are there.
      pub side_credits: (String, Option<TrackCredits>),
      /// By song. `None` while they are worked out.
@@ -9137,7 +9155,7 @@ index 9215f8b..4fcb873 100644
              Event::ConnectTracks(requested, tracks) => self.remote_tracks_loaded(requested, tracks),
              Event::Earlier(tracks) => self.player.send(PlayerCommand::SetEarlier(tracks)),
 diff --git a/crates/mystify/src/settings.rs b/crates/mystify/src/settings.rs
-index c64eee5..b7ee66b 100644
+index c64eee5..2edde90 100644
 --- a/crates/mystify/src/settings.rs
 +++ b/crates/mystify/src/settings.rs
 @@ -192,7 +192,7 @@ impl Desk {
@@ -9240,7 +9258,7 @@ index c64eee5..b7ee66b 100644
                      this.extra.custom_css ^= true;
                      this.save();
                  }
-@@ -787,6 +810,46 @@ impl Desk {
+@@ -787,6 +810,54 @@ impl Desk {
          );
      }
  
@@ -9276,7 +9294,15 @@ index c64eee5..b7ee66b 100644
 +                switch(ui, tr("Colors follow the video"), |e| &mut e.no_lyric_film);
 +                switch(ui, tr("Blur lines that aren't sung"), |e| &mut e.no_lyric_blur);
 +                switch(ui, tr("Colors in the mini player"), |e| &mut e.no_lyric_mini);
++                this.color_turn(ui);
 +            }
++            let mut switch = |ui: &mut Ui, label: &str, pick: Pick| {
++                let off = *pick(&mut this.extra);
++                if this.setting_switch(ui, label, !off) {
++                    *pick(&mut this.extra) = !off;
++                    this.save()
++                }
++            };
 +            switch(ui, tr("Song next to the lyrics"), |e| &mut e.lyrics_alone);
 +            switch(ui, tr("Video fills the side panel"), |e| &mut e.no_side_video);
 +            switch(ui, tr("Translation below each line"), |e| &mut e.no_lyric_translation);
@@ -9287,7 +9313,7 @@ index c64eee5..b7ee66b 100644
      /// How lyrics are shown.
      fn lyrics_settings(&mut self, ui: &mut Ui) {
          self.settings_card(
-@@ -937,6 +1000,7 @@ impl Desk {
+@@ -937,6 +1008,7 @@ impl Desk {
                      this.save();
                  }
                  setting_hint(ui, tr(this.extra.download_quality.detail()));
@@ -9295,7 +9321,7 @@ index c64eee5..b7ee66b 100644
                  let a = this.setting(ui, tr("Download folder"));
                  if pill(ui, "download-folder", a, tr("Change…"), Some(Icon::Folder), false) {
                      this.pick_download_folder(ui.ctx, None);
-@@ -945,6 +1009,7 @@ impl Desk {
+@@ -945,6 +1017,7 @@ impl Desk {
                  let a = row(ui, 22.);
                  let l = clamp(ui, &folder, 12.5, Weight::Regular, (a.width() - 12.).max(40.), 1);
                  ui.painter().text(vec2(a.left() + 12., a.center().y - l.size.y * 0.5), &l, faint_color());
@@ -9303,7 +9329,7 @@ index c64eee5..b7ee66b 100644
                  this.download_list(ui);
                  if let Some(exp) = this.v.export.as_ref() {
                      let (done, total, current, canceling) =
-@@ -1060,6 +1125,7 @@ impl Desk {
+@@ -1060,6 +1133,7 @@ impl Desk {
                      &[("version", updater::CURRENT_VERSION)],
                  );
                  setting_hint(ui, &about);
@@ -9311,7 +9337,7 @@ index c64eee5..b7ee66b 100644
                  if this.fold(ui, "legal", tr("Legal notices and licenses"), "") {
                      this.fold_body(ui, |this, ui| {
                          para(ui, tr("Spotify and the Spotify logo are trademarks of Spotify or its licensors. Music, artwork, lyrics and other content belong to their respective rights holders."));
-@@ -1089,11 +1155,11 @@ impl Desk {
+@@ -1089,11 +1163,11 @@ impl Desk {
                  if pill(ui, "copy-debug-info", sub(u, u.width() - debug_w, 2., debug_w, 38.), tr("Copy debug info"), Some(Icon::Copy), false) {
                      this.v.copy_debug_info = true
                  }
@@ -9325,7 +9351,7 @@ index c64eee5..b7ee66b 100644
                  setting_hint(ui, tr("For bug reports: this build, your system, recent errors and any crash summary. No account, file or song names."));
                  setting_hint(ui, tr("PlayPlay resources by SpotiRip-Lossless, CC BY-NC-SA 4.0."));
                  ui.hyperlink(
-@@ -1110,6 +1176,14 @@ impl Desk {
+@@ -1110,6 +1184,14 @@ impl Desk {
              tr("Updates"),
              tr("Check for newer Mystify releases"),
              |this, ui| {
@@ -9340,6 +9366,31 @@ index c64eee5..b7ee66b 100644
                  let checking = this.updater.checking();
                  let a = row(ui, 36.);
                  let offset = if checking && !this.extra.reduce {
+@@ -1129,6 +1211,24 @@ impl Desk {
+         );
+     }
+ 
++    /// How long the colors behind lyrics take to turn into those of the next song.
++    fn color_turn(&mut self, ui: &mut Ui) {
++        let label = tr("Color change between songs");
++        let b = self.setting(ui, label);
++        let mut secs = self.extra.lyric_turn() as f32;
++        let track = sub(b, 0., 1., b.width() - 48., 32.);
++        let r = ui.in_rect("color-turn", track, |ui| {
++            ui.add(Slider::new(&mut secs, 1.0..=living::LONGEST_TURN as f32).step(1.).width(track.width()).scale(0.72).tint(accent_color()))
++        });
++        ui.ctx.access_label(r.id, label);
++        right(ui, sub(b, b.width() - 46., 0., 46., 34.), &tf("{n} s", &[("n", &format!("{secs:.0}"))]), 14., Weight::Semibold, WHITE);
++        if r.changed() {
++            self.extra.lyric_turn = Some(secs.round() as u8);
++            self.save()
++        }
++        setting_hint(ui, tr("Longer is calmer. It counts for the next song that starts."));
++    }
++
+     fn crossfade_length(&mut self, ui: &mut Ui) {
+         let b = self.setting(ui, tr("Crossfade length"));
+         let mut secs = self.extra.crossfade_secs() as f32;
 diff --git a/crates/mystify/src/shell.rs b/crates/mystify/src/shell.rs
 index b29ee40..78b269d 100644
 --- a/crates/mystify/src/shell.rs

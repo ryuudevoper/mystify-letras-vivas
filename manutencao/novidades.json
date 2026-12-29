@@ -1,5 +1,6 @@
 {
   "pt": [
+    "As cores atrás da letra trocam com calma, em 5 segundos. A velocidade se ajusta em Configurações, Áudio, Letras Vivas.",
     "Baseado no Mystify 0.9.6: usa menos placa de vídeo e memória, e tem ajuste de tom da música.",
     "Aparelhos: a música que você escolhe toca no aparelho que já está tocando, e a troca funciona na primeira vez.",
     "Celular: menus embaixo e inteiros, arrastar para trocar de música, curtir pela notificação e economia nos dados móveis.",
@@ -7,6 +8,7 @@
     "As traduções ficam guardadas: aparecem na hora e funcionam sem internet."
   ],
   "en": [
+    "The colors behind lyrics change calmly, in 5 seconds. Choose the speed in Settings, Audio, Living lyrics.",
     "Based on Mystify 0.9.6: less work for the graphics card, less memory, and a pitch control.",
     "Devices: a song you choose plays on the device that is already playing, and switching works the first time.",
     "Phones: whole menus at the bottom, swipe to change songs, like from the notification, and less mobile data.",

@@ -2,18 +2,19 @@
     "versoes":  [
                     {
                         "versao":  "0.9.6",
-                        "modificacoes":  "1.3.0",
+                        "modificacoes":  "1.3.1",
                         "original":  "e7604226fb75cae68165823b8f9c47fa0007501bc7c6c89112443b2b49f96aa3",
-                        "modificado":  "b16a4385491cc9c785b82d809913a7466fd4793ddcb8f565bad7cfd4cf732823",
-                        "diferenca":  "0.9.6-1.3.0.delta",
-                        "somaDiferenca":  "36242f5a51ad2390ee7e6d13003f62f242384222e7275ac98d3416c943bd6769",
+                        "modificado":  "a02b63619ce106f17bc44db02ec5899ee6a60691dfaa2efef0827d1e55b1dd16",
+                        "diferenca":  "0.9.6-1.3.1.delta",
+                        "somaDiferenca":  "199675d97dcc858aee708d9136a0b659afd74818c187c9d02f471a96a33512fd",
                         "tamanho":  33313280,
-                        "tamanhoDiferenca":  2606483,
+                        "tamanhoDiferenca":  2608525,
                         "anteriores":  [
-
+                                           "b16a4385491cc9c785b82d809913a7466fd4793ddcb8f565bad7cfd4cf732823"
                                        ],
                         "novidades":  {
                                           "pt":  [
+                                                     "As cores atrás da letra trocam com calma, em 5 segundos. A velocidade se ajusta em Configurações, Áudio, Letras Vivas.",
                                                      "Baseado no Mystify 0.9.6: usa menos placa de vídeo e memória, e tem ajuste de tom da música.",
                                                      "Aparelhos: a música que você escolhe toca no aparelho que já está tocando, e a troca funciona na primeira vez.",
                                                      "Celular: menus embaixo e inteiros, arrastar para trocar de música, curtir pela notificação e economia nos dados móveis.",
@@ -21,6 +22,7 @@
                                                      "As traduções ficam guardadas: aparecem na hora e funcionam sem internet."
                                                  ],
                                           "en":  [
+                                                     "The colors behind lyrics change calmly, in 5 seconds. Choose the speed in Settings, Audio, Living lyrics.",
                                                      "Based on Mystify 0.9.6: less work for the graphics card, less memory, and a pitch control.",
                                                      "Devices: a song you choose plays on the device that is already playing, and switching works the first time.",
                                                      "Phones: whole menus at the bottom, swipe to change songs, like from the notification, and less mobile data.",
@@ -29,9 +31,9 @@
                                                  ]
                                       },
                         "apk":  {
-                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.6-1.3.0/Mystify-0.9.6-LetrasVivas-1.3.0.apk",
-                                    "soma":  "76a55881b32b67cce1019004c1f1489bd6fec70048064b077285e02406b12a50",
-                                    "tamanho":  34749535
+                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.6-1.3.1/Mystify-0.9.6-LetrasVivas-1.3.1.apk",
+                                    "soma":  "dee3d2c53c81ddbab1c8547bb18ca18dfc2070047adde8d66a9b66f84c12a957",
+                                    "tamanho":  34751167
                                 }
                     },
                     {
