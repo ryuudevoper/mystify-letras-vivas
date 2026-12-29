@@ -1,12 +1,16 @@
 {
   "pt": [
-    "No celular, tudo ficou muito mais fluido: num Galaxy M52, a tela inicial foi de uns 35 para 120 quadros por segundo.",
-    "As listas acompanham o dedo na hora e deslizam mais quando você solta.",
-    "O fundo da letra pesa menos na placa de vídeo, no celular e no PC."
+    "Baseado no Mystify 0.9.6: usa menos placa de vídeo e memória, e tem ajuste de tom da música.",
+    "Aparelhos: a música que você escolhe toca no aparelho que já está tocando, e a troca funciona na primeira vez.",
+    "Celular: menus embaixo e inteiros, arrastar para trocar de música, curtir pela notificação e economia nos dados móveis.",
+    "Celular: a música continua quando você fecha o app, e os botões de volume mudam o som do outro aparelho.",
+    "As traduções ficam guardadas: aparecem na hora e funcionam sem internet."
   ],
   "en": [
-    "On phones everything is much smoother: on a Galaxy M52 the home page went from about 35 to 120 frames a second.",
-    "Lists stay under your finger and glide further when you let go.",
-    "The colors behind lyrics take less of the graphics card, on phones and on PCs."
+    "Based on Mystify 0.9.6: less work for the graphics card, less memory, and a pitch control.",
+    "Devices: a song you choose plays on the device that is already playing, and switching works the first time.",
+    "Phones: whole menus at the bottom, swipe to change songs, like from the notification, and less mobile data.",
+    "Phones: music goes on when you close the app, and the volume keys control the other device.",
+    "Translations are kept, so they show at once and work offline."
   ]
 }

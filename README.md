@@ -22,7 +22,7 @@ Em **Configurações > Áudio > Letras Vivas**, uma chave desliga tudo de uma ve
 
 ## Como usar
 
-Você precisa do Windows 10 ou 11 de 64 bits e do Mystify oficial na versão **0.9.3**.
+Você precisa do Windows 10 ou 11 de 64 bits e do Mystify oficial na versão **0.9.6**.
 
 A 0.9.2 também é aceita, mas sem a chave geral e com menos opções.
 
@@ -40,7 +40,7 @@ Esse comando baixa e executa um script. Se não conhece o projeto, leia antes o 
 Se você usa a versão portátil, diga onde ela está:
 
 ```bat
-aplicar.cmd -Caminho "D:\Programas\Mystify-0.9.3-Portable.exe"
+aplicar.cmd -Caminho "D:\Programas\Mystify-0.9.6-Portable.exe"
 ```
 
 **Para voltar ao original**, abra `desfazer.cmd`.
@@ -63,19 +63,19 @@ Não pede permissão de administrador, não mexe na sua conta e não envia dados
 
 ## Para quem programa
 
-O código completo está no [fork do Mystify](https://github.com/ryuudevoper/Mystify), e `codigo/0.9.3.patch` traz só as mudanças. Para compilar:
+O código completo está no [fork do Mystify](https://github.com/ryuudevoper/Mystify), e `codigo/0.9.6.patch` traz só as mudanças. Para compilar:
 
 ```powershell
-git clone --branch v0.9.3 https://github.com/Angelydapeely56/Mystify.git
+git clone --branch v0.9.6 https://github.com/Angelydapeely56/Mystify.git
 cd Mystify
-git apply ..\mystify-letras-vivas\codigo\0.9.3.patch
+git apply ..\mystify-letras-vivas\codigo\0.9.6.patch
 cargo build --locked --release -p mystify
 ```
 
 Para publicar uma versão nova, adapte o patch, aumente a versão em `crates/mystify/src/adapted.rs`, compile, escreva o que mudou em `manutencao/novidades.json` e gere a diferença. Quem já usa o Letras Vivas recebe o aviso:
 
 ```powershell
-.\manutencao\gerar.ps1 -Versao 0.9.3 -Modificacoes 1.2.2 -Original Mystify-0.9.3-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
+.\manutencao\gerar.ps1 -Versao 0.9.6 -Modificacoes 1.3.0 -Original Mystify-0.9.6-Portable.exe -Modificado ..\Mystify\target\release\Mystify.exe
 ```
 
 ## Licença
