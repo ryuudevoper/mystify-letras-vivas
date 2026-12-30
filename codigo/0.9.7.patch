@@ -331,12 +331,13 @@ index 6367b8f..808c60d 100644
  [profile.release]
 diff --git a/LIVING_NOTES.json b/LIVING_NOTES.json
 new file mode 100644
-index 0000000..71717d1
+index 0000000..31c8d6e
 --- /dev/null
 +++ b/LIVING_NOTES.json
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,22 @@
 +{
 +  "pt": [
++    "Celular: o botão do fone controla a música. Um clique pausa, dois avançam e três voltam. Para desligar, vá em Configurações, Áudio.",
 +    "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
 +    "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
 +    "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
@@ -346,6 +347,7 @@ index 0000000..71717d1
 +    "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
 +  ],
 +  "en": [
++    "Phone: the headphone button controls the music. One click pauses, two skip and three go back. Turn it off in Settings, Audio.",
 +    "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
 +    "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
 +    "Lyrics follow the voice more closely: more songs know the time of every word now.",
@@ -356,7 +358,7 @@ index 0000000..71717d1
 +  ]
 +}
 diff --git a/README.md b/README.md
-index a0d3e67..68c5eb7 100644
+index a0d3e67..07724eb 100644
 --- a/README.md
 +++ b/README.md
 @@ -21,6 +21,34 @@
@@ -383,7 +385,7 @@ index a0d3e67..68c5eb7 100644
 +## Updates and Android
 +
 +- **Updates:** an icon tells when there is a version of Mystify that living lyrics were adapted to, or a new version of living lyrics. It explains what is new and asks before it installs anything. The app reads the [list of versions](https://github.com/ryuudevoper/mystify-letras-vivas/blob/main/versoes.json) for this. It can be turned off under **Settings > System > Updates**.
-+- **Android:** the same app with a layout of its own for telephones, controls in the notifications and music that goes on in the background, a widget for the home screen and lyrics on the whole screen when the phone lies on its side. See [docs/android.md](docs/android.md) to build it.
++- **Android:** the same app with a layout of its own for telephones, controls in the notifications and music that goes on in the background, a widget for the home screen and lyrics on the whole screen when the phone lies on its side. The button on headphones pauses with one click, skips with two and goes back with three, which can be turned off under **Settings > Audio**. See [docs/android.md](docs/android.md) to build it.
 +- **Devices:** a song chosen while another device plays starts on that one, moving playback is asked for again until the device takes it up, and media keys and notifications control what plays.
 +- **Portuguese:** the texts that were still in English are translated.
 +
@@ -1018,10 +1020,10 @@ index 0000000..6bade55
 +}
 diff --git a/android/app/src/main/java/vip/nyxz/mystify/PlayerService.kt b/android/app/src/main/java/vip/nyxz/mystify/PlayerService.kt
 new file mode 100644
-index 0000000..c21e510
+index 0000000..5bab8de
 --- /dev/null
 +++ b/android/app/src/main/java/vip/nyxz/mystify/PlayerService.kt
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,257 @@
 +package vip.nyxz.mystify
 +
 +import android.app.Notification
@@ -1048,6 +1050,7 @@ index 0000000..c21e510
 +import android.os.IBinder
 +import android.os.Looper
 +import android.os.PowerManager
++import android.view.KeyEvent
 +import org.json.JSONObject
 +import java.net.URL
 +
@@ -1066,10 +1069,17 @@ index 0000000..c21e510
 +
 +        private const val CHANNEL = "player"
 +        private const val NOTE = 1
++
++        /** The keys on headphones. What they do is decided in `headset.rs`. */
++        private val BUTTONS = setOf(
++            KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE,
++            KeyEvent.KEYCODE_MEDIA_STOP, KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PREVIOUS
++        )
 +    }
 +
 +    private lateinit var session: MediaSession
 +    private lateinit var awake: PowerManager.WakeLock
++    private lateinit var clicked: PowerManager.WakeLock
 +    private lateinit var focus: AudioFocusRequest
 +    private var focused = false
 +    private var paused = false
@@ -1090,6 +1100,7 @@ index 0000000..c21e510
 +            NotificationChannel(CHANNEL, "Mystify", NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) }
 +        )
 +        awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mystify:player")
++        clicked = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mystify:click").apply { setReferenceCounted(false) }
 +        focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
 +            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
 +            .setOnAudioFocusChangeListener { change ->
@@ -1111,6 +1122,18 @@ index 0000000..c21e510
 +            }.build()
 +        session = MediaSession(this, "Mystify").apply {
 +            setCallback(object : MediaSession.Callback() {
++                override fun onMediaButtonEvent(intent: Intent): Boolean {
++                    @Suppress("DEPRECATION")
++                    val key = intent.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT)
++                    if (key == null || key.keyCode !in BUTTONS) return super.onMediaButtonEvent(intent)
++                    if (key.action == KeyEvent.ACTION_DOWN && key.repeatCount == 0) {
++                        // Another click may follow, and the phone must not fall asleep over it.
++                        clicked.acquire(1500)
++                        Bridge.send("headset", key.keyCode)
++                    }
++                    return true
++                }
++
 +                override fun onPlay() = Bridge.send("control", "play")
 +                override fun onPause() = Bridge.send("control", "pause")
 +                override fun onStop() = Bridge.send("control", "pause")
@@ -4624,10 +4647,10 @@ index 9f3a7be..fa84ccf 100644
  }
 diff --git a/crates/mystify-core/src/translations.rs b/crates/mystify-core/src/translations.rs
 new file mode 100644
-index 0000000..50f520b
+index 0000000..aeb8330
 --- /dev/null
 +++ b/crates/mystify-core/src/translations.rs
-@@ -0,0 +1,809 @@
+@@ -0,0 +1,816 @@
 +//! Translations of lyrics that listeners wrote for Musixmatch, asked for without an account.
 +
 +use crate::catalog::Track;
@@ -4762,6 +4785,7 @@ index 0000000..50f520b
 +
 +/// Asked again after this long, as someone may have written or improved a translation since.
 +const KEPT: Duration = Duration::from_secs(60 * 24 * 60 * 60);
++/// The same for a song that is not translated, or only in part.
 +const KEPT_WITHOUT: Duration = Duration::from_secs(5 * 24 * 60 * 60);
 +/// About 12 MB.
 +const MOST_KEPT: usize = 3000;
@@ -4779,15 +4803,15 @@ index 0000000..50f520b
 +    (plain(id) && plain(language)).then(|| data_dir().join("translations").join(format!("{id}.{language}.json")))
 +}
 +
-+/// What was kept, and whether it is still good without asking again.
-+fn read_kept(file: &std::path::Path) -> Option<(Pairs, bool)> {
++/// What was kept, and whether it is still good without asking again. `enough` says whether it is all of the song.
++fn read_kept(file: &std::path::Path, enough: impl Fn(&Pairs) -> bool) -> Option<(Pairs, bool)> {
 +    let kept: Kept = serde_json::from_slice(&std::fs::read(file).ok()?).ok()?;
 +    let age = std::fs::metadata(file).ok()?.modified().ok()?.elapsed().unwrap_or_default();
 +    Some(match kept {
 +        // Only one edition was looked at then.
 +        Kept::Before(known) => (known, false),
 +        Kept::Now { editions } => {
-+            let good = age < if editions.is_empty() { KEPT_WITHOUT } else { KEPT };
++            let good = age < if enough(&editions) { KEPT } else { KEPT_WITHOUT };
 +            (editions, good)
 +        }
 +    })
@@ -4942,7 +4966,7 @@ index 0000000..50f520b
 +/// there at once the next time, also without a connection.
 +pub async fn load_translation(api: &ApiClient, track: &Track, language: &str, lines: &[Voices<String>]) -> Option<Vec<Voices<Option<String>>>> {
 +    let file = kept_file(&track.uri, language);
-+    let kept = file.as_deref().and_then(read_kept);
++    let kept = file.as_deref().and_then(|f| read_kept(f, |known| covers(lines, known)));
 +    let known = match kept {
 +        Some((known, true)) => known,
 +        old => match fetch_known(api, track, language, |known| covers(lines, known)).await {
@@ -5201,16 +5225,22 @@ index 0000000..50f520b
 +    fn what_was_found_is_kept_for_the_next_time() {
 +        let dir = std::env::temp_dir().join(format!("mystify-kept-{}", std::process::id()));
 +        let file = dir.join("a.pt.json");
-+        assert!(read_kept(&file).is_none());
++        let all = |known: &Pairs| !known.is_empty();
++        assert!(read_kept(&file, all).is_none());
 +        let known = vec![("Hold me".to_owned(), "Me abraça".to_owned())];
 +        keep(&file, &known);
-+        assert_eq!(read_kept(&file), Some((known.clone(), true)));
++        assert_eq!(read_kept(&file, all), Some((known.clone(), true)));
++        // Part of a song is asked for again sooner, as listeners go on translating it.
++        let week = std::time::SystemTime::now() - Duration::from_secs(7 * 24 * 60 * 60);
++        std::fs::File::options().write(true).open(&file).unwrap().set_modified(week).unwrap();
++        assert_eq!(read_kept(&file, all), Some((known.clone(), true)));
++        assert_eq!(read_kept(&file, |_| false), Some((known.clone(), false)));
 +        // From when only one edition was looked at. Still there without a connection.
 +        std::fs::write(&file, r#"[["Hold me","Me abraça"]]"#).unwrap();
-+        assert_eq!(read_kept(&file), Some((known, false)));
++        assert_eq!(read_kept(&file, all), Some((known, false)));
 +        // Songs without a translation are not asked for each time either.
 +        keep(&file, &Vec::new());
-+        assert_eq!(read_kept(&file), Some((Vec::new(), true)));
++        assert_eq!(read_kept(&file, all), Some((Vec::new(), true)));
 +        std::fs::remove_dir_all(dir).unwrap();
 +        // Only names that stay inside the folder.
 +        assert!(kept_file("spotify:track:../../x", "pt").is_none());
@@ -5712,7 +5742,7 @@ index df089ad..59026f6 100644
      if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
 diff --git a/crates/mystify/src/adapted.rs b/crates/mystify/src/adapted.rs
 new file mode 100644
-index 0000000..3e791e0
+index 0000000..a9fa433
 --- /dev/null
 +++ b/crates/mystify/src/adapted.rs
 @@ -0,0 +1,250 @@
@@ -5722,7 +5752,7 @@ index 0000000..3e791e0
 +use std::path::{Path, PathBuf};
 +
 +/// `gerar.ps1` looks for this in the program, so that the list never promises another version.
-+pub const TAG: &str = "living-lyrics/1.5.0";
++pub const TAG: &str = "living-lyrics/1.5.1";
 +/// The version of what is added to the official app.
 +pub const VERSION: &str = TAG.split_at(14).1;
 +
@@ -5968,10 +5998,10 @@ index 0000000..3e791e0
 +}
 diff --git a/crates/mystify/src/android.rs b/crates/mystify/src/android.rs
 new file mode 100644
-index 0000000..a8eb7d8
+index 0000000..e0c25c0
 --- /dev/null
 +++ b/crates/mystify/src/android.rs
-@@ -0,0 +1,368 @@
+@@ -0,0 +1,388 @@
 +//! The way into the app on Android, and what the activity in `android/` and the app tell each
 +//! other: small JSON objects, one queue for each direction.
 +use super::*;
@@ -6074,6 +6104,7 @@ index 0000000..a8eb7d8
 +            Request::Paste => json!({ "paste": true }),
 +            Request::Open(url) => json!({ "open": url }),
 +            Request::Leave => json!({ "leave": true }),
++            Request::MediaKey(key) => return headset::pressed(key, headset_does),
 +        })
 +    });
 +    main()
@@ -6181,6 +6212,24 @@ index 0000000..a8eb7d8
 +    Some(())
 +}
 +
++/// What the button on headphones asks for.
++fn headset_does(does: headset::Does) {
++    use headset::Does;
++    let paused = match does {
++        Does::Next => return drop(control(PlayerCommand::Next)),
++        Does::Previous => return drop(control(PlayerCommand::Previous)),
++        Does::Play => false,
++        Does::Pause => true,
++        Does::Toggle => connect::away_plays().unwrap_or_else(|| {
++            PLAYER.lock().unwrap().as_ref().is_some_and(|p| {
++                let a = p.snapshot();
++                a.is_playing() || a.audio_loading
++            })
++        }),
++    };
++    control(PlayerCommand::SetPaused(paused));
++}
++
 +/// Whether the heart in the notification was pressed since the last call.
 +pub fn like_pressed() -> bool {
 +    LIKED.swap(false, Relaxed)
@@ -6224,6 +6273,7 @@ index 0000000..a8eb7d8
 +            "hush" if connect::away_plays().is_none() => control(PlayerCommand::SetPaused(true))?,
 +            _ => return None,
 +        },
++        "headset" => headset::pressed(value.as_u64()? as u32, headset_does),
 +        "seek" => control(PlayerCommand::SeekMs(value.as_u64()?))?,
 +        // The keys on the side of the phone, while another device plays.
 +        "volume" => control(PlayerCommand::SetVolume(value.as_u64()? as f32 / 100.))?,
@@ -8528,6 +8578,140 @@ index 964abb0..da5097f 100644
      }
  
      pub fn shuffle_mode(&self) -> ShuffleMode {
+diff --git a/crates/mystify/src/headset.rs b/crates/mystify/src/headset.rs
+new file mode 100644
+index 0000000..18873db
+--- /dev/null
++++ b/crates/mystify/src/headset.rs
+@@ -0,0 +1,128 @@
++//! The button on headphones. Most have only one, so its clicks are counted: one pauses, two skip
++//! and three go back.
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++use std::sync::Mutex;
++use std::time::Duration;
++
++/// How long another click is waited for.
++const WAIT: Duration = Duration::from_millis(400);
++/// Clicks do nothing, as the settings say.
++pub static OFF: AtomicBool = AtomicBool::new(false);
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum Does {
++    Toggle,
++    Play,
++    Pause,
++    Next,
++    Previous,
++}
++
++struct Clicks {
++    count: u8,
++    /// Every click has its own, so that only the last one ends the waiting.
++    turn: u64,
++}
++static CLICKS: Mutex<Clicks> = Mutex::new(Clicks { count: 0, turn: 0 });
++
++impl Clicks {
++    /// What the click does at once, or the turn that has to be waited for.
++    fn click(&mut self) -> Result<Does, u64> {
++        self.count += 1;
++        self.turn += 1;
++        if self.count < 3 {
++            return Err(self.turn);
++        }
++        self.count = 0;
++        Ok(Does::Previous)
++    }
++
++    fn waited(&mut self, turn: u64) -> Option<Does> {
++        if turn != self.turn {
++            return None;
++        }
++        match std::mem::take(&mut self.count) {
++            1 => Some(Does::Toggle),
++            2 => Some(Does::Next),
++            _ => None,
++        }
++    }
++}
++
++/// What a key that needs no counting does, by the numbers of Android. Headphones that count
++/// themselves send these.
++fn plain(key: u32) -> Option<Does> {
++    Some(match key {
++        86 | 127 => Does::Pause,
++        87 => Does::Next,
++        88 => Does::Previous,
++        126 => Does::Play,
++        _ => return None,
++    })
++}
++
++/// A key was pressed on headphones or another remote. `act` may be called later, from another thread.
++pub fn pressed(key: u32, act: fn(Does)) {
++    if OFF.load(Relaxed) {
++        return;
++    }
++    if let Some(does) = plain(key) {
++        return act(does);
++    }
++    // The button in the cable, and play and pause in one.
++    if !matches!(key, 79 | 85) {
++        return;
++    }
++    let click = CLICKS.lock().unwrap().click();
++    match click {
++        Ok(does) => act(does),
++        Err(turn) => drop(std::thread::spawn(move || {
++            std::thread::sleep(WAIT);
++            let does = CLICKS.lock().unwrap().waited(turn);
++            if let Some(does) = does {
++                act(does)
++            }
++        })),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn clicks_are_counted() {
++        let mut c = Clicks { count: 0, turn: 0 };
++        let one = c.click().unwrap_err();
++        assert_eq!(c.waited(one), Some(Does::Toggle));
++        // The first of two does not pause as well.
++        let (first, second) = (c.click().unwrap_err(), c.click().unwrap_err());
++        assert_eq!((c.waited(first), c.waited(second)), (None, Some(Does::Next)));
++        let (first, second) = (c.click().unwrap_err(), c.click().unwrap_err());
++        assert_eq!(c.click(), Ok(Does::Previous));
++        assert_eq!((c.waited(first), c.waited(second)), (None, None));
++        // And from the start again.
++        let one = c.click().unwrap_err();
++        assert_eq!(c.waited(one), Some(Does::Toggle));
++    }
++
++    #[test]
++    fn keys_do_what_they_say_unless_turned_off() {
++        static DONE: Mutex<Vec<Does>> = Mutex::new(Vec::new());
++        let act = |does| DONE.lock().unwrap().push(does);
++        for key in [126, 127, 86, 87, 88, 24] {
++            pressed(key, act)
++        }
++        assert_eq!(*DONE.lock().unwrap(), [Does::Play, Does::Pause, Does::Pause, Does::Next, Does::Previous]);
++        pressed(79, act);
++        pressed(85, act);
++        std::thread::sleep(WAIT * 2);
++        assert_eq!(DONE.lock().unwrap().last(), Some(&Does::Next));
++        OFF.store(true, Relaxed);
++        pressed(79, act);
++        pressed(87, act);
++        std::thread::sleep(WAIT * 2);
++        OFF.store(false, Relaxed);
++        assert_eq!(DONE.lock().unwrap().len(), 6);
++    }
++}
 diff --git a/crates/mystify/src/i18n/de.json b/crates/mystify/src/i18n/de.json
 index 3cfeac6..ec856a9 100644
 --- a/crates/mystify/src/i18n/de.json
@@ -8885,10 +9069,10 @@ index 638bb62..9ea47fd 100644
   "General": "Ogólne",
 diff --git a/crates/mystify/src/i18n/pt-more.json b/crates/mystify/src/i18n/pt-more.json
 new file mode 100644
-index 0000000..1547363
+index 0000000..472b9d0
 --- /dev/null
 +++ b/crates/mystify/src/i18n/pt-more.json
-@@ -0,0 +1,342 @@
+@@ -0,0 +1,344 @@
 +{
 + "1 day": "1 dia",
 + "160 kbps": "160 kbps",
@@ -9027,6 +9211,7 @@ index 0000000..1547363
 + "Gradient top": "Degradê, em cima",
 + "Graphics effects, artwork resolution, and frame rate": "Efeitos, resolução das capas e taxa de quadros",
 + "Grid": "Grade",
++ "Headphone button controls the music": "Controlar a música pelo botão do fone",
 + "Held notes move more than quick words, and lines arrive just before they are sung.": "Notas longas se movem mais que palavras rápidas, e o verso chega um pouco antes da voz.",
 + "Hide playlist stats": "Ocultar números da playlist",
 + "Hide recommendations": "Ocultar recomendações",
@@ -9094,6 +9279,7 @@ index 0000000..1547363
 + "Nothing to undo": "Nada para desfazer",
 + "Now asks for additional permissions. Turn it off and on again to allow.": "Agora pede mais permissões. Desligue e ligue de novo para permitir.",
 + "On mobile data": "Nos dados móveis",
++ "One click pauses or plays, two skip and three go back. When this is off, buttons on headphones and other Bluetooth remotes do nothing.": "Um clique pausa ou toca, dois avançam e três voltam. Com isto desligado, os botões de fones e de outros controles Bluetooth não fazem nada.",
 + "Only for the people I choose": "Só para as pessoas que eu escolher",
 + "Only voices count, not the noise of an open microphone. The sound of the call is measured on this computer and never recorded or sent.": "Só voz conta, não o barulho de um microfone aberto. O som da chamada é medido neste computador e nunca é gravado nem enviado.",
 + "Open Extensions tab": "Abrir extensões",
@@ -10498,7 +10684,7 @@ index 0000000..a420cb4
 +    }
 +}
 diff --git a/crates/mystify/src/main.rs b/crates/mystify/src/main.rs
-index 3011c5e..02aab2b 100644
+index 3011c5e..7392f80 100644
 --- a/crates/mystify/src/main.rs
 +++ b/crates/mystify/src/main.rs
 @@ -1,7 +1,11 @@
@@ -10513,7 +10699,7 @@ index 3011c5e..02aab2b 100644
  mod casting;
  mod upnp_cast;
  mod chrome;
-@@ -19,6 +23,8 @@ mod desktop;
+@@ -19,9 +23,13 @@ mod desktop;
  mod discover;
  mod display;
  mod dj;
@@ -10522,7 +10708,12 @@ index 3011c5e..02aab2b 100644
  mod equalizer;
  mod extensions;
  mod friends_panel;
-@@ -47,11 +53,13 @@ use rust_glass::winit::{
++#[cfg(any(test, target_os = "android"))]
++mod headset;
+ mod home;
+ mod hotkeys;
+ mod i18n;
+@@ -47,11 +55,13 @@ use rust_glass::winit::{
  mod canvas_codec;
  mod changes;
  mod library;
@@ -10536,7 +10727,7 @@ index 3011c5e..02aab2b 100644
  mod playback;
  mod proxy;
  mod save_menu;
-@@ -66,6 +74,8 @@ mod skin;
+@@ -66,6 +76,8 @@ mod skin;
  mod smoke;
  mod spotify;
  mod themes;
@@ -10545,7 +10736,7 @@ index 3011c5e..02aab2b 100644
  mod tray;
  mod page_cache;
  mod ui_kit;
-@@ -112,6 +122,8 @@ enum Auth {
+@@ -112,6 +124,8 @@ enum Auth {
  struct Mystify {
      #[cfg(windows)]
      start_minimized: bool,
@@ -10554,7 +10745,7 @@ index 3011c5e..02aab2b 100644
      window: Option<Arc<Window>>,
      auth: Auth,
      /// Whether the last connect attempt started the browser device flow.
-@@ -141,7 +153,10 @@ struct Mystify {
+@@ -141,7 +155,10 @@ struct Mystify {
      idle_trimmed: bool,
  }
  /// The smallest window the layout is made for, in points.
@@ -10565,7 +10756,7 @@ index 3011c5e..02aab2b 100644
  /// The interface at 100 %, compared to the points its layout is counted in.
  const USUAL: f32 = 1.07;
  /// How much larger that is on a monitor with `points` along its short side. Monitors grow with
-@@ -432,6 +447,7 @@ impl Mystify {
+@@ -432,6 +449,7 @@ impl Mystify {
                  Auth::Preloaded(p) => {
                      let mut d = Desk::from_preloaded(*p);
                      d.v.monitors = self.monitors.clone();
@@ -10573,7 +10764,7 @@ index 3011c5e..02aab2b 100644
                      self.desk = Some(d);
                      self.login_since = None;
                      self.proxy = None;
-@@ -440,6 +456,7 @@ impl Mystify {
+@@ -440,6 +458,7 @@ impl Mystify {
                  Auth::Ready(s) => {
                      let mut d = Desk::new(s);
                      d.v.monitors = self.monitors.clone();
@@ -10581,7 +10772,7 @@ index 3011c5e..02aab2b 100644
                      self.desk = Some(d);
                      self.login_since = None;
                      self.proxy = None;
-@@ -701,6 +718,10 @@ pub fn add_fonts(ctx: &mut Context) {
+@@ -701,6 +720,10 @@ pub fn add_fonts(ctx: &mut Context) {
  impl App for Mystify {
      fn zoom(&self) -> f32 {
          if self.mini.active() { return 1.; }
@@ -10592,7 +10783,7 @@ index 3011c5e..02aab2b 100644
          // Spotify's 100 % is about a step smaller than the glass layout's usual size.
          let usual = if self.skin() == Some(Skin::Spotify) { USUAL * 0.9 } else { USUAL };
          usual
-@@ -715,7 +736,7 @@ impl App for Mystify {
+@@ -715,7 +738,7 @@ impl App for Mystify {
      }
      fn corner_radius(&self) -> f32 {
          // DWM rounds the window on Windows.
@@ -10601,7 +10792,7 @@ index 3011c5e..02aab2b 100644
              0.
          } else {
              14.
-@@ -736,7 +757,7 @@ impl App for Mystify {
+@@ -736,7 +759,7 @@ impl App for Mystify {
      }
      fn entered_idle(&mut self, ctx: &mut Context) {
          if let Some(d) = self.desk.as_mut() {
@@ -10610,7 +10801,7 @@ index 3011c5e..02aab2b 100644
              d.art.trim_idle(ctx);
              d.movie.release_video(ctx);
              d.trim_idle_pages();
-@@ -749,21 +770,33 @@ impl App for Mystify {
+@@ -749,21 +772,33 @@ impl App for Mystify {
          self.poll_auth();
          self.sync_tray_visibility();
          if let Some(d) = &mut self.desk {
@@ -10648,7 +10839,7 @@ index 3011c5e..02aab2b 100644
              d.extensions_step(None);
          }
          if std::mem::take(&mut self.idle_trimmed) {
-@@ -812,6 +845,12 @@ impl App for Mystify {
+@@ -812,6 +847,12 @@ impl App for Mystify {
      }
      fn woken(&mut self, ctx: &mut Context) {
          self.pump_tray(ctx);
@@ -10661,7 +10852,7 @@ index 3011c5e..02aab2b 100644
          // A covered window gets no frames, and the next song still needs its transition.
          if let Some(d) = self.desk.as_mut() {
              d.local = d.player.snapshot();
-@@ -1100,6 +1139,9 @@ fn run_app() -> Result<(), String> {
+@@ -1100,6 +1141,9 @@ fn run_app() -> Result<(), String> {
      let stored_graphics = stored.as_ref().map_or(Graphics::default(), |e| e.graphics);
      let stored_reduce = stored.as_ref().is_some_and(|e| e.reduce);
      let stored_skin = stored.as_ref().and_then(|e| e.skin);
@@ -10671,7 +10862,7 @@ index 3011c5e..02aab2b 100644
      let stored_theme = stored
          .as_ref()
          .map(|e| themes::Library::default().base(&e.theme, e.custom_colors))
-@@ -1157,6 +1199,7 @@ fn run_app() -> Result<(), String> {
+@@ -1157,6 +1201,7 @@ fn run_app() -> Result<(), String> {
      let app = Mystify {
          #[cfg(windows)]
          start_minimized: startup == autostart::Mode::Minimized,
@@ -10679,7 +10870,7 @@ index 3011c5e..02aab2b 100644
          window: None,
          auth,
          auth_device: false,
-@@ -1232,6 +1275,7 @@ fn larger_monitors_get_a_larger_interface() {
+@@ -1232,6 +1277,7 @@ fn larger_monitors_get_a_larger_interface() {
      assert_eq!(at(8640.), 1.5);
  }
  
@@ -11212,7 +11403,7 @@ index 687ab19..f8e8177 100644
              app.snapshot.track_key="synthetic:lyrics:none".into();
              app.snapshot.lyrics.page=None;
 diff --git a/crates/mystify/src/model.rs b/crates/mystify/src/model.rs
-index ba29459..87a1706 100644
+index ba29459..e2cfabd 100644
 --- a/crates/mystify/src/model.rs
 +++ b/crates/mystify/src/model.rs
 @@ -563,6 +563,12 @@ impl Graphics {
@@ -11295,7 +11486,7 @@ index ba29459..87a1706 100644
      /// 0 is the usual length, see [`Extras::crossfade_secs`].
      pub crossfade_length: u8,
      pub canvas: bool,
-@@ -1063,6 +1103,10 @@ pub struct Extras {
+@@ -1063,6 +1103,12 @@ pub struct Extras {
      pub plain: bool,
      pub output: Option<String>,
      pub audio_quality: AudioQuality,
@@ -11303,10 +11494,12 @@ index ba29459..87a1706 100644
 +    pub mobile_quality: Option<AudioQuality>,
 +    /// Closing the app on a phone ends the music.
 +    pub stop_when_closed: bool,
++    /// The button on headphones does nothing.
++    pub no_headset_button: bool,
      pub download_quality: AudioQuality,
      pub quality_split: bool,
      /// Change it with [`Desk::set_artwork`].
-@@ -1088,6 +1132,55 @@ pub struct Extras {
+@@ -1088,6 +1134,55 @@ pub struct Extras {
      #[serde(default, skip_serializing_if = "HashMap::is_empty")]
      pub track_offsets: HashMap<String, i32>,
      pub lyric_mode: LyricMode,
@@ -11362,7 +11555,7 @@ index ba29459..87a1706 100644
      /// Kana above kanji.
      #[serde(default)]
      pub no_furigana: bool,
-@@ -1186,15 +1279,23 @@ pub const EQ_PRESETS: &[(&str, [f32; EQ_BANDS])] = &[
+@@ -1186,15 +1281,23 @@ pub const EQ_PRESETS: &[(&str, [f32; EQ_BANDS])] = &[
      ("Vocal Booster", [-1.0, -2.0, 0.0, 3.0, 3.0, 2.0]),
  ];
  impl Extras {
@@ -11388,7 +11581,7 @@ index ba29459..87a1706 100644
          });
      }
      pub fn toggle_mute(&mut self, current: f32) -> f32 {
-@@ -1376,6 +1477,10 @@ impl PlaylistRecs {
+@@ -1376,6 +1479,10 @@ impl PlaylistRecs {
  pub struct View {
      pub last_tray: Option<(String, bool)>,
      pub everyday: everyday::View,
@@ -11399,7 +11592,7 @@ index ba29459..87a1706 100644
      pub device_profiles: device_profiles::Monitor,
      pub collection_tools: collection_tools::View,
      pub listening: listening::Listening,
-@@ -1383,6 +1488,9 @@ pub struct View {
+@@ -1383,6 +1490,9 @@ pub struct View {
      pub test_interface: Option<std::path::PathBuf>,
      pub card_seq: u64,
      pub eq: equalizer::Editor,
@@ -11409,7 +11602,7 @@ index ba29459..87a1706 100644
      pub plan: String,
      pub market: String,
      pub edit_when_ready: Option<String>,
-@@ -1472,6 +1580,18 @@ pub struct View {
+@@ -1472,6 +1582,18 @@ pub struct View {
      pub head_actions: Rect,
      /// Full-page synced lyrics open independently of the right side panel (so Lyrics + Queue work together).
      pub lyrics_open: bool,
@@ -11428,7 +11621,7 @@ index ba29459..87a1706 100644
      /// Available displays (`(id, label)`) populated from the host window for Settings → General.
      pub monitors: Vec<(String, String)>,
      /// What the sidebar showed last, and what fades out of it since `pane_at`.
-@@ -1484,6 +1604,8 @@ pub struct View {
+@@ -1484,6 +1606,8 @@ pub struct View {
      /// Credits of the song in the sidebar, once they are there.
      pub side_credits: (String, Option<TrackCredits>),
      /// By song. `None` while they are worked out.
@@ -11437,7 +11630,7 @@ index ba29459..87a1706 100644
      pub readings: HashMap<String, Option<Arc<Vec<mystify_core::readings::LineReading>>>>,
      /// The song that went into the played ones last.
      pub played_last: String,
-@@ -1558,6 +1680,10 @@ pub struct View {
+@@ -1558,6 +1682,10 @@ pub struct View {
      pub playlist_recs: HashMap<String, PlaylistRecs>,
      pub playlist_recs_seq: u64,
      pub restore: Option<Route>,
@@ -12298,7 +12491,7 @@ index 1db6acc..32328c8 100644
              self.skip(1)
          } else {
 diff --git a/crates/mystify/src/session.rs b/crates/mystify/src/session.rs
-index bbbb66d..e35ba61 100644
+index bbbb66d..f456782 100644
 --- a/crates/mystify/src/session.rs
 +++ b/crates/mystify/src/session.rs
 @@ -165,6 +165,7 @@ fn seek_target(from: u64, by: i64, duration: u64) -> u64 {
@@ -12720,7 +12913,7 @@ index bbbb66d..e35ba61 100644
          }
          if !self.v.history_loading && self.v.history_at == 0. {
              self.v.history_loading = true;
-@@ -2204,6 +2310,22 @@ impl Desk {
+@@ -2204,6 +2310,23 @@ impl Desk {
              }
          }
      }
@@ -12729,6 +12922,7 @@ index bbbb66d..e35ba61 100644
 +    pub fn tell_media(&mut self) {
 +        let liked = self.audio.now_playing.as_ref().is_some_and(|t| self.saved(&t.uri));
 +        let stops = self.extra.stop_when_closed;
++        headset::OFF.store(self.extra.no_headset_button, std::sync::atomic::Ordering::Relaxed);
 +        if let Some(m) = &mut self.media {
 +            (m.liked, m.stops) = (liked, stops)
 +        }
@@ -12743,7 +12937,7 @@ index bbbb66d..e35ba61 100644
      pub fn windows(&mut self, win: Option<&Window>, now: f64) {
          let Some(w) = win else { return };
          self.desktop.set_window(w);
-@@ -2212,8 +2334,16 @@ impl Desk {
+@@ -2212,8 +2335,16 @@ impl Desk {
              self.v.media_tried = false
          } else if !self.v.media_tried && now > 0.25 {
              self.v.media_tried = true;
@@ -12791,7 +12985,7 @@ index 9215f8b..4fcb873 100644
              Event::ConnectTracks(requested, tracks) => self.remote_tracks_loaded(requested, tracks),
              Event::Earlier(tracks) => self.player.send(PlayerCommand::SetEarlier(tracks)),
 diff --git a/crates/mystify/src/settings.rs b/crates/mystify/src/settings.rs
-index c64eee5..4256386 100644
+index c64eee5..7d9c982 100644
 --- a/crates/mystify/src/settings.rs
 +++ b/crates/mystify/src/settings.rs
 @@ -192,7 +192,7 @@ impl Desk {
@@ -12858,7 +13052,7 @@ index c64eee5..4256386 100644
                  let minimize = this.extra.close_behavior == CloseBehavior::MinimizeToTray;
                  if this.setting_switch(ui, tr("Close button should minimize the Mystify window"), minimize) {
                      this.extra.close_behavior = if minimize { CloseBehavior::Quit } else { CloseBehavior::MinimizeToTray };
-@@ -484,6 +499,25 @@ impl Desk {
+@@ -484,6 +499,30 @@ impl Desk {
                      ui,
                      tr("Auto picks the best quality available. Lossless prefers FLAC and falls back to 320 kbps; requires Spotify Premium."),
                  );
@@ -12880,11 +13074,16 @@ index c64eee5..4256386 100644
 +                        this.extra.stop_when_closed ^= true;
 +                        this.save();
 +                    }
++                    if this.setting_switch(ui, tr("Headphone button controls the music"), !this.extra.no_headset_button) {
++                        this.extra.no_headset_button ^= true;
++                        this.save();
++                    }
++                    setting_hint(ui, tr("One click pauses or plays, two skip and three go back. When this is off, buttons on headphones and other Bluetooth remotes do nothing."));
 +                }
                  // Always reserve the status row height so skipping songs never shifts the page layout.
                  let a = row(ui, 26.);
                  let format = &this.audio.format_label;
-@@ -555,12 +589,12 @@ impl Desk {
+@@ -555,12 +594,12 @@ impl Desk {
              tr("Playback"),
              tr("Transitions and track advancement"),
              |this, ui| {
@@ -12900,7 +13099,7 @@ index c64eee5..4256386 100644
                      this.crossfade_length(ui)
                  }
                  setting_hint(ui, tr("The end of a song fades into the start of the next one."));
-@@ -664,24 +698,24 @@ impl Desk {
+@@ -664,24 +703,24 @@ impl Desk {
                      this.extra.wide_bar ^= true;
                      this.save()
                  }
@@ -12929,7 +13128,7 @@ index c64eee5..4256386 100644
                      this.extra.custom_css ^= true;
                      this.save();
                  }
-@@ -787,6 +821,85 @@ impl Desk {
+@@ -787,6 +826,85 @@ impl Desk {
          );
      }
  
@@ -13015,7 +13214,7 @@ index c64eee5..4256386 100644
      /// How lyrics are shown.
      fn lyrics_settings(&mut self, ui: &mut Ui) {
          self.settings_card(
-@@ -937,6 +1050,7 @@ impl Desk {
+@@ -937,6 +1055,7 @@ impl Desk {
                      this.save();
                  }
                  setting_hint(ui, tr(this.extra.download_quality.detail()));
@@ -13023,7 +13222,7 @@ index c64eee5..4256386 100644
                  let a = this.setting(ui, tr("Download folder"));
                  if pill(ui, "download-folder", a, tr("Change…"), Some(Icon::Folder), false) {
                      this.pick_download_folder(ui.ctx, None);
-@@ -945,6 +1059,7 @@ impl Desk {
+@@ -945,6 +1064,7 @@ impl Desk {
                  let a = row(ui, 22.);
                  let l = clamp(ui, &folder, 12.5, Weight::Regular, (a.width() - 12.).max(40.), 1);
                  ui.painter().text(vec2(a.left() + 12., a.center().y - l.size.y * 0.5), &l, faint_color());
@@ -13031,7 +13230,7 @@ index c64eee5..4256386 100644
                  this.download_list(ui);
                  if let Some(exp) = this.v.export.as_ref() {
                      let (done, total, current, canceling) =
-@@ -1060,6 +1175,7 @@ impl Desk {
+@@ -1060,6 +1180,7 @@ impl Desk {
                      &[("version", updater::CURRENT_VERSION)],
                  );
                  setting_hint(ui, &about);
@@ -13039,7 +13238,7 @@ index c64eee5..4256386 100644
                  if this.fold(ui, "legal", tr("Legal notices and licenses"), "") {
                      this.fold_body(ui, |this, ui| {
                          para(ui, tr("Spotify and the Spotify logo are trademarks of Spotify or its licensors. Music, artwork, lyrics and other content belong to their respective rights holders."));
-@@ -1089,11 +1205,11 @@ impl Desk {
+@@ -1089,11 +1210,11 @@ impl Desk {
                  if pill(ui, "copy-debug-info", sub(u, u.width() - debug_w, 2., debug_w, 38.), tr("Copy debug info"), Some(Icon::Copy), false) {
                      this.v.copy_debug_info = true
                  }
@@ -13053,7 +13252,7 @@ index c64eee5..4256386 100644
                  setting_hint(ui, tr("For bug reports: this build, your system, recent errors and any crash summary. No account, file or song names."));
                  setting_hint(ui, tr("PlayPlay resources by SpotiRip-Lossless, CC BY-NC-SA 4.0."));
                  ui.hyperlink(
-@@ -1102,6 +1218,15 @@ impl Desk {
+@@ -1102,6 +1223,15 @@ impl Desk {
                  );
                  #[cfg(windows)]
                  crate::setup::portable_action(ui, &mut this.setup_child);
@@ -13069,7 +13268,7 @@ index c64eee5..4256386 100644
              },
          );
          self.settings_card(
-@@ -1110,6 +1235,14 @@ impl Desk {
+@@ -1110,6 +1240,14 @@ impl Desk {
              tr("Updates"),
              tr("Check for newer Mystify releases"),
              |this, ui| {
@@ -13084,7 +13283,7 @@ index c64eee5..4256386 100644
                  let checking = this.updater.checking();
                  let a = row(ui, 36.);
                  let offset = if checking && !this.extra.reduce {
-@@ -1129,6 +1262,24 @@ impl Desk {
+@@ -1129,6 +1267,24 @@ impl Desk {
          );
      }
  
@@ -13109,7 +13308,7 @@ index c64eee5..4256386 100644
      fn crossfade_length(&mut self, ui: &mut Ui) {
          let b = self.setting(ui, tr("Crossfade length"));
          let mut secs = self.extra.crossfade_secs() as f32;
-@@ -1206,6 +1357,14 @@ impl Desk {
+@@ -1206,6 +1362,14 @@ impl Desk {
              }
              self.startup = None;
          }
@@ -16110,10 +16309,10 @@ index 0000000..cb4ba4b
 +}
 diff --git a/vendor/rust-glass/src/android.rs b/vendor/rust-glass/src/android.rs
 new file mode 100644
-index 0000000..a80e214
+index 0000000..b37bdca
 --- /dev/null
 +++ b/vendor/rust-glass/src/android.rs
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,69 @@
 +//! What an Android app has to do for the window: its program starts in `android_main`, and the
 +//! keyboard, the clipboard and links belong to the Java side.
 +
@@ -16136,6 +16335,10 @@ index 0000000..a80e214
 +    Paste,
 +    /// Open this address.
 +    Open(String),
++    /// A key for music was pressed, for instance on headphones. This is its number in Android.
++    ///
++    /// Android gives them to the app that is seen, and to nobody else then.
++    MediaKey(u32),
 +    /// Show what was there before the app. The app goes on.
 +    Leave,
 +}
@@ -16180,7 +16383,7 @@ index 0000000..a80e214
 +    }
 +}
 diff --git a/vendor/rust-glass/src/app.rs b/vendor/rust-glass/src/app.rs
-index 8155f61..9d2d184 100644
+index 8155f61..001fe62 100644
 --- a/vendor/rust-glass/src/app.rs
 +++ b/vendor/rust-glass/src/app.rs
 @@ -213,6 +213,11 @@ impl Default for Options {
@@ -16195,7 +16398,30 @@ index 8155f61..9d2d184 100644
      Wake,
  }
  
-@@ -521,6 +526,8 @@ struct Host<A: App> {
+@@ -398,6 +403,22 @@ fn zoom_leaves_room_for_the_smallest_window() {
+     assert_eq!(ppp(400, 300, 1.0, 0.5), 0.5);
+ }
+ 
++/// The number that Android has for a key that controls music.
++#[cfg(target_os = "android")]
++fn media_key(key: &WKey) -> Option<u32> {
++    let WKey::Named(key) = key else { return None };
++    Some(match key {
++        NamedKey::HeadsetHook => 79,
++        NamedKey::MediaPlayPause => 85,
++        NamedKey::MediaStop => 86,
++        NamedKey::MediaTrackNext => 87,
++        NamedKey::MediaTrackPrevious => 88,
++        NamedKey::MediaPlay => 126,
++        NamedKey::MediaPause => 127,
++        _ => return None,
++    })
++}
++
+ fn numpad_digit(physical: PhysicalKey) -> Option<char> {
+     match physical {
+         PhysicalKey::Code(KeyCode::Numpad0) => Some('0'),
+@@ -521,6 +542,8 @@ struct Host<A: App> {
      peaks: Peaks,
      trace: Option<Trace>,
      window_dark: Option<bool>,
@@ -16204,7 +16430,7 @@ index 8155f61..9d2d184 100644
  }
  
  /// Opens a window and runs `app` until the window closes.
-@@ -530,8 +537,15 @@ struct Host<A: App> {
+@@ -530,8 +553,15 @@ struct Host<A: App> {
  /// Returns an error when the window or the GPU cannot be set up.
  pub fn run(options: Options, app: impl App + 'static) -> Result<(), String> {
      let start = Instant::now();
@@ -16221,7 +16447,7 @@ index 8155f61..9d2d184 100644
      let wake_proxy = proxy.clone();
      let ctx = Context::new_with_text(crate::text::TextEngine::new_deferred(move || {
          let _ = wake_proxy.send_event(HostEvent::Wake);
-@@ -563,8 +577,16 @@ pub fn run(options: Options, app: impl App + 'static) -> Result<(), String> {
+@@ -563,8 +593,16 @@ pub fn run(options: Options, app: impl App + 'static) -> Result<(), String> {
          peaks: Peaks::default(),
          trace: Trace::open(),
          window_dark: None,
@@ -16238,7 +16464,7 @@ index 8155f61..9d2d184 100644
      host.app.closed();
      ran?;
      match host.error {
-@@ -855,6 +877,8 @@ impl<A: App> Host<A> {
+@@ -855,6 +893,8 @@ impl<A: App> Host<A> {
              match self.ctx.ime_area {
                  Some(r) => {
                      if live.ime.is_none() {
@@ -16247,7 +16473,7 @@ index 8155f61..9d2d184 100644
                          live.window.set_ime_allowed(true);
                      }
                      live.window.set_ime_cursor_area(
-@@ -862,7 +886,11 @@ impl<A: App> Host<A> {
+@@ -862,7 +902,11 @@ impl<A: App> Host<A> {
                          PhysicalSize::new(r.width().max(1.0) * ppp, r.height().max(1.0) * ppp),
                      );
                  }
@@ -16260,7 +16486,7 @@ index 8155f61..9d2d184 100644
              }
              live.ime = self.ctx.ime_area;
          }
-@@ -1136,6 +1164,18 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
+@@ -1136,6 +1180,18 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
          use accesskit_winit::WindowEvent as W;
          let ev = match ev {
              HostEvent::Access(ev) => ev,
@@ -16279,7 +16505,7 @@ index 8155f61..9d2d184 100644
              HostEvent::Wake => {
                  self.redraw = true;
                  self.app.woken(&mut self.ctx);
-@@ -1163,7 +1203,27 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
+@@ -1163,7 +1219,27 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
          self.clipboard = None;
      }
  
@@ -16307,7 +16533,7 @@ index 8155f61..9d2d184 100644
          if self.live.is_some() || self.parked.is_some() {
              return;
          }
-@@ -1296,6 +1356,12 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
+@@ -1296,6 +1372,18 @@ impl<A: App> ApplicationHandler<HostEvent> for Host<A> {
                      command: if cfg!(target_os = "macos") { s.super_key() } else { s.control_key() },
                  }));
              }
@@ -16317,10 +16543,16 @@ index 8155f61..9d2d184 100644
 +                    self.events.push(Event::Back)
 +                }
 +            }
++            #[cfg(target_os = "android")]
++            WindowEvent::KeyboardInput { event, .. } if media_key(&event.logical_key).is_some() => {
++                if let Some(key) = media_key(&event.logical_key).filter(|_| event.state == ElementState::Pressed && !event.repeat) {
++                    crate::android::ask(crate::android::Request::MediaKey(key))
++                }
++            }
              WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => {
                  // A whole chord may arrive between redraws. Use the most
                  // recent queued modifiers, not just the previous frame.
-@@ -2022,6 +2088,14 @@ fn open_url_windows(u: &str) -> std::io::Result<()> {
+@@ -2022,6 +2110,14 @@ fn open_url_windows(u: &str) -> std::io::Result<()> {
      }
  }
  

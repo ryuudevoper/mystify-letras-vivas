@@ -1,5 +1,6 @@
 {
   "pt": [
+    "Celular: o botão do fone controla a música. Um clique pausa, dois avançam e três voltam. Para desligar, vá em Configurações, Áudio.",
     "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
     "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
     "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
@@ -9,6 +10,7 @@
     "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
   ],
   "en": [
+    "Phone: the headphone button controls the music. One click pauses, two skip and three go back. Turn it off in Settings, Audio.",
     "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
     "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
     "Lyrics follow the voice more closely: more songs know the time of every word now.",

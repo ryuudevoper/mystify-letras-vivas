@@ -2,18 +2,20 @@
     "versoes":  [
                     {
                         "versao":  "0.9.7",
-                        "modificacoes":  "1.5.0",
+                        "modificacoes":  "1.5.1",
                         "original":  "694d757ec49462c71dae51eab7e6968a35e5858937fb16206fba202eb1757861",
-                        "modificado":  "fc7dae13a6c7104b23967f5e67a9f76bc63787280479189196536f2838951048",
-                        "diferenca":  "0.9.7-1.5.0.delta",
-                        "somaDiferenca":  "6b07a9842c65451152ac85790acda0ef7d49ebd2c1330babfd727a14834a67cb",
+                        "modificado":  "46f920b5c67b93c7845aae0655ff414bf4e0734a8ca858b66efec088b83b3449",
+                        "diferenca":  "0.9.7-1.5.1.delta",
+                        "somaDiferenca":  "c599ef9f409d688f0352ad1a0b28974bab27908ef27fc2a29ad8e28b0092b57b",
                         "tamanho":  33563136,
-                        "tamanhoDiferenca":  2771762,
+                        "tamanhoDiferenca":  2772934,
                         "anteriores":  [
-                                           "8812bd627d71395f3f398a29b6da58186458cdddfeb0cebd0148a55d504468be"
+                                           "8812bd627d71395f3f398a29b6da58186458cdddfeb0cebd0148a55d504468be",
+                                           "fc7dae13a6c7104b23967f5e67a9f76bc63787280479189196536f2838951048"
                                        ],
                         "novidades":  {
                                           "pt":  [
+                                                     "Celular: o botão do fone controla a música. Um clique pausa, dois avançam e três voltam. Para desligar, vá em Configurações, Áudio.",
                                                      "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
                                                      "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
                                                      "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
@@ -23,6 +25,7 @@
                                                      "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
                                                  ],
                                           "en":  [
+                                                     "Phone: the headphone button controls the music. One click pauses, two skip and three go back. Turn it off in Settings, Audio.",
                                                      "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
                                                      "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
                                                      "Lyrics follow the voice more closely: more songs know the time of every word now.",
@@ -33,9 +36,9 @@
                                                  ]
                                       },
                         "apk":  {
-                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.7-1.5.0/Mystify-0.9.7-LetrasVivas-1.5.0.apk",
-                                    "soma":  "9044068294f558f7d77a50bb4bcdd638d075088f8a9db83ff0ef17caef88ff3b",
-                                    "tamanho":  35134495
+                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.7-1.5.1/Mystify-0.9.7-LetrasVivas-1.5.1.apk",
+                                    "soma":  "3ca3eae2d6bcf0f1e080bab6d57cc986492b4e661dc945af44d67aee643952a2",
+                                    "tamanho":  35137695
                                 }
                     },
                     {
