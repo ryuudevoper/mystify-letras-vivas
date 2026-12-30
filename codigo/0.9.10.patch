@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index ad35425..10c5deb 100644
+index 1257005..fad6df2 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -615,6 +615,17 @@ version = "0.2.2"
@@ -63,7 +63,7 @@ index ad35425..10c5deb 100644
  ]
  
  [[package]]
-@@ -1879,6 +1903,12 @@ version = "0.4.35"
+@@ -1905,6 +1929,12 @@ version = "0.4.35"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
  
@@ -76,7 +76,7 @@ index ad35425..10c5deb 100644
  [[package]]
  name = "mach2"
  version = "0.6.0"
-@@ -2018,11 +2048,41 @@ dependencies = [
+@@ -2045,11 +2075,42 @@ dependencies = [
   "tokio-tungstenite",
   "uuid",
   "windows",
@@ -89,7 +89,7 @@ index ad35425..10c5deb 100644
  
 +[[package]]
 +name = "mystify-android"
-+version = "0.9.7"
++version = "0.9.10"
 +dependencies = [
 + "base64 0.22.1",
 + "flate2",
@@ -97,6 +97,7 @@ index ad35425..10c5deb 100644
 + "image",
 + "jni-sys 0.4.1",
 + "libc",
++ "lofty",
 + "log",
 + "mystify-core",
 + "mystify-player",
@@ -117,8 +118,8 @@ index ad35425..10c5deb 100644
 +
  [[package]]
  name = "mystify-audio"
- version = "0.9.7"
-@@ -3016,6 +3076,62 @@ dependencies = [
+ version = "0.9.10"
+@@ -3058,6 +3119,62 @@ dependencies = [
   "memchr",
  ]
  
@@ -181,7 +182,7 @@ index ad35425..10c5deb 100644
  [[package]]
  name = "quote"
  version = "1.0.47"
-@@ -3044,7 +3160,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3086,7 +3203,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41"
  dependencies = [
   "rand_chacha",
@@ -201,7 +202,7 @@ index ad35425..10c5deb 100644
  ]
  
  [[package]]
-@@ -3054,7 +3181,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3096,7 +3224,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb"
  dependencies = [
   "ppv-lite86",
@@ -210,7 +211,7 @@ index ad35425..10c5deb 100644
  ]
  
  [[package]]
-@@ -3066,6 +3193,21 @@ dependencies = [
+@@ -3108,6 +3236,21 @@ dependencies = [
   "getrandom 0.3.4",
  ]
  
@@ -232,7 +233,7 @@ index ad35425..10c5deb 100644
  [[package]]
  name = "range-alloc"
  version = "0.1.5"
-@@ -3218,6 +3360,8 @@ dependencies = [
+@@ -3260,6 +3403,8 @@ dependencies = [
   "native-tls",
   "percent-encoding",
   "pin-project-lite",
@@ -241,7 +242,7 @@ index ad35425..10c5deb 100644
   "rustls-pki-types",
   "serde",
   "serde_json",
-@@ -3225,6 +3369,7 @@ dependencies = [
+@@ -3267,6 +3412,7 @@ dependencies = [
   "sync_wrapper",
   "tokio",
   "tokio-native-tls",
@@ -249,7 +250,7 @@ index ad35425..10c5deb 100644
   "tower",
   "tower-http",
   "tower-service",
-@@ -3232,6 +3377,7 @@ dependencies = [
+@@ -3274,6 +3420,7 @@ dependencies = [
   "wasm-bindgen",
   "wasm-bindgen-futures",
   "web-sys",
@@ -257,7 +258,7 @@ index ad35425..10c5deb 100644
  ]
  
  [[package]]
-@@ -3377,6 +3523,7 @@ version = "1.16.0"
+@@ -3419,6 +3566,7 @@ version = "1.16.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb"
  dependencies = [
@@ -265,7 +266,7 @@ index ad35425..10c5deb 100644
   "zeroize",
  ]
  
-@@ -3548,7 +3695,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3590,7 +3738,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8"
  dependencies = [
   "cfg-if",
@@ -274,7 +275,7 @@ index ad35425..10c5deb 100644
   "digest",
  ]
  
-@@ -4298,7 +4445,7 @@ dependencies = [
+@@ -4340,7 +4488,7 @@ dependencies = [
   "http",
   "httparse",
   "log",
@@ -283,7 +284,7 @@ index ad35425..10c5deb 100644
   "sha1",
   "thiserror 2.0.21",
   "utf-8",
-@@ -4628,6 +4775,15 @@ dependencies = [
+@@ -4670,6 +4818,15 @@ dependencies = [
   "wasm-bindgen",
  ]
  
@@ -300,7 +301,7 @@ index ad35425..10c5deb 100644
  name = "wgpu"
  version = "30.0.2"
 diff --git a/Cargo.toml b/Cargo.toml
-index 6367b8f..808c60d 100644
+index 4f25b49..d802333 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -6,6 +6,15 @@ members = [
@@ -331,34 +332,30 @@ index 6367b8f..808c60d 100644
  [profile.release]
 diff --git a/LIVING_NOTES.json b/LIVING_NOTES.json
 new file mode 100644
-index 0000000..31c8d6e
+index 0000000..1592a3f
 --- /dev/null
 +++ b/LIVING_NOTES.json
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,18 @@
 +{
 +  "pt": [
-+    "Celular: o botão do fone controla a música. Um clique pausa, dois avançam e três voltam. Para desligar, vá em Configurações, Áudio.",
-+    "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
-+    "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
-+    "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
-+    "Notas longas na letra ficam elásticas ou líquidas enquanto o cantor segura a voz.",
-+    "Mais versos traduzidos: o app junta as traduções de outras edições da mesma música.",
-+    "PC: a última música pode começar a tocar sozinha quando o Windows inicia. Ligue em Configurações, Geral.",
-+    "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
++    "Spotify Jam: ouça junto com amigos pelo painel de aparelhos. Com conta gratuita dá para entrar por um link; criar um Jam exige Premium.",
++    "Baseado no Mystify 0.9.10, com as telas novas em português.",
++    "Arquivos locais: abas por álbum e artista, mixes para você e correção de capa e dados das músicas.",
++    "Tela cheia: visualizador de áudio em anel, barras, onda ou espelho.",
++    "Listas: clique no título de uma coluna para ordenar, e veja o resumo da semana em Estatísticas.",
++    "PC: escolha se a música muda para o aparelho de som novo e se ela pausa quando ele desconecta."
 +  ],
 +  "en": [
-+    "Phone: the headphone button controls the music. One click pauses, two skip and three go back. Turn it off in Settings, Audio.",
-+    "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
-+    "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
-+    "Lyrics follow the voice more closely: more songs know the time of every word now.",
-+    "Long notes in the lyrics bend like rubber or liquid while the singer holds them.",
-+    "More translated lines: translations of other editions of a song are used as well.",
-+    "PC: the last song can go on by itself when Windows starts. Turn it on in Settings, General.",
-+    "Clean uninstall in Settings, System: removes the app and everything it has kept."
++    "Spotify Jam: listen together with friends from the devices panel. Free accounts can join with a link, and starting one needs Premium.",
++    "Based on Mystify 0.9.10.",
++    "Local files: tabs for albums and artists, mixes for you, and a fixer for covers and song info.",
++    "Full screen: an audio visualizer as a ring, bars, a wave or a mirror.",
++    "Lists: click a column title to sort, and see the recap of your week in the statistics.",
++    "PC: choose whether music moves to a new audio output, and whether it pauses when one disconnects."
 +  ]
 +}
 diff --git a/README.md b/README.md
-index a0d3e67..07724eb 100644
+index 5cb5c81..27f1ca5 100644
 --- a/README.md
 +++ b/README.md
 @@ -21,6 +21,34 @@
@@ -3939,10 +3936,10 @@ index 0000000..2527068
 +include(":app")
 diff --git a/crates/mystify-android/Cargo.toml b/crates/mystify-android/Cargo.toml
 new file mode 100644
-index 0000000..96754be
+index 0000000..4c73995
 --- /dev/null
 +++ b/crates/mystify-android/Cargo.toml
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,50 @@
 +# The app of `crates/mystify` as a library that an Android activity loads. Both are built from
 +# the same sources, and only what they are linked with differs. See `docs/android.md`.
 +[package]
@@ -3978,6 +3975,7 @@ index 0000000..96754be
 +tokio-tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
 +futures-util = { version = "0.3", features = ["sink"] }
 +flate2 = "1"
++lofty = "0.22"
 +base64 = "0.22"
 +uuid = { version = "1", features = ["v4"] }
 +rust_h264 = "0.6.1"
@@ -4242,7 +4240,7 @@ index 0000000..45312ad
 +    }
 +}
 diff --git a/crates/mystify-core/src/lib.rs b/crates/mystify-core/src/lib.rs
-index f6a2b1b..e6b7fa7 100644
+index 881b643..1b44d75 100644
 --- a/crates/mystify-core/src/lib.rs
 +++ b/crates/mystify-core/src/lib.rs
 @@ -8,6 +8,7 @@ pub mod canvas;
@@ -4250,10 +4248,10 @@ index f6a2b1b..e6b7fa7 100644
  pub mod catalog;
  pub mod client;
 +pub mod discord;
+ pub mod cloud_import;
  pub mod dj;
  pub mod downloads;
- pub mod error;
-@@ -25,6 +26,7 @@ pub mod readings;
+@@ -28,6 +29,7 @@ pub mod readings;
  pub mod releases;
  pub mod spclient;
  pub mod time_zone;
@@ -5468,7 +5466,7 @@ index 0000000..aeb8330
 +    }
 +}
 diff --git a/crates/mystify-core/src/user_data.rs b/crates/mystify-core/src/user_data.rs
-index 31cfdda..cb08835 100644
+index 29f2207..126bdc7 100644
 --- a/crates/mystify-core/src/user_data.rs
 +++ b/crates/mystify-core/src/user_data.rs
 @@ -50,6 +50,45 @@ pub fn adopt_old_folder() {
@@ -5517,7 +5515,7 @@ index 31cfdda..cb08835 100644
  /// Logs that earlier versions wrote and nobody reads.
  pub fn remove_old_logs() {
      for name in ["connect.log", "last-playback-error.txt", "startup-error.log"] {
-@@ -226,6 +265,30 @@ pub fn save_preferences(prefs: &Preferences) {
+@@ -241,6 +280,30 @@ pub fn save_preferences(prefs: &Preferences) {
  mod tests {
      use super::*;
  
@@ -5549,7 +5547,7 @@ index 31cfdda..cb08835 100644
      fn the_old_folder_moves_once_with_all_it_has() {
          for name in [PREVIOUS, OLD] {
 diff --git a/crates/mystify-player/src/engine.rs b/crates/mystify-player/src/engine.rs
-index 32ca0b7..6f52655 100644
+index 8822022..d56a4f0 100644
 --- a/crates/mystify-player/src/engine.rs
 +++ b/crates/mystify-player/src/engine.rs
 @@ -34,6 +34,7 @@ pub(crate) struct Engine {
@@ -5560,15 +5558,15 @@ index 32ca0b7..6f52655 100644
      pub(crate) sleep_at_end: bool,
      pub(crate) output: Option<String>,
      pub(crate) shared: Arc<Mutex<Arc<PlayerState>>>,
-@@ -85,6 +86,7 @@ impl Engine {
+@@ -89,6 +90,7 @@ impl Engine {
              reopening_output: false,
              casting: false,
              sleep_gain: 1.,
 +            duck_gain: 1.,
              sleep_at_end: false,
              shared,
-             rx,
-@@ -901,7 +903,7 @@ impl Engine {
+             waker,
+@@ -926,7 +928,7 @@ impl Engine {
      pub(crate) fn play_stream(&mut self, track: Track, format: u32, audio: StreamDecoder) {
          let sample_rate = audio.sample_rate();
          let output = AudioOutput::play_decoder(
@@ -5577,7 +5575,7 @@ index 32ca0b7..6f52655 100644
          );
          self.start_output(output, track.duration_ms, format, sample_rate);
      }
-@@ -1104,6 +1106,11 @@ impl Engine {
+@@ -1136,6 +1138,11 @@ impl Engine {
  
      /// Applies commands that don't need an active audio stream. Returns true if
      /// the command changed playback context / requested a new track.
@@ -5589,7 +5587,7 @@ index 32ca0b7..6f52655 100644
      pub(crate) fn apply_meta_command(&mut self, cmd: PlayerCommand) -> bool {
          if matches!(&cmd, PlayerCommand::PlayContext { .. } | PlayerCommand::PlayTrack(_)
              | PlayerCommand::PlayOnce(_) | PlayerCommand::PlayClip { .. } | PlayerCommand::Transfer { .. } | PlayerCommand::Restore { .. }
-@@ -1111,7 +1118,7 @@ impl Engine {
+@@ -1143,7 +1150,7 @@ impl Engine {
              | PlayerCommand::ResumeSession(_) | PlayerCommand::Stop) {
              self.reopening_output = false;
          }
@@ -5598,7 +5596,7 @@ index 32ca0b7..6f52655 100644
              self.transfer_sync = None;
          }
          match cmd {
-@@ -1140,7 +1147,13 @@ impl Engine {
+@@ -1212,7 +1219,13 @@ impl Engine {
              PlayerCommand::SetSleepGain(gain) => {
                  self.sleep_gain = gain.clamp(0., 1.);
                  if let Some(player) = &self.player {
@@ -5613,7 +5611,7 @@ index 32ca0b7..6f52655 100644
                  }
              }
              PlayerCommand::SleepAtEnd(on) => {
-@@ -1462,7 +1475,7 @@ impl Engine {
+@@ -1540,7 +1553,7 @@ impl Engine {
          // Level DJ narration before master volume, outside music EQ/effects.
          level_narration(&mut audio.samples);
          let output = AudioOutput::play_owned(audio.samples, audio.sample_rate, audio.channels,
@@ -5622,7 +5620,7 @@ index 32ca0b7..6f52655 100644
          self.start_output(output, track.duration_ms, format, audio.sample_rate);
      }
  
-@@ -1513,7 +1526,7 @@ impl Engine {
+@@ -1595,7 +1608,7 @@ impl Engine {
                      PlayerCommand::SetVolume(v) => {
                          self.state.volume = v.clamp(0.0, 1.5);
                          if let Some(player) = self.player.as_ref() {
@@ -5632,7 +5630,7 @@ index 32ca0b7..6f52655 100644
                          self.publish();
                      }
 diff --git a/crates/mystify-player/src/lib.rs b/crates/mystify-player/src/lib.rs
-index f54214d..d933dae 100644
+index 45dd5f2..73a9882 100644
 --- a/crates/mystify-player/src/lib.rs
 +++ b/crates/mystify-player/src/lib.rs
 @@ -18,7 +18,7 @@ use loader::{Load, Loaded, Loader};
@@ -5644,7 +5642,7 @@ index f54214d..d933dae 100644
  use mystify_core::catalog::{self, Track};
  use mystify_core::{ApiClient, AudioCache, AuthSession, SpClient, SpotifyError};
  
-@@ -293,6 +293,8 @@ pub enum PlayerCommand {
+@@ -295,6 +295,8 @@ pub enum PlayerCommand {
      SetKeepQueue(bool),
      /// Temporary multiplier, independent of the user's saved volume.
      SetSleepGain(f32),
@@ -5654,7 +5652,7 @@ index f54214d..d933dae 100644
      SleepAtEnd(bool),
      /// Track URI to expiration in Unix seconds.
 diff --git a/crates/mystify-player/src/preview.rs b/crates/mystify-player/src/preview.rs
-index 2232d7b..7400400 100644
+index 23f7429..f873a13 100644
 --- a/crates/mystify-player/src/preview.rs
 +++ b/crates/mystify-player/src/preview.rs
 @@ -20,12 +20,17 @@ impl Engine {
@@ -5695,15 +5693,15 @@ index 2232d7b..7400400 100644
          );
          if self.preview.as_ref().is_some_and(|p| p.running) {
 diff --git a/crates/mystify/Cargo.toml b/crates/mystify/Cargo.toml
-index b31a6d9..6c02913 100644
+index b2117c1..6629877 100644
 --- a/crates/mystify/Cargo.toml
 +++ b/crates/mystify/Cargo.toml
-@@ -35,7 +35,10 @@ rquickjs = { version = "0.15", default-features = false, features = ["std"] }
+@@ -36,7 +36,10 @@ rquickjs = { version = "0.15", default-features = false, features = ["std"] }
  
  [target.'cfg(windows)'.dependencies]
  cpal = "0.18"
--windows = { version = "0.62.2", features = ["Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_WinRT", "Win32_Storage_FileSystem", "Media", "Foundation", "Globalization", "Storage_Streams", "Win32_Security", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi"] }
-+windows = { version = "0.62.2", features = ["Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_System_ApplicationInstallationAndServicing", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_System_Ole", "Win32_System_LibraryLoader", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Foundation_Numerics", "Win32_System_Pipes", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_WinRT", "Win32_Storage_FileSystem", "Media", "Foundation", "Globalization", "Storage_Streams", "Win32_Security", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi"] }
+-windows = { version = "0.62.2", features = ["Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_System_Com", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_WinRT", "Win32_Storage_FileSystem", "Media", "Foundation", "Globalization", "Storage_Streams", "Win32_Security", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi"] }
++windows = { version = "0.62.2", features = ["Foundation", "Foundation_Numerics", "Globalization", "Media", "Storage_Streams", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_ApplicationInstallationAndServicing", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Ole", "Win32_System_Pipes", "Win32_System_ProcessStatus", "Win32_System_Threading", "Win32_System_Variant", "Win32_System_WinRT", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"] }
 +windows-core = "0.62.2"
 +windows-numerics = "0.3.1"
 +tokio = { workspace = true, features = ["net", "io-util"] }
@@ -5742,7 +5740,7 @@ index df089ad..59026f6 100644
      if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
 diff --git a/crates/mystify/src/adapted.rs b/crates/mystify/src/adapted.rs
 new file mode 100644
-index 0000000..a9fa433
+index 0000000..ac1d326
 --- /dev/null
 +++ b/crates/mystify/src/adapted.rs
 @@ -0,0 +1,250 @@
@@ -5752,7 +5750,7 @@ index 0000000..a9fa433
 +use std::path::{Path, PathBuf};
 +
 +/// `gerar.ps1` looks for this in the program, so that the list never promises another version.
-+pub const TAG: &str = "living-lyrics/1.5.1";
++pub const TAG: &str = "living-lyrics/1.6.0";
 +/// The version of what is added to the official app.
 +pub const VERSION: &str = TAG.split_at(14).1;
 +
@@ -6539,7 +6537,7 @@ index 0000000..8870409
 +    }
 +}
 diff --git a/crates/mystify/src/chrome.rs b/crates/mystify/src/chrome.rs
-index 6409300..199c7dc 100644
+index 73488c1..b4fd642 100644
 --- a/crates/mystify/src/chrome.rs
 +++ b/crates/mystify/src/chrome.rs
 @@ -5,7 +5,7 @@ use rust_glass::winit::window::ResizeDirection;
@@ -6682,7 +6680,7 @@ index 10d5b27..380a9dd 100644
      fn select_duplicate_by_uid() {
          let track = Track {
 diff --git a/crates/mystify/src/connect/mod.rs b/crates/mystify/src/connect/mod.rs
-index 3a43a27..6552c23 100644
+index 6ed5dad..5e97745 100644
 --- a/crates/mystify/src/connect/mod.rs
 +++ b/crates/mystify/src/connect/mod.rs
 @@ -28,6 +28,41 @@ use tokio_tungstenite::{
@@ -6763,7 +6761,7 @@ index 3a43a27..6552c23 100644
          }
          if self.is_offline {
              return tr("Offline").into();
-@@ -290,6 +330,18 @@ pub struct ConnectState {
+@@ -291,6 +331,18 @@ pub struct ConnectState {
      pub revision: u64,
      pub error_seq: u64,
      pub error: Option<String>,
@@ -6782,7 +6780,7 @@ index 3a43a27..6552c23 100644
  }
  
  fn remote_track(t: &ProvidedTrack) -> RemoteTrackView {
-@@ -571,6 +623,9 @@ impl Client {
+@@ -572,6 +624,9 @@ impl Client {
                      "Connect unavailable"
                  }
              })?;
@@ -6792,7 +6790,7 @@ index 3a43a27..6552c23 100644
          if !resp.status().is_success() {
              diagnostic(kind, resp.status().as_u16() as u64);
          }
-@@ -609,7 +664,19 @@ impl Client {
+@@ -610,7 +665,19 @@ impl Client {
          Cluster::parse_from_bytes(&data).map_err(|_| "Invalid cluster")
      }
  
@@ -6813,7 +6811,7 @@ index 3a43a27..6552c23 100644
          &self,
          method: reqwest::Method,
          path: &str,
-@@ -627,7 +694,9 @@ impl Client {
+@@ -628,7 +695,9 @@ impl Client {
              .send()
              .await
              .map_err(|e| {
@@ -6824,7 +6822,7 @@ index 3a43a27..6552c23 100644
                      "Connect request timed out"
                  } else {
                      "Connect unavailable"
-@@ -678,6 +747,7 @@ impl Client {
+@@ -679,6 +748,7 @@ impl Client {
              reqwest::Method::POST,
              &format!("player/command/from/{}/to/{}", self.id, target),
              &body,
@@ -6832,7 +6830,7 @@ index 3a43a27..6552c23 100644
          )
          .await
          .map(|_| ())
-@@ -694,6 +764,7 @@ impl Client {
+@@ -695,6 +765,7 @@ impl Client {
              reqwest::Method::POST,
              &format!("connect/transfer/from/{}/to/{}", from, to),
              &body,
@@ -6840,7 +6838,7 @@ index 3a43a27..6552c23 100644
          )
          .await
          .map(|_| ())
-@@ -708,6 +779,7 @@ impl Client {
+@@ -709,6 +780,7 @@ impl Client {
              reqwest::Method::PUT,
              &format!("connect/volume/from/{}/to/{}", self.id, target),
              &body,
@@ -6848,7 +6846,7 @@ index 3a43a27..6552c23 100644
          )
          .await
          .map(|_| ())
-@@ -718,7 +790,7 @@ fn initial(id: &str, volume: f32) -> PutStateRequest {
+@@ -719,7 +791,7 @@ fn initial(id: &str, volume: f32) -> PutStateRequest {
      PutStateRequest {
          member_type: MemberType::CONNECT_STATE.into(),
          put_state_reason: PutStateReason::NEW_CONNECTION.into(),
@@ -6857,7 +6855,7 @@ index 3a43a27..6552c23 100644
          message_id: 1,
          device: MessageField::some(Device {
              device_info: MessageField::some(device(id, volume)),
-@@ -758,6 +830,7 @@ pub struct Receiver {
+@@ -759,6 +831,7 @@ pub struct Receiver {
      commands: tokio::sync::mpsc::UnboundedSender<Request>,
      state: watch::Receiver<ConnectState>,
      seen: bool,
@@ -6865,7 +6863,7 @@ index 3a43a27..6552c23 100644
  }
  
  fn set_status(tx: &watch::Sender<ConnectState>, status: &str) {
-@@ -779,6 +852,7 @@ fn publish_cluster(
+@@ -780,6 +853,7 @@ fn publish_cluster(
      local_id: &str,
      status: Option<&str>,
  ) -> bool {
@@ -6873,7 +6871,7 @@ index 3a43a27..6552c23 100644
      let view = cluster_view(cluster, local_id);
      let remote = view.active_is_remote(local_id);
      tx.send_modify(|s| {
-@@ -795,7 +869,7 @@ fn publish_cluster(
+@@ -796,7 +870,7 @@ fn publish_cluster(
  
  fn optimistic_command(tx: &watch::Sender<ConnectState>, target: &str, cmd: &Value) {
      let endpoint = cmd["endpoint"].as_str().unwrap_or_default();
@@ -6882,7 +6880,7 @@ index 3a43a27..6552c23 100644
      tx.send_modify(|s| {
          let Some(cluster) = s.cluster.as_mut() else {
              return;
-@@ -813,6 +887,14 @@ fn optimistic_command(tx: &watch::Sender<ConnectState>, target: &str, cmd: &Valu
+@@ -814,6 +888,14 @@ fn optimistic_command(tx: &watch::Sender<ConnectState>, target: &str, cmd: &Valu
                  p.is_paused = paused;
                  p.is_playing = !paused;
              }
@@ -6897,7 +6895,7 @@ index 3a43a27..6552c23 100644
              "seek_to" => {
                  if let Some(ms) = cmd["value"].as_u64().or_else(|| cmd["position"].as_u64()) {
                      p.position_ms = ms.min(p.duration_ms.max(0) as u64) as i64;
-@@ -869,6 +951,7 @@ impl Receiver {
+@@ -870,6 +952,7 @@ impl Receiver {
          };
          let (tx, state) = watch::channel(initial);
          let (commands, mut cmd_rx) = tokio::sync::mpsc::unbounded_channel::<Request>();
@@ -6905,7 +6903,7 @@ index 3a43a27..6552c23 100644
          tokio::spawn(async move {
              loop {
                  if !*flag.borrow() {
-@@ -884,6 +967,8 @@ impl Receiver {
+@@ -885,6 +968,8 @@ impl Receiver {
                      continue;
                  }
                  let mut delay = 1;
@@ -6914,7 +6912,7 @@ index 3a43a27..6552c23 100644
                  let mut publisher = state::Publisher::new(&id, player.snapshot());
                  while *flag.borrow() {
                      tx.send_modify(|s| {
-@@ -900,11 +985,14 @@ impl Receiver {
+@@ -901,11 +986,14 @@ impl Receiver {
                          Err(e) => e,
                          Ok(mut link) => {
                              let start = Instant::now();
@@ -6931,7 +6929,7 @@ index 3a43a27..6552c23 100644
                              };
                              let Some(result) = result else {
                                  diagnostic("Disabled", 0);
-@@ -920,6 +1008,9 @@ impl Receiver {
+@@ -921,6 +1009,9 @@ impl Receiver {
                      if !*flag.borrow() {
                          break;
                      }
@@ -6941,7 +6939,7 @@ index 3a43a27..6552c23 100644
                      tx.send_modify(|s| {
                          s.connected = false;
                          s.status = err.into();
-@@ -931,11 +1022,19 @@ impl Receiver {
+@@ -932,11 +1023,19 @@ impl Receiver {
                      let wait = tokio::time::sleep(Duration::from_secs(delay));
                      tokio::pin!(wait);
                      let mut wake_retry = false;
@@ -6962,7 +6960,7 @@ index 3a43a27..6552c23 100644
                                      wake_retry = true;
                                      break;
                                  }
-@@ -958,6 +1057,7 @@ impl Receiver {
+@@ -959,6 +1058,7 @@ impl Receiver {
              commands,
              state,
              seen: false,
@@ -6970,7 +6968,7 @@ index 3a43a27..6552c23 100644
          }
      }
  
-@@ -1053,6 +1153,25 @@ impl Receiver {
+@@ -1054,6 +1154,25 @@ impl Receiver {
              }),
          );
      }
@@ -6996,7 +6994,7 @@ index 3a43a27..6552c23 100644
      pub fn transfer(&self, from: &str, to: &str, paused: bool) {
          if from.is_empty() || to.is_empty() || from == to {
              return;
-@@ -1075,6 +1194,87 @@ impl Receiver {
+@@ -1076,6 +1195,87 @@ impl Receiver {
      }
  }
  
@@ -7084,15 +7082,15 @@ index 3a43a27..6552c23 100644
  fn command(v: &Value) -> Option<Value> {
      if let Some(data) = v["payload"].get("compressed") {
          serde_json::from_slice(&payload(data)?).ok()
-@@ -1101,6 +1301,7 @@ impl Link {
+@@ -1102,6 +1302,7 @@ impl Link {
          view: &watch::Sender<ConnectState>,
          state: &mut state::Publisher,
          commands_rx: &mut tokio::sync::mpsc::UnboundedReceiver<Request>,
 +        waiting: Vec<Request>,
      ) -> Result<()> {
          let id = self.client.id.clone();
-         let cluster = self.put(&initial(&id, player.snapshot().volume)).await?;
-@@ -1122,10 +1323,25 @@ impl Link {
+         let conn_id = self.client.connection.clone();
+@@ -1126,10 +1327,25 @@ impl Link {
          let worker = self.client.clone();
          let worker_view = view.clone();
          tokio::spawn(async move {
@@ -7119,7 +7117,7 @@ index 3a43a27..6552c23 100644
          let mut tick = tokio::time::interval(Duration::from_millis(250));
          tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
          let mut heartbeat = tokio::time::interval(Duration::from_secs(15));
-@@ -1133,22 +1349,29 @@ impl Link {
+@@ -1137,22 +1353,29 @@ impl Link {
          let mut last_check = Instant::now();
          let mut last_refresh = Instant::now();
          let mut ping = None::<Instant>;
@@ -7151,7 +7149,7 @@ index 3a43a27..6552c23 100644
                          return Err("Dealer heartbeat timed out");
                      }
                      let snapshot = player.snapshot();
-@@ -1157,6 +1380,7 @@ impl Link {
+@@ -1161,6 +1384,7 @@ impl Link {
                              self.client.request(reqwest::Method::PUT, &format!("devices/{}/inactive?notify=false",id), vec![]).await?;
                          } else {
                              let cluster = self.put(&state.request).await?;
@@ -7159,7 +7157,7 @@ index 3a43a27..6552c23 100644
                              remote_active = publish_cluster(view, &cluster, &id, None);
                              if state.observe(&cluster) {
                                  diagnostic("Handoff after state update", 0);
-@@ -1218,7 +1442,7 @@ impl Link {
+@@ -1222,7 +1446,7 @@ impl Link {
                  r = receive(&mut self.socket) => r?,
              };
              match v["type"].as_str() {
@@ -7167,8 +7165,8 @@ index 3a43a27..6552c23 100644
 +                Some("pong") => (ping, patience) = (None, Duration::from_secs(10)),
                  Some("ping") => self.send(json!({"type":"pong"})).await?,
                  Some("message") => {
-                     let Some(uri) = v["uri"]
-@@ -1260,6 +1484,7 @@ impl Link {
+                     let Some(raw_uri) = v["uri"].as_str() else {
+@@ -1286,6 +1510,7 @@ impl Link {
                              let start =
                                  matches!(cmd["endpoint"].as_str(), Some("transfer" | "play"));
                              let cluster = view.borrow().cluster.clone();
@@ -7176,7 +7174,7 @@ index 3a43a27..6552c23 100644
                              if (start || (state.request.is_active && !state.yielding))
                                  && timeout(
                                      Duration::from_secs(8),
-@@ -1278,7 +1503,7 @@ impl Link {
+@@ -1304,7 +1529,7 @@ impl Link {
                                      body["message_id"].as_u64().unwrap_or_default() as u32,
                                  );
                                  if start {
@@ -7185,7 +7183,7 @@ index 3a43a27..6552c23 100644
                                  }
                                  last_key = key.into();
                                  success = true;
-@@ -1294,6 +1519,38 @@ impl Link {
+@@ -1320,6 +1545,38 @@ impl Link {
      }
  }
  
@@ -7224,7 +7222,7 @@ index 3a43a27..6552c23 100644
  async fn handle_request(req: Request, client: &Client, view: &watch::Sender<ConnectState>) {
      match req {
          Request::Refresh => match client.cluster().await {
-@@ -1328,14 +1585,8 @@ async fn handle_request(req: Request, client: &Client, view: &watch::Sender<Conn
+@@ -1354,14 +1611,8 @@ async fn handle_request(req: Request, client: &Client, view: &watch::Sender<Conn
              }
              let _ = completion.send(ack);
          }
@@ -7241,7 +7239,7 @@ index 3a43a27..6552c23 100644
          Request::Volume { target, raw } => match client.set_volume(&target, raw).await {
              Ok(()) => optimistic_volume(view, &target, raw),
              Err("Volume is controlled on the device") => {}
-@@ -1351,6 +1602,14 @@ mod tests {
+@@ -1377,6 +1628,14 @@ mod tests {
      use tokio::io::{AsyncReadExt, AsyncWriteExt};
      use tokio::net::{TcpListener, TcpStream};
  
@@ -7256,7 +7254,7 @@ index 3a43a27..6552c23 100644
      #[test]
      fn dealer_gzip_and_invalid_request() {
          use std::io::Write;
-@@ -1628,7 +1887,7 @@ mod tests {
+@@ -1654,7 +1913,7 @@ mod tests {
          let mut state = state::Publisher::new(&id, player.snapshot());
          let receiver = async {
              tokio::select! {
@@ -7265,7 +7263,7 @@ index 3a43a27..6552c23 100644
                  _ = disconnect => {}
              }
              target.close().await?;
-@@ -1636,7 +1895,7 @@ mod tests {
+@@ -1662,7 +1921,7 @@ mod tests {
              tx.send_modify(|s| s.status = "Connecting…".into());
              let _ = reopened.send(());
              target
@@ -7275,7 +7273,7 @@ index 3a43a27..6552c23 100644
          };
          let outcome = tokio::select! {
 diff --git a/crates/mystify/src/connect/state.rs b/crates/mystify/src/connect/state.rs
-index edceefb..9db11ff 100644
+index fe2bc55..c8f4cfa 100644
 --- a/crates/mystify/src/connect/state.rs
 +++ b/crates/mystify/src/connect/state.rs
 @@ -155,8 +155,16 @@ pub(super) struct Publisher {
@@ -7378,7 +7376,7 @@ index edceefb..9db11ff 100644
          r.put_state_reason = if was_active && !is_active {
              PutStateReason::BECAME_INACTIVE
          } else if old.volume != s.volume && (!is_active || !changed) {
-@@ -448,6 +482,33 @@ mod tests {
+@@ -455,6 +489,33 @@ mod tests {
          assert!(!state.update(Arc::new(s)));
      }
  
@@ -8545,10 +8543,10 @@ index 0000000..f7765e1
 +    }
 +}
 diff --git a/crates/mystify/src/everyday.rs b/crates/mystify/src/everyday.rs
-index 964abb0..da5097f 100644
+index d9ad14d..e8cb08e 100644
 --- a/crates/mystify/src/everyday.rs
 +++ b/crates/mystify/src/everyday.rs
-@@ -204,7 +204,7 @@ impl Desk {
+@@ -211,7 +211,7 @@ impl Desk {
          if !here {
              ctx.toast(
                  Some(Icon::Info),
@@ -8557,7 +8555,7 @@ index 964abb0..da5097f 100644
              );
          }
          here
-@@ -253,10 +253,7 @@ impl Desk {
+@@ -260,10 +260,7 @@ impl Desk {
          else {
              return;
          };
@@ -8569,7 +8567,7 @@ index 964abb0..da5097f 100644
      }
      pub fn snoozed(&self, track: &Track) -> bool {
          self.extra
-@@ -283,7 +280,7 @@ impl Desk {
+@@ -290,7 +287,7 @@ impl Desk {
              .insert(track.uri.clone(), (title, end));
          self.extra.everyday.send_snoozes(&self.player);
          self.save();
@@ -8712,305 +8710,275 @@ index 0000000..18873db
 +        assert_eq!(DONE.lock().unwrap().len(), 6);
 +    }
 +}
+diff --git a/crates/mystify/src/i18n/ar.json b/crates/mystify/src/i18n/ar.json
+index 7c56a72..5177326 100644
+--- a/crates/mystify/src/i18n/ar.json
++++ b/crates/mystify/src/i18n/ar.json
+@@ -1491,5 +1491,27 @@
+   "Morning": "الصباح",
+   "Afternoon": "بعد الظهر",
+   "Evening": "المساء",
+-  "Night": "الليل"
++  "Night": "الليل",
++  "Goes on with the last song, unless another device is already playing.": "يتابع آخر أغنية ما لم يكن جهاز آخر يشغّل الموسيقى بالفعل.",
++  "Start playing when Windows starts": "بدء التشغيل عند بدء Windows",
++  "Translation": "الترجمة",
++  "Colors pulse with the beat": "الألوان تنبض مع الإيقاع",
++  "More color while nobody sings": "ألوان أكثر عندما لا يغني أحد",
++  "Colors spread into the next song": "الألوان تنتشر إلى الأغنية التالية",
++  "Translation below each line": "الترجمة أسفل كل سطر",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "من كتابة مجتمع Musixmatch بلغة التطبيق. يُرسل إليه عنوان الأغنية واسم الفنان.",
++  "Moving colors behind lyrics": "ألوان متحركة خلف الكلمات",
++  "Living lyrics": "كلمات حية",
++  "What this version adds to Mystify": "ما تضيفه هذه النسخة إلى Mystify",
++  "Use living lyrics": "استخدام الكلمات الحية",
++  "When off, lyrics look and work as in the official Mystify.": "عند الإيقاف تظهر الكلمات وتعمل كما في Mystify الرسمي.",
++  "Large lyrics take their colors from the cover.": "تأخذ الكلمات الكبيرة ألوانها من الغلاف.",
++  "Colors follow the video": "الألوان تتبع الفيديو",
++  "Blur lines that aren't sung": "تمويه الأسطر التي لا تُغنّى",
++  "Colors in the mini player": "ألوان في المشغّل المصغّر",
++  "Song next to the lyrics": "الأغنية بجانب الكلمات",
++  "Video fills the side panel": "الفيديو يملأ اللوحة الجانبية",
++  "Tell me about updates": "أخبرني بالتحديثات",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "تُعرض النسخ الجديدة من Mystify عندما تعمل معها الكلمات الحية. لا يُثبَّت شيء دون سؤالك.",
++  "With living lyrics {version}, which its authors did not make.": "مع الكلمات الحية {version}، وهي ليست من عمل مؤلفيه."
+ }
 diff --git a/crates/mystify/src/i18n/de.json b/crates/mystify/src/i18n/de.json
-index 3cfeac6..ec856a9 100644
+index 42bc1ce..2dfc120 100644
 --- a/crates/mystify/src/i18n/de.json
 +++ b/crates/mystify/src/i18n/de.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Vollbild",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana über Kanji",
-+ "Goes on with the last song, unless another device is already playing.": "Spielt den letzten Titel weiter, außer wenn schon ein anderes Gerät spielt.",
-+ "Start playing when Windows starts": "Wiedergabe beim Start von Windows beginnen",
-+ "Translation": "Übersetzung",
-+ "Colors pulse with the beat": "Farben pulsieren im Takt",
-+ "More color while nobody sings": "Mehr Farbe, wenn niemand singt",
-+ "Colors spread into the next song": "Farben breiten sich im nächsten Titel aus",
-+ "Translation below each line": "Übersetzung unter jeder Zeile",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Von der Musixmatch-Community, in der Sprache der App. Titel und Künstler des Songs werden dorthin gesendet.",
-+ "Moving colors behind lyrics": "Bewegte Farben hinter Songtexten",
-+ "Living lyrics": "Lebendige Songtexte",
-+ "What this version adds to Mystify": "Was diese Version zu Mystify hinzufügt",
-+ "Use living lyrics": "Lebendige Songtexte verwenden",
-+ "When off, lyrics look and work as in the official Mystify.": "Ausgeschaltet sind Songtexte wie im offiziellen Mystify.",
-+ "Large lyrics take their colors from the cover.": "Große Songtexte übernehmen die Farben des Covers.",
-+ "Colors follow the video": "Farben folgen dem Video",
-+ "Blur lines that aren't sung": "Nicht gesungene Zeilen weichzeichnen",
-+ "Colors in the mini player": "Farben im Miniplayer",
-+ "Song next to the lyrics": "Titel neben dem Songtext",
-+ "Video fills the side panel": "Video füllt die Seitenleiste",
-+ "What’s new": "Neuigkeiten",
-+ "Updates": "Updates",
-+ "Check for newer Mystify releases": "Nach neueren Mystify-Versionen suchen",
-+ "No new updates": "Keine neuen Updates",
-+ "History": "Verlauf",
-+ "More": "Mehr",
-+ "What's New": "Neuheiten",
-+ "Listening history": "Hörverlauf",
-+ "Songs played on this device appear here.": "Auf diesem Gerät gespielte Titel erscheinen hier.",
-+ "Tell me about updates": "Über Updates informieren",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Neue Versionen von Mystify werden angeboten, sobald lebendige Songtexte damit funktionieren. Nichts wird ungefragt installiert.",
-+ "With living lyrics {version}, which its authors did not make.": "Mit lebendigen Songtexten {version}, die nicht von den Mystify-Autoren stammen.",
-  "Game console": "Spielkonsole",
-  "Gapless playback": "Lückenlose Wiedergabe",
-  "General": "Allgemein",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Morgens",
+   "Afternoon": "Nachmittags",
+   "Evening": "Abends",
+-  "Night": "Nachts"
++  "Night": "Nachts",
++  "Goes on with the last song, unless another device is already playing.": "Spielt den letzten Titel weiter, außer wenn schon ein anderes Gerät spielt.",
++  "Start playing when Windows starts": "Wiedergabe beim Start von Windows beginnen",
++  "Translation": "Übersetzung",
++  "Colors pulse with the beat": "Farben pulsieren im Takt",
++  "More color while nobody sings": "Mehr Farbe, wenn niemand singt",
++  "Colors spread into the next song": "Farben breiten sich im nächsten Titel aus",
++  "Translation below each line": "Übersetzung unter jeder Zeile",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Von der Musixmatch-Community, in der Sprache der App. Titel und Künstler des Songs werden dorthin gesendet.",
++  "Moving colors behind lyrics": "Bewegte Farben hinter Songtexten",
++  "Living lyrics": "Lebendige Songtexte",
++  "What this version adds to Mystify": "Was diese Version zu Mystify hinzufügt",
++  "Use living lyrics": "Lebendige Songtexte verwenden",
++  "When off, lyrics look and work as in the official Mystify.": "Ausgeschaltet sind Songtexte wie im offiziellen Mystify.",
++  "Large lyrics take their colors from the cover.": "Große Songtexte übernehmen die Farben des Covers.",
++  "Colors follow the video": "Farben folgen dem Video",
++  "Blur lines that aren't sung": "Nicht gesungene Zeilen weichzeichnen",
++  "Colors in the mini player": "Farben im Miniplayer",
++  "Song next to the lyrics": "Titel neben dem Songtext",
++  "Video fills the side panel": "Video füllt die Seitenleiste",
++  "Tell me about updates": "Über Updates informieren",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Neue Versionen von Mystify werden angeboten, sobald lebendige Songtexte damit funktionieren. Nichts wird ungefragt installiert.",
++  "With living lyrics {version}, which its authors did not make.": "Mit lebendigen Songtexten {version}, die nicht von den Mystify-Autoren stammen."
+ }
 diff --git a/crates/mystify/src/i18n/es.json b/crates/mystify/src/i18n/es.json
-index 5501712..d004e3b 100644
+index bd49074..c02d448 100644
 --- a/crates/mystify/src/i18n/es.json
 +++ b/crates/mystify/src/i18n/es.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Pantalla completa",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana sobre los kanji",
-+ "Goes on with the last song, unless another device is already playing.": "Continúa la última canción, salvo que otro dispositivo ya esté reproduciendo.",
-+ "Start playing when Windows starts": "Empezar a reproducir al iniciar Windows",
-+ "Translation": "Traducción",
-+ "Colors pulse with the beat": "Los colores laten con el ritmo",
-+ "More color while nobody sings": "Más color cuando nadie canta",
-+ "Colors spread into the next song": "Los colores se extienden en la siguiente canción",
-+ "Translation below each line": "Traducción debajo de cada línea",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Escrita por la comunidad de Musixmatch, en el idioma de la app. Se envían allí el título y el artista de la canción.",
-+ "Moving colors behind lyrics": "Colores en movimiento tras la letra",
-+ "Living lyrics": "Letras vivas",
-+ "What this version adds to Mystify": "Lo que esta versión añade a Mystify",
-+ "Use living lyrics": "Usar letras vivas",
-+ "When off, lyrics look and work as in the official Mystify.": "Si está desactivado, las letras son como en el Mystify oficial.",
-+ "Large lyrics take their colors from the cover.": "Las letras grandes toman los colores de la portada.",
-+ "Colors follow the video": "Los colores siguen el vídeo",
-+ "Blur lines that aren't sung": "Desenfocar las líneas que no se cantan",
-+ "Colors in the mini player": "Colores en el minirreproductor",
-+ "Song next to the lyrics": "Canción junto a la letra",
-+ "Video fills the side panel": "El vídeo llena el panel lateral",
-+ "What’s new": "Novedades",
-+ "Updates": "Actualizaciones",
-+ "Check for newer Mystify releases": "Buscar versiones más nuevas de Mystify",
-+ "No new updates": "No hay actualizaciones nuevas",
-+ "History": "Historial",
-+ "More": "Más",
-+ "What's New": "Novedades",
-+ "Listening history": "Historial de reproducción",
-+ "Songs played on this device appear here.": "Aquí aparecen las canciones reproducidas en este dispositivo.",
-+ "Tell me about updates": "Avisar de las actualizaciones",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Las versiones nuevas de Mystify se ofrecen cuando las letras vivas funcionan con ellas. No se instala nada sin preguntar.",
-+ "With living lyrics {version}, which its authors did not make.": "Con letras vivas {version}, que no son obra de sus autores.",
-  "Game console": "Consola de juegos",
-  "Gapless playback": "Reproducción sin pausas",
-  "General": "General",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Mañana",
+   "Afternoon": "Tarde",
+   "Evening": "Atardecer",
+-  "Night": "Noche"
++  "Night": "Noche",
++  "Goes on with the last song, unless another device is already playing.": "Continúa la última canción, salvo que otro dispositivo ya esté reproduciendo.",
++  "Start playing when Windows starts": "Empezar a reproducir al iniciar Windows",
++  "Translation": "Traducción",
++  "Colors pulse with the beat": "Los colores laten con el ritmo",
++  "More color while nobody sings": "Más color cuando nadie canta",
++  "Colors spread into the next song": "Los colores se extienden en la siguiente canción",
++  "Translation below each line": "Traducción debajo de cada línea",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Escrita por la comunidad de Musixmatch, en el idioma de la app. Se envían allí el título y el artista de la canción.",
++  "Moving colors behind lyrics": "Colores en movimiento tras la letra",
++  "Living lyrics": "Letras vivas",
++  "What this version adds to Mystify": "Lo que esta versión añade a Mystify",
++  "Use living lyrics": "Usar letras vivas",
++  "When off, lyrics look and work as in the official Mystify.": "Si está desactivado, las letras son como en el Mystify oficial.",
++  "Large lyrics take their colors from the cover.": "Las letras grandes toman los colores de la portada.",
++  "Colors follow the video": "Los colores siguen el vídeo",
++  "Blur lines that aren't sung": "Desenfocar las líneas que no se cantan",
++  "Colors in the mini player": "Colores en el minirreproductor",
++  "Song next to the lyrics": "Canción junto a la letra",
++  "Video fills the side panel": "El vídeo llena el panel lateral",
++  "Tell me about updates": "Avisar de las actualizaciones",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Las versiones nuevas de Mystify se ofrecen cuando las letras vivas funcionan con ellas. No se instala nada sin preguntar.",
++  "With living lyrics {version}, which its authors did not make.": "Con letras vivas {version}, que no son obra de sus autores."
+ }
 diff --git a/crates/mystify/src/i18n/fr.json b/crates/mystify/src/i18n/fr.json
-index 5f4431e..2403b08 100644
+index 3bbf808..0bc3f10 100644
 --- a/crates/mystify/src/i18n/fr.json
 +++ b/crates/mystify/src/i18n/fr.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Plein écran",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana au-dessus des kanji",
-+ "Goes on with the last song, unless another device is already playing.": "Reprend le dernier titre, sauf si un autre appareil est déjà en lecture.",
-+ "Start playing when Windows starts": "Lancer la lecture au démarrage de Windows",
-+ "Translation": "Traduction",
-+ "Colors pulse with the beat": "Les couleurs battent en rythme",
-+ "More color while nobody sings": "Plus de couleur quand personne ne chante",
-+ "Colors spread into the next song": "Les couleurs se répandent au titre suivant",
-+ "Translation below each line": "Traduction sous chaque ligne",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Écrite par la communauté Musixmatch, dans la langue de l’app. Le titre et l’artiste du morceau y sont envoyés.",
-+ "Moving colors behind lyrics": "Couleurs animées derrière les paroles",
-+ "Living lyrics": "Paroles vivantes",
-+ "What this version adds to Mystify": "Ce que cette version ajoute à Mystify",
-+ "Use living lyrics": "Utiliser les paroles vivantes",
-+ "When off, lyrics look and work as in the official Mystify.": "Désactivé, les paroles sont celles du Mystify officiel.",
-+ "Large lyrics take their colors from the cover.": "Les grandes paroles reprennent les couleurs de la pochette.",
-+ "Colors follow the video": "Les couleurs suivent la vidéo",
-+ "Blur lines that aren't sung": "Flouter les lignes non chantées",
-+ "Colors in the mini player": "Couleurs dans le mini-lecteur",
-+ "Song next to the lyrics": "Titre à côté des paroles",
-+ "Video fills the side panel": "La vidéo remplit le panneau latéral",
-+ "What’s new": "Nouveautés",
-+ "Updates": "Mises à jour",
-+ "Check for newer Mystify releases": "Rechercher des versions plus récentes de Mystify",
-+ "No new updates": "Aucune nouvelle mise à jour",
-+ "History": "Historique",
-+ "More": "Plus",
-+ "What's New": "Nouveautés",
-+ "Listening history": "Historique d’écoute",
-+ "Songs played on this device appear here.": "Les titres écoutés sur cet appareil s’affichent ici.",
-+ "Tell me about updates": "M’avertir des mises à jour",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Les nouvelles versions de Mystify sont proposées dès que les paroles vivantes fonctionnent avec elles. Rien n’est installé sans demander.",
-+ "With living lyrics {version}, which its authors did not make.": "Avec les paroles vivantes {version}, qui ne sont pas l’œuvre de ses auteurs.",
-  "Game console": "Console de jeux",
-  "Gapless playback": "Lecture sans blanc",
-  "General": "Général",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Matin",
+   "Afternoon": "Après-midi",
+   "Evening": "Soir",
+-  "Night": "Nuit"
++  "Night": "Nuit",
++  "Goes on with the last song, unless another device is already playing.": "Reprend le dernier titre, sauf si un autre appareil est déjà en lecture.",
++  "Start playing when Windows starts": "Lancer la lecture au démarrage de Windows",
++  "Translation": "Traduction",
++  "Colors pulse with the beat": "Les couleurs battent en rythme",
++  "More color while nobody sings": "Plus de couleur quand personne ne chante",
++  "Colors spread into the next song": "Les couleurs se répandent au titre suivant",
++  "Translation below each line": "Traduction sous chaque ligne",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Écrite par la communauté Musixmatch, dans la langue de l’app. Le titre et l’artiste du morceau y sont envoyés.",
++  "Moving colors behind lyrics": "Couleurs animées derrière les paroles",
++  "Living lyrics": "Paroles vivantes",
++  "What this version adds to Mystify": "Ce que cette version ajoute à Mystify",
++  "Use living lyrics": "Utiliser les paroles vivantes",
++  "When off, lyrics look and work as in the official Mystify.": "Désactivé, les paroles sont celles du Mystify officiel.",
++  "Large lyrics take their colors from the cover.": "Les grandes paroles reprennent les couleurs de la pochette.",
++  "Colors follow the video": "Les couleurs suivent la vidéo",
++  "Blur lines that aren't sung": "Flouter les lignes non chantées",
++  "Colors in the mini player": "Couleurs dans le mini-lecteur",
++  "Song next to the lyrics": "Titre à côté des paroles",
++  "Video fills the side panel": "La vidéo remplit le panneau latéral",
++  "Tell me about updates": "M’avertir des mises à jour",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Les nouvelles versions de Mystify sont proposées dès que les paroles vivantes fonctionnent avec elles. Rien n’est installé sans demander.",
++  "With living lyrics {version}, which its authors did not make.": "Avec les paroles vivantes {version}, qui ne sont pas l’œuvre de ses auteurs."
+ }
 diff --git a/crates/mystify/src/i18n/hi.json b/crates/mystify/src/i18n/hi.json
-index ca7e758..5e1d950 100644
+index cb14092..cbe4f91 100644
 --- a/crates/mystify/src/i18n/hi.json
 +++ b/crates/mystify/src/i18n/hi.json
-@@ -398,6 +398,37 @@
-  "Full screen": "पूरी स्क्रीन",
-  "Furigana": "फ़ुरिगाना",
-  "Furigana above kanji": "कांजी के ऊपर फ़ुरिगाना",
-+ "Goes on with the last song, unless another device is already playing.": "पिछला गाना जारी रखता है, जब तक कि कोई दूसरा डिवाइस पहले से न चला रहा हो।",
-+ "Start playing when Windows starts": "Windows शुरू होने पर चलाना शुरू करें",
-+ "Translation": "अनुवाद",
-+ "Colors pulse with the beat": "रंग बीट के साथ धड़कते हैं",
-+ "More color while nobody sings": "जब कोई न गाए तब ज़्यादा रंग",
-+ "Colors spread into the next song": "अगले गाने में रंग फैलते हैं",
-+ "Translation below each line": "हर पंक्ति के नीचे अनुवाद",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Musixmatch समुदाय द्वारा लिखित, ऐप की भाषा में। गाने का शीर्षक और कलाकार वहाँ भेजे जाते हैं।",
-+ "Moving colors behind lyrics": "बोल के पीछे चलते रंग",
-+ "Living lyrics": "जीवंत बोल",
-+ "What this version adds to Mystify": "यह संस्करण Mystify में क्या जोड़ता है",
-+ "Use living lyrics": "जीवंत बोल इस्तेमाल करें",
-+ "When off, lyrics look and work as in the official Mystify.": "बंद होने पर बोल आधिकारिक Mystify जैसे रहते हैं।",
-+ "Large lyrics take their colors from the cover.": "बड़े बोल कवर के रंग लेते हैं।",
-+ "Colors follow the video": "रंग वीडियो के अनुसार चलते हैं",
-+ "Blur lines that aren't sung": "जो पंक्तियाँ गाई नहीं जा रहीं उन्हें धुंधला करें",
-+ "Colors in the mini player": "मिनी प्लेयर में रंग",
-+ "Song next to the lyrics": "बोल के साथ गाना",
-+ "Video fills the side panel": "वीडियो साइड पैनल को भरता है",
-+ "What’s new": "नया क्या है",
-+ "Updates": "अपडेट",
-+ "Check for newer Mystify releases": "Mystify के नए संस्करण देखें",
-+ "No new updates": "कोई नया अपडेट नहीं",
-+ "History": "इतिहास",
-+ "More": "और",
-+ "What's New": "नया क्या है",
-+ "Listening history": "सुनने का इतिहास",
-+ "Songs played on this device appear here.": "इस डिवाइस पर चलाए गए गाने यहाँ दिखते हैं।",
-+ "Tell me about updates": "अपडेट के बारे में बताएँ",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Mystify के नए संस्करण तब दिखते हैं जब जीवंत बोल उनके साथ काम करें। बिना पूछे कुछ भी इंस्टॉल नहीं होता।",
-+ "With living lyrics {version}, which its authors did not make.": "जीवंत बोल {version} के साथ, जिसे Mystify के लेखकों ने नहीं बनाया।",
-  "Game console": "गेम कंसोल",
-  "Gapless playback": "बिना रुके प्लेबैक",
-  "General": "सामान्य",
+@@ -1491,5 +1491,27 @@
+   "Morning": "सुबह",
+   "Afternoon": "दोपहर",
+   "Evening": "शाम",
+-  "Night": "रात"
++  "Night": "रात",
++  "Goes on with the last song, unless another device is already playing.": "पिछला गाना जारी रखता है, जब तक कि कोई दूसरा डिवाइस पहले से न चला रहा हो।",
++  "Start playing when Windows starts": "Windows शुरू होने पर चलाना शुरू करें",
++  "Translation": "अनुवाद",
++  "Colors pulse with the beat": "रंग बीट के साथ धड़कते हैं",
++  "More color while nobody sings": "जब कोई न गाए तब ज़्यादा रंग",
++  "Colors spread into the next song": "अगले गाने में रंग फैलते हैं",
++  "Translation below each line": "हर पंक्ति के नीचे अनुवाद",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Musixmatch समुदाय द्वारा लिखित, ऐप की भाषा में। गाने का शीर्षक और कलाकार वहाँ भेजे जाते हैं।",
++  "Moving colors behind lyrics": "बोल के पीछे चलते रंग",
++  "Living lyrics": "जीवंत बोल",
++  "What this version adds to Mystify": "यह संस्करण Mystify में क्या जोड़ता है",
++  "Use living lyrics": "जीवंत बोल इस्तेमाल करें",
++  "When off, lyrics look and work as in the official Mystify.": "बंद होने पर बोल आधिकारिक Mystify जैसे रहते हैं।",
++  "Large lyrics take their colors from the cover.": "बड़े बोल कवर के रंग लेते हैं।",
++  "Colors follow the video": "रंग वीडियो के अनुसार चलते हैं",
++  "Blur lines that aren't sung": "जो पंक्तियाँ गाई नहीं जा रहीं उन्हें धुंधला करें",
++  "Colors in the mini player": "मिनी प्लेयर में रंग",
++  "Song next to the lyrics": "बोल के साथ गाना",
++  "Video fills the side panel": "वीडियो साइड पैनल को भरता है",
++  "Tell me about updates": "अपडेट के बारे में बताएँ",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Mystify के नए संस्करण तब दिखते हैं जब जीवंत बोल उनके साथ काम करें। बिना पूछे कुछ भी इंस्टॉल नहीं होता।",
++  "With living lyrics {version}, which its authors did not make.": "जीवंत बोल {version} के साथ, जिसे Mystify के लेखकों ने नहीं बनाया।"
+ }
 diff --git a/crates/mystify/src/i18n/id.json b/crates/mystify/src/i18n/id.json
-index d8522cb..84fe5a9 100644
+index 8140300..b34f248 100644
 --- a/crates/mystify/src/i18n/id.json
 +++ b/crates/mystify/src/i18n/id.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Layar penuh",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana di atas kanji",
-+ "Goes on with the last song, unless another device is already playing.": "Melanjutkan lagu terakhir, kecuali perangkat lain sudah memutar.",
-+ "Start playing when Windows starts": "Mulai memutar saat Windows dimulai",
-+ "Translation": "Terjemahan",
-+ "Colors pulse with the beat": "Warna berdenyut mengikuti ketukan",
-+ "More color while nobody sings": "Lebih banyak warna saat tidak ada vokal",
-+ "Colors spread into the next song": "Warna menyebar ke lagu berikutnya",
-+ "Translation below each line": "Terjemahan di bawah setiap baris",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Ditulis oleh komunitas Musixmatch, dalam bahasa aplikasi. Judul dan artis lagu dikirim ke sana.",
-+ "Moving colors behind lyrics": "Warna bergerak di balik lirik",
-+ "Living lyrics": "Lirik hidup",
-+ "What this version adds to Mystify": "Yang ditambahkan versi ini ke Mystify",
-+ "Use living lyrics": "Gunakan lirik hidup",
-+ "When off, lyrics look and work as in the official Mystify.": "Jika nonaktif, lirik seperti di Mystify resmi.",
-+ "Large lyrics take their colors from the cover.": "Lirik besar memakai warna sampul.",
-+ "Colors follow the video": "Warna mengikuti video",
-+ "Blur lines that aren't sung": "Buramkan baris yang tidak dinyanyikan",
-+ "Colors in the mini player": "Warna di pemutar mini",
-+ "Song next to the lyrics": "Lagu di samping lirik",
-+ "Video fills the side panel": "Video memenuhi panel samping",
-+ "What’s new": "Yang baru",
-+ "Updates": "Pembaruan",
-+ "Check for newer Mystify releases": "Periksa versi Mystify yang lebih baru",
-+ "No new updates": "Tidak ada pembaruan baru",
-+ "History": "Riwayat",
-+ "More": "Lainnya",
-+ "What's New": "Yang baru",
-+ "Listening history": "Riwayat mendengarkan",
-+ "Songs played on this device appear here.": "Lagu yang diputar di perangkat ini muncul di sini.",
-+ "Tell me about updates": "Beri tahu saya tentang pembaruan",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Versi baru Mystify ditawarkan setelah lirik hidup berfungsi dengannya. Tidak ada yang dipasang tanpa bertanya.",
-+ "With living lyrics {version}, which its authors did not make.": "Dengan lirik hidup {version}, yang bukan buatan para pembuat Mystify.",
-  "Game console": "Konsol game",
-  "Gapless playback": "Pemutaran tanpa jeda",
-  "General": "Umum",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Pagi",
+   "Afternoon": "Siang",
+   "Evening": "Sore",
+-  "Night": "Malam"
++  "Night": "Malam",
++  "Goes on with the last song, unless another device is already playing.": "Melanjutkan lagu terakhir, kecuali perangkat lain sudah memutar.",
++  "Start playing when Windows starts": "Mulai memutar saat Windows dimulai",
++  "Translation": "Terjemahan",
++  "Colors pulse with the beat": "Warna berdenyut mengikuti ketukan",
++  "More color while nobody sings": "Lebih banyak warna saat tidak ada vokal",
++  "Colors spread into the next song": "Warna menyebar ke lagu berikutnya",
++  "Translation below each line": "Terjemahan di bawah setiap baris",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Ditulis oleh komunitas Musixmatch, dalam bahasa aplikasi. Judul dan artis lagu dikirim ke sana.",
++  "Moving colors behind lyrics": "Warna bergerak di balik lirik",
++  "Living lyrics": "Lirik hidup",
++  "What this version adds to Mystify": "Yang ditambahkan versi ini ke Mystify",
++  "Use living lyrics": "Gunakan lirik hidup",
++  "When off, lyrics look and work as in the official Mystify.": "Jika nonaktif, lirik seperti di Mystify resmi.",
++  "Large lyrics take their colors from the cover.": "Lirik besar memakai warna sampul.",
++  "Colors follow the video": "Warna mengikuti video",
++  "Blur lines that aren't sung": "Buramkan baris yang tidak dinyanyikan",
++  "Colors in the mini player": "Warna di pemutar mini",
++  "Song next to the lyrics": "Lagu di samping lirik",
++  "Video fills the side panel": "Video memenuhi panel samping",
++  "Tell me about updates": "Beri tahu saya tentang pembaruan",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Versi baru Mystify ditawarkan setelah lirik hidup berfungsi dengannya. Tidak ada yang dipasang tanpa bertanya.",
++  "With living lyrics {version}, which its authors did not make.": "Dengan lirik hidup {version}, yang bukan buatan para pembuat Mystify."
+ }
 diff --git a/crates/mystify/src/i18n/it.json b/crates/mystify/src/i18n/it.json
-index c3d3bca..601a721 100644
+index b3d18db..cddc16a 100644
 --- a/crates/mystify/src/i18n/it.json
 +++ b/crates/mystify/src/i18n/it.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Schermo intero",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana sopra i kanji",
-+ "Goes on with the last song, unless another device is already playing.": "Continua l’ultimo brano, a meno che un altro dispositivo non sia già in riproduzione.",
-+ "Start playing when Windows starts": "Avvia la riproduzione all’avvio di Windows",
-+ "Translation": "Traduzione",
-+ "Colors pulse with the beat": "I colori pulsano a ritmo",
-+ "More color while nobody sings": "Più colore quando nessuno canta",
-+ "Colors spread into the next song": "I colori si diffondono nel brano successivo",
-+ "Translation below each line": "Traduzione sotto ogni riga",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Scritta dalla community di Musixmatch, nella lingua dell’app. Titolo e artista del brano vengono inviati lì.",
-+ "Moving colors behind lyrics": "Colori in movimento dietro i testi",
-+ "Living lyrics": "Testi vivi",
-+ "What this version adds to Mystify": "Cosa aggiunge questa versione a Mystify",
-+ "Use living lyrics": "Usa i testi vivi",
-+ "When off, lyrics look and work as in the official Mystify.": "Se disattivato, i testi sono come nel Mystify ufficiale.",
-+ "Large lyrics take their colors from the cover.": "I testi grandi prendono i colori della copertina.",
-+ "Colors follow the video": "I colori seguono il video",
-+ "Blur lines that aren't sung": "Sfoca le righe non cantate",
-+ "Colors in the mini player": "Colori nel mini player",
-+ "Song next to the lyrics": "Brano accanto al testo",
-+ "Video fills the side panel": "Il video riempie il pannello laterale",
-+ "What’s new": "Novità",
-+ "Updates": "Aggiornamenti",
-+ "Check for newer Mystify releases": "Cerca versioni più recenti di Mystify",
-+ "No new updates": "Nessun nuovo aggiornamento",
-+ "History": "Cronologia",
-+ "More": "Altro",
-+ "What's New": "Novità",
-+ "Listening history": "Cronologia di ascolto",
-+ "Songs played on this device appear here.": "Qui compaiono i brani riprodotti su questo dispositivo.",
-+ "Tell me about updates": "Avvisami degli aggiornamenti",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Le nuove versioni di Mystify vengono proposte quando i testi vivi funzionano con esse. Nulla viene installato senza chiedere.",
-+ "With living lyrics {version}, which its authors did not make.": "Con i testi vivi {version}, che non sono opera dei suoi autori.",
-  "Game console": "Console di gioco",
-  "Gapless playback": "Riproduzione senza pause",
-  "General": "Generali",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Mattina",
+   "Afternoon": "Pomeriggio",
+   "Evening": "Sera",
+-  "Night": "Notte"
++  "Night": "Notte",
++  "Goes on with the last song, unless another device is already playing.": "Continua l’ultimo brano, a meno che un altro dispositivo non sia già in riproduzione.",
++  "Start playing when Windows starts": "Avvia la riproduzione all’avvio di Windows",
++  "Translation": "Traduzione",
++  "Colors pulse with the beat": "I colori pulsano a ritmo",
++  "More color while nobody sings": "Più colore quando nessuno canta",
++  "Colors spread into the next song": "I colori si diffondono nel brano successivo",
++  "Translation below each line": "Traduzione sotto ogni riga",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Scritta dalla community di Musixmatch, nella lingua dell’app. Titolo e artista del brano vengono inviati lì.",
++  "Moving colors behind lyrics": "Colori in movimento dietro i testi",
++  "Living lyrics": "Testi vivi",
++  "What this version adds to Mystify": "Cosa aggiunge questa versione a Mystify",
++  "Use living lyrics": "Usa i testi vivi",
++  "When off, lyrics look and work as in the official Mystify.": "Se disattivato, i testi sono come nel Mystify ufficiale.",
++  "Large lyrics take their colors from the cover.": "I testi grandi prendono i colori della copertina.",
++  "Colors follow the video": "I colori seguono il video",
++  "Blur lines that aren't sung": "Sfoca le righe non cantate",
++  "Colors in the mini player": "Colori nel mini player",
++  "Song next to the lyrics": "Brano accanto al testo",
++  "Video fills the side panel": "Il video riempie il pannello laterale",
++  "Tell me about updates": "Avvisami degli aggiornamenti",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Le nuove versioni di Mystify vengono proposte quando i testi vivi funzionano con esse. Nulla viene installato senza chiedere.",
++  "With living lyrics {version}, which its authors did not make.": "Con i testi vivi {version}, che non sono opera dei suoi autori."
+ }
 diff --git a/crates/mystify/src/i18n/ja.json b/crates/mystify/src/i18n/ja.json
-index 9ae9e4e..5c5a2e4 100644
+index f4d14b7..845a99b 100644
 --- a/crates/mystify/src/i18n/ja.json
 +++ b/crates/mystify/src/i18n/ja.json
-@@ -398,6 +398,37 @@
-  "Full screen": "全画面表示",
-  "Furigana": "ふりがな",
-  "Furigana above kanji": "漢字の上にふりがなを表示",
-+ "Goes on with the last song, unless another device is already playing.": "ほかのデバイスで再生中でなければ、最後の曲の続きを再生します。",
-+ "Start playing when Windows starts": "Windows の起動時に再生を開始",
-+ "Translation": "翻訳",
-+ "Colors pulse with the beat": "色がビートに合わせて脈打つ",
-+ "More color while nobody sings": "歌のない部分で色を広げる",
-+ "Colors spread into the next song": "次の曲で色が広がる",
-+ "Translation below each line": "各行の下に翻訳を表示",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Musixmatch コミュニティによる翻訳をアプリの言語で表示します。曲名とアーティスト名が送信されます。",
-+ "Moving colors behind lyrics": "歌詞の背景で動く色",
-+ "Living lyrics": "リビング歌詞",
-+ "What this version adds to Mystify": "このバージョンがMystifyに追加する機能",
-+ "Use living lyrics": "リビング歌詞を使う",
-+ "When off, lyrics look and work as in the official Mystify.": "オフにすると、歌詞は公式のMystifyと同じ表示になります。",
-+ "Large lyrics take their colors from the cover.": "大きな歌詞の背景にカバーの色を使います。",
-+ "Colors follow the video": "色を動画に合わせる",
-+ "Blur lines that aren't sung": "歌われていない行をぼかす",
-+ "Colors in the mini player": "ミニプレーヤーに色を表示",
-+ "Song next to the lyrics": "歌詞の横に曲を表示",
-+ "Video fills the side panel": "動画をサイドパネル全体に表示",
-+ "What’s new": "新機能",
-+ "Updates": "アップデート",
-+ "Check for newer Mystify releases": "新しいバージョンのMystifyを確認",
-+ "No new updates": "新しいアップデートはありません",
-+ "History": "履歴",
-+ "More": "その他",
-+ "What's New": "新着",
-+ "Listening history": "再生履歴",
-+ "Songs played on this device appear here.": "このデバイスで再生した曲がここに表示されます。",
-+ "Tell me about updates": "アップデートを知らせる",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Mystifyの新しいバージョンは、リビング歌詞が対応してから案内されます。確認なしにインストールされることはありません。",
-+ "With living lyrics {version}, which its authors did not make.": "リビング歌詞{version}を含みます。これはMystifyの作者によるものではありません。",
-  "Game console": "ゲーム機",
-  "Gapless playback": "ギャップレス再生",
-  "General": "一般",
+@@ -1491,5 +1491,27 @@
+   "Morning": "朝",
+   "Afternoon": "昼",
+   "Evening": "夕方",
+-  "Night": "夜"
++  "Night": "夜",
++  "Goes on with the last song, unless another device is already playing.": "ほかのデバイスで再生中でなければ、最後の曲の続きを再生します。",
++  "Start playing when Windows starts": "Windows の起動時に再生を開始",
++  "Translation": "翻訳",
++  "Colors pulse with the beat": "色がビートに合わせて脈打つ",
++  "More color while nobody sings": "歌のない部分で色を広げる",
++  "Colors spread into the next song": "次の曲で色が広がる",
++  "Translation below each line": "各行の下に翻訳を表示",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Musixmatch コミュニティによる翻訳をアプリの言語で表示します。曲名とアーティスト名が送信されます。",
++  "Moving colors behind lyrics": "歌詞の背景で動く色",
++  "Living lyrics": "リビング歌詞",
++  "What this version adds to Mystify": "このバージョンがMystifyに追加する機能",
++  "Use living lyrics": "リビング歌詞を使う",
++  "When off, lyrics look and work as in the official Mystify.": "オフにすると、歌詞は公式のMystifyと同じ表示になります。",
++  "Large lyrics take their colors from the cover.": "大きな歌詞の背景にカバーの色を使います。",
++  "Colors follow the video": "色を動画に合わせる",
++  "Blur lines that aren't sung": "歌われていない行をぼかす",
++  "Colors in the mini player": "ミニプレーヤーに色を表示",
++  "Song next to the lyrics": "歌詞の横に曲を表示",
++  "Video fills the side panel": "動画をサイドパネル全体に表示",
++  "Tell me about updates": "アップデートを知らせる",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Mystifyの新しいバージョンは、リビング歌詞が対応してから案内されます。確認なしにインストールされることはありません。",
++  "With living lyrics {version}, which its authors did not make.": "リビング歌詞{version}を含みます。これはMystifyの作者によるものではありません。"
+ }
 diff --git a/crates/mystify/src/i18n/mod.rs b/crates/mystify/src/i18n/mod.rs
-index bedf366..b157349 100644
+index 688a5de..b96c60b 100644
 --- a/crates/mystify/src/i18n/mod.rs
 +++ b/crates/mystify/src/i18n/mod.rs
-@@ -214,7 +214,13 @@ pub fn set(language: Language) {
+@@ -222,7 +222,13 @@ pub fn set(language: Language) {
  }
  
  pub fn lookup(language: Language, key: &str) -> Option<&'static str> {
@@ -9026,53 +8994,44 @@ index bedf366..b157349 100644
  
  /// Translates a static UI key in the current language.
 diff --git a/crates/mystify/src/i18n/pl.json b/crates/mystify/src/i18n/pl.json
-index 638bb62..9ea47fd 100644
+index 55ffd47..242b9ea 100644
 --- a/crates/mystify/src/i18n/pl.json
 +++ b/crates/mystify/src/i18n/pl.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Pełny ekran",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana nad kanji",
-+ "Goes on with the last song, unless another device is already playing.": "Wznawia ostatni utwór, chyba że inne urządzenie już odtwarza.",
-+ "Start playing when Windows starts": "Rozpocznij odtwarzanie przy starcie systemu Windows",
-+ "Translation": "Tłumaczenie",
-+ "Colors pulse with the beat": "Kolory pulsują w rytm",
-+ "More color while nobody sings": "Więcej koloru, gdy nikt nie śpiewa",
-+ "Colors spread into the next song": "Kolory rozlewają się w następnym utworze",
-+ "Translation below each line": "Tłumaczenie pod każdym wersem",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Napisane przez społeczność Musixmatch, w języku aplikacji. Tytuł i wykonawca utworu są tam wysyłane.",
-+ "Moving colors behind lyrics": "Ruchome kolory za tekstem",
-+ "Living lyrics": "Żywe teksty",
-+ "What this version adds to Mystify": "Co ta wersja dodaje do Mystify",
-+ "Use living lyrics": "Używaj żywych tekstów",
-+ "When off, lyrics look and work as in the official Mystify.": "Po wyłączeniu teksty są takie jak w oficjalnym Mystify.",
-+ "Large lyrics take their colors from the cover.": "Duży tekst przejmuje kolory okładki.",
-+ "Colors follow the video": "Kolory podążają za wideo",
-+ "Blur lines that aren't sung": "Rozmywaj wersy, które nie są śpiewane",
-+ "Colors in the mini player": "Kolory w miniplayerze",
-+ "Song next to the lyrics": "Utwór obok tekstu",
-+ "Video fills the side panel": "Wideo wypełnia panel boczny",
-+ "What’s new": "Co nowego",
-+ "Updates": "Aktualizacje",
-+ "Check for newer Mystify releases": "Sprawdź nowsze wersje Mystify",
-+ "No new updates": "Brak nowych aktualizacji",
-+ "History": "Historia",
-+ "More": "Więcej",
-+ "What's New": "Nowości",
-+ "Listening history": "Historia słuchania",
-+ "Songs played on this device appear here.": "Tutaj pojawiają się utwory odtworzone na tym urządzeniu.",
-+ "Tell me about updates": "Powiadamiaj o aktualizacjach",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Nowe wersje Mystify są proponowane, gdy działają z nimi żywe teksty. Nic nie jest instalowane bez pytania.",
-+ "With living lyrics {version}, which its authors did not make.": "Z żywymi tekstami {version}, które nie są dziełem autorów Mystify.",
-  "Game console": "Konsola do gier",
-  "Gapless playback": "Odtwarzanie bez przerw",
-  "General": "Ogólne",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Rano",
+   "Afternoon": "Popołudnie",
+   "Evening": "Wieczór",
+-  "Night": "Noc"
++  "Night": "Noc",
++  "Goes on with the last song, unless another device is already playing.": "Wznawia ostatni utwór, chyba że inne urządzenie już odtwarza.",
++  "Start playing when Windows starts": "Rozpocznij odtwarzanie przy starcie systemu Windows",
++  "Translation": "Tłumaczenie",
++  "Colors pulse with the beat": "Kolory pulsują w rytm",
++  "More color while nobody sings": "Więcej koloru, gdy nikt nie śpiewa",
++  "Colors spread into the next song": "Kolory rozlewają się w następnym utworze",
++  "Translation below each line": "Tłumaczenie pod każdym wersem",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Napisane przez społeczność Musixmatch, w języku aplikacji. Tytuł i wykonawca utworu są tam wysyłane.",
++  "Moving colors behind lyrics": "Ruchome kolory za tekstem",
++  "Living lyrics": "Żywe teksty",
++  "What this version adds to Mystify": "Co ta wersja dodaje do Mystify",
++  "Use living lyrics": "Używaj żywych tekstów",
++  "When off, lyrics look and work as in the official Mystify.": "Po wyłączeniu teksty są takie jak w oficjalnym Mystify.",
++  "Large lyrics take their colors from the cover.": "Duży tekst przejmuje kolory okładki.",
++  "Colors follow the video": "Kolory podążają za wideo",
++  "Blur lines that aren't sung": "Rozmywaj wersy, które nie są śpiewane",
++  "Colors in the mini player": "Kolory w miniplayerze",
++  "Song next to the lyrics": "Utwór obok tekstu",
++  "Video fills the side panel": "Wideo wypełnia panel boczny",
++  "Tell me about updates": "Powiadamiaj o aktualizacjach",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Nowe wersje Mystify są proponowane, gdy działają z nimi żywe teksty. Nic nie jest instalowane bez pytania.",
++  "With living lyrics {version}, which its authors did not make.": "Z żywymi tekstami {version}, które nie są dziełem autorów Mystify."
+ }
 diff --git a/crates/mystify/src/i18n/pt-more.json b/crates/mystify/src/i18n/pt-more.json
 new file mode 100644
-index 0000000..472b9d0
+index 0000000..cfa9e13
 --- /dev/null
 +++ b/crates/mystify/src/i18n/pt-more.json
-@@ -0,0 +1,344 @@
+@@ -0,0 +1,511 @@
 +{
 + "1 day": "1 dia",
 + "160 kbps": "160 kbps",
@@ -9082,21 +9041,29 @@ index 0000000..472b9d0
 + "7 days": "7 dias",
 + "90 fps": "90 fps",
 + "96 kbps": "96 kbps",
++ "Add a description…": "Adicione uma descrição…",
 + "Add anyway": "Adicionar mesmo assim",
 + "Add extension…": "Adicionar extensão…",
++ "Add local files to your Library": "Adicione arquivos locais à sua Biblioteca",
 + "Add to favorite artists": "Adicionar aos artistas favoritos",
++ "Added by {name}": "Adicionada por {name}",
 + "Added to favorite artists on Home": "Adicionado aos artistas favoritos do Início",
 + "Added {count} songs to queue": "{count} músicas adicionadas à fila",
 + "Adding to queue…": "Adicionando à fila…",
++ "Afternoon listener": "Ouve mais à tarde",
++ "All done": "Tudo pronto",
 + "All shown": "Todas visíveis",
 + "Already in playlist": "Já está na playlist",
 + "Already in this playlist": "Já está nesta playlist",
 + "Also erase everything it has saved": "Apagar também tudo o que ele guardou",
++ "An import is already in progress.": "Já há uma importação em andamento.",
 + "Answer the question that Discord shows.": "Responda à pergunta que o Discord mostrou.",
 + "Any order": "Qualquer ordem",
 + "Appears on the free part of the taskbar while Mystify is minimized, and takes the size that fits.": "Aparece na parte livre da barra de tarefas enquanto o Mystify está minimizado, no tamanho que couber.",
++ "Apr": "Abr",
 + "Asks once more before anything is removed.": "Pergunta mais uma vez antes de remover qualquer coisa.",
 + "Audio output disconnected. Choose an output before resuming.": "A saída de áudio foi desconectada. Escolha outra antes de continuar.",
++ "Aug": "Ago",
 + "Auto-hide sidebar": "Ocultar barra lateral",
 + "Auto-hide sidebar (show on hover)": "Ocultar barra lateral (mostrar ao passar o mouse)",
 + "Automatic themes": "Temas automáticos",
@@ -9121,6 +9088,7 @@ index 0000000..472b9d0
 + "Choose a preset for day and night": "Escolha um tema para o dia e outro para a noite",
 + "Choose a song first.": "Escolha uma música primeiro.",
 + "Choose image…": "Escolher imagem…",
++ "Choose photo": "Escolher foto",
 + "Choose which categories and sections appear on Home": "Escolha o que aparece no Início",
 + "Choose which monitor Mystify opens on, or remember the last window position.": "Escolha em qual monitor o Mystify abre, ou lembre a última posição da janela.",
 + "Choosing a theme manually turns automatic switching off.": "Escolher um tema à mão desliga a troca automática.",
@@ -9131,6 +9099,7 @@ index 0000000..472b9d0
 + "Click any extension to view its full description, images, examples, and settings. Drag and drop a .js file onto this window to install it.": "Abra uma extensão para ver a descrição, as imagens, os exemplos e as opções dela. Arraste um arquivo .js para esta janela para instalar.",
 + "Click to inspect details and settings.": "Abra para ver os detalhes e as opções.",
 + "Close artwork": "Fechar capa",
++ "Collaborator": "Colaborador",
 + "Color change between songs": "Troca de cor entre músicas",
 + "Colors behind the big player": "Cores vivas no player grande",
 + "Colors react to the pointer": "Cores reagem ao mouse",
@@ -9138,13 +9107,30 @@ index 0000000..472b9d0
 + "Columns": "Colunas",
 + "Comes with Mystify": "Vem com o Mystify",
 + "Configure": "Configurar",
++ "Connect is still starting. Try again in a moment.": "O Connect ainda está iniciando. Tente de novo em instantes.",
 + "Connect once, so Discord tells who is talking.": "Conecte uma vez, para o Discord informar quem está falando.",
++ "Connect to the internet to delete imported files": "Conecte-se à internet para excluir arquivos importados",
 + "Connected to your call.": "Conectado à sua chamada.",
 + "Connected. Waiting for a call.": "Conectado. Esperando uma chamada.",
++ "Contains explicit content": "Contém conteúdo explícito",
 + "Copied lyrics": "Letra copiada",
 + "Copy full lyrics": "Copiar letra inteira",
++ "Copy invite link": "Copiar link do convite",
 + "Copy line": "Copiar verso",
++ "Could not check Jam (HTTP {status}).": "Não foi possível consultar o Jam (HTTP {status}).",
++ "Could not decode Jam session.": "Não foi possível ler os dados do Jam.",
++ "Could not delete {name}: {err}": "Não foi possível excluir {name}: {err}",
++ "Could not end Jam (HTTP {status}).": "Não foi possível encerrar o Jam (HTTP {status}).",
++ "Could not join Jam (HTTP {status}).": "Não foi possível entrar no Jam (HTTP {status}).",
++ "Could not leave Jam (HTTP {status}).": "Não foi possível sair do Jam (HTTP {status}).",
++ "Could not load Jam info (HTTP {status}).": "Não foi possível carregar os dados do Jam (HTTP {status}).",
 + "Could not load friend activity": "Não foi possível carregar a atividade dos amigos",
++ "Could not locate this local audio file on disk.": "Não encontrei este arquivo de áudio no disco.",
++ "Could not open Spotify Jam link.": "Não foi possível abrir o link do Jam.",
++ "Could not reach Spotify Jam.": "Não foi possível falar com o Spotify.",
++ "Could not remove member (HTTP {status}).": "Não foi possível remover a pessoa (HTTP {status}).",
++ "Could not start Jam (HTTP {status}).": "Não foi possível criar o Jam (HTTP {status}).",
++ "Could not update guest controls (HTTP {status}).": "Não foi possível mudar o que os convidados podem fazer (HTTP {status}).",
 + "Couldn't load recommendations. Try Refresh.": "Não foi possível carregar as recomendações. Tente atualizar.",
 + "Couldn’t check every song": "Não foi possível conferir todas as músicas",
 + "Couldn’t load tracks to queue.": "Não foi possível carregar as faixas para a fila.",
@@ -9159,27 +9145,39 @@ index 0000000..472b9d0
 + "Day": "Dia",
 + "Day starts": "O dia começa às",
 + "Day theme": "Tema do dia",
++ "Dec": "Dez",
 + "Delete history": "Apagar histórico",
++ "Delete imported file": "Excluir arquivo importado",
++ "Deleted {name}": "{name} excluída",
 + "Disconnect": "Desconectar",
 + "Discord did not allow it. Only invited people can use this for now.": "O Discord não permitiu. Por enquanto, só pessoas convidadas podem usar.",
 + "Dismiss": "Dispensar",
 + "Display": "Exibição",
++ "Download new tracks": "Baixar músicas novas",
 + "Download quality, folder location, and cache size": "Qualidade dos downloads, pasta e tamanho do cache",
++ "Downloaded · Click to remove": "Baixada · Clique para remover",
++ "Downloading {count} new tracks": "Baixando {count} músicas novas",
 + "Drag headers": "Arraste os títulos",
 + "Drag onto a player button": "Arraste para um botão do player",
 + "Drag to reorder": "Arraste para reordenar",
 + "Drag to resize · Double-click to reset": "Arraste para redimensionar · Clique duas vezes para voltar ao padrão",
 + "Drop a .js file onto this window or click Add extension… to get started.": "Solte um arquivo .js nesta janela ou use Adicionar extensão… para começar.",
 + "Dynamic accent from cover art": "Cor de destaque vinda da capa",
++ "Each file is copied, fixed, tested and only then replaced": "Cada arquivo é copiado, corrigido, testado e só então substituído",
 + "Each output remembers its volume, normalization and equalizer settings.": "Cada saída lembra o próprio volume, a normalização e o equalizador.",
 + "Each person can lower the music by a different amount, or not at all.": "Cada pessoa pode baixar a música em uma medida diferente, ou não baixar.",
 + "Elastic": "Elástico",
++ "End Jam": "Encerrar Jam",
 + "Enlarge artwork": "Ampliar capa",
 + "Enlarge image": "Ampliar imagem",
++ "Enter a valid Spotify Jam link or code.": "Cole um link ou código de Jam válido.",
 + "Erase": "Apagar",
 + "Erase everything Mystify saved…": "Apagar tudo o que o Mystify guardou…",
 + "Erase what Mystify has saved?": "Apagar o que o Mystify guardou?",
 + "Error": "Erro",
++ "Evening listener": "Ouve mais à noite",
++ "Every file was checked before it was replaced": "Cada arquivo foi conferido antes de ser substituído",
++ "Every song has an artist and an album": "Todas as músicas têm artista e álbum",
 + "Everyday listening": "Dia a dia",
 + "Examples & Usage": "Exemplos e uso",
 + "Extension added. Review and enable it here.": "Extensão adicionada. Confira e ligue aqui.",
@@ -9190,20 +9188,30 @@ index 0000000..472b9d0
 + "Extensions reloaded": "Extensões recarregadas",
 + "Facebook": "Facebook",
 + "Fade during the last minute of the sleep timer": "Baixar o volume no último minuto do timer",
++ "Failed reading Spotify short link.": "Não foi possível ler o link curto do Spotify.",
 + "Favorite artists": "Artistas favoritos",
 + "Favorite playlists": "Playlists favoritas",
++ "Feb": "Fev",
 + "Fetching what your friends are playing": "Buscando o que seus amigos estão ouvindo",
 + "Filter extensions…": "Filtrar extensões…",
++ "Find": "Buscar",
 + "Find a song, artist or source": "Buscar música, artista ou origem",
 + "Find in lyrics": "Buscar na letra",
 + "Find in settings": "Buscar nas configurações",
 + "Find song": "Buscar música",
 + "Finding recommendations…": "Buscando recomendações…",
++ "Fix artist info": "Corrigir dados do artista",
++ "Fix artwork & info": "Corrigir capa e dados",
++ "Fix missing info": "Completar informações",
++ "Fix song info": "Corrigir dados da música",
++ "Fixing your songs": "Corrigindo suas músicas",
 + "Follow Windows": "Seguir o Windows",
 + "Follow artists to see their latest albums and singles here.": "Siga artistas para ver aqui os álbuns e singles novos deles.",
 + "For bug reports: this build, your system, recent errors and any crash summary. No account, file or song names.": "Para relatar problemas: esta versão, o seu sistema, erros recentes e um resumo de falhas. Sem nomes de conta, arquivos ou músicas.",
++ "For you": "Para você",
 + "Fresh": "Novidade",
 + "Fresh shuffle · Right-click to choose a style": "Aleatório novidade · Clique com o botão direito para escolher um estilo",
++ "Fri": "Sex",
 + "Friends who share their listening activity appear here": "Os amigos que compartilham o que ouvem aparecem aqui",
 + "Glass opacity": "Opacidade do vidro",
 + "Gradient": "Degradê",
@@ -9213,17 +9221,51 @@ index 0000000..472b9d0
 + "Grid": "Grade",
 + "Headphone button controls the music": "Controlar a música pelo botão do fone",
 + "Held notes move more than quick words, and lines arrive just before they are sung.": "Notas longas se movem mais que palavras rápidas, e o verso chega um pouco antes da voz.",
++ "Hide": "Ocultar",
 + "Hide playlist stats": "Ocultar números da playlist",
 + "Hide recommendations": "Ocultar recomendações",
 + "Hide settings": "Ocultar opções",
 + "Hide whole recommendation categories at once, or reorder and toggle individual sections below.": "Oculte categorias inteiras de uma vez, ou reordene e escolha as seções abaixo.",
 + "Hides the left sidebar until you move the pointer to the left edge of the window.": "Oculta a barra lateral até você levar o mouse à borda esquerda da janela.",
++ "Host's speaker": "Som do anfitrião",
++ "Hosting requires Premium · Free accounts can join via link": "Criar exige Premium · Grátis entra por link",
 + "How much the music goes down": "Quanto a música baixa",
 + "Images & Previews": "Imagens e prévias",
++ "Import": "Importar",
++ "Import failed: {err}": "A importação falhou: {err}",
++ "Import to": "Importar para",
++ "Import to Spotify": "Importar para o Spotify",
++ "Import to Your Library": "Importar para a Sua Biblioteca",
++ "Import to your Library": "Importar para a sua Biblioteca",
++ "Imported": "Importadas",
++ "Imported files are private by default, which means they're not visible to others on Spotify. Select up to 10 audio files at a time.": "Os arquivos importados são privados por padrão, ou seja, outras pessoas não os veem no Spotify. Selecione até 10 arquivos de áudio por vez.",
++ "Imported to Spotify": "Importada para o Spotify",
++ "Imported {count} files to Spotify": "{count} arquivos importados para o Spotify",
++ "Imported {done} of {total} files to Spotify": "{done} de {total} arquivos importados para o Spotify",
++ "Importing to Spotify requires an internet connection.": "Importar para o Spotify exige conexão com a internet.",
++ "Importing {count} files to Spotify…": "Importando {count} arquivos para o Spotify…",
++ "Importing {name} to Spotify…": "Importando {name} para o Spotify…",
++ "Importing…": "Importando…",
 + "Individual sections": "Seções",
++ "Insights": "Destaques",
 + "Instagram": "Instagram",
 + "Intense": "Intenso",
++ "Invalid Jam invite token.": "O convite do Jam é inválido.",
++ "Invalid Spotify link.": "Link do Spotify inválido.",
++ "Invalid redirect in Spotify short link.": "O link curto do Spotify é inválido.",
++ "JAM": "JAM",
++ "Jam ended": "Jam encerrado",
++ "Jam invite link copied": "Link do convite do Jam copiado",
++ "Jam session not found or has ended": "Este Jam não existe ou já terminou",
++ "Jam started": "Jam criado",
++ "Jan": "Jan",
 + "JavaScript add-ons with playlists, library, and custom settings": "Complementos em JavaScript com playlists, biblioteca e opções próprias",
++ "Join Jam": "Entrar no Jam",
++ "Join a Jam": "Entrar",
++ "Joined Jam": "Você entrou no Jam",
++ "Joined on host's speaker (listening on this device requires Premium)": "Você entrou com o som do anfitrião (ouvir neste aparelho exige Premium)",
++ "Jul": "Jul",
++ "Jun": "Jun",
 + "Keep manually queued songs when you pick another track or playlist.": "Mantém as músicas que você pôs na fila ao escolher outra faixa ou playlist.",
 + "Keep playing when the app is closed": "Continuar tocando com o app fechado",
 + "Keep queue when changing song": "Manter a fila ao trocar de música",
@@ -9232,12 +9274,17 @@ index 0000000..472b9d0
 + "Last used": "Último usado",
 + "Latest releases from artists you follow": "Lançamentos dos artistas que você segue",
 + "Layout, theme, zoom, and track list columns": "Layout, tema, zoom e colunas das listas",
++ "Leave Jam": "Sair do Jam",
++ "Left Jam": "Você saiu do Jam",
 + "Less": "Menos",
 + "Less recent first": "Menos recentes primeiro",
++ "Let others control playback": "Deixar os outros controlarem a música",
 + "Liquid": "Líquido",
 + "List": "Lista",
++ "Listen together with Spotify Jam": "Ouça junto com o Spotify Jam",
 + "Listening activity": "Atividade dos amigos",
 + "Listening calendar": "Calendário",
++ "Listening on this device": "Ouvindo neste aparelho",
 + "Listening stats": "Seus números",
 + "Listening time": "Tempo ouvindo",
 + "Listening time includes skipped songs. Only plays without a skip count toward favorites.": "O tempo inclui músicas puladas. Só as ouvidas sem pular contam para os favoritos.",
@@ -9253,32 +9300,49 @@ index 0000000..472b9d0
 + "Lyrics dictionary licenses": "Licenças dos dicionários das letras",
 + "Lyrics on the whole screen": "Letra na tela inteira",
 + "Manual": "Manual",
++ "Mar": "Mar",
 + "Match buttons, highlights, and progress bars to the playing album cover.": "Botões, destaques e barras usam a cor da capa que está tocando.",
 + "Matching start times keep the night theme active all day.": "Com horários iguais, o tema da noite vale o dia todo.",
++ "May": "Mai",
 + "Media keys, global hotkeys, and keyboard shortcuts": "Teclas de mídia e atalhos do teclado",
++ "Minutes listened": "Minutos ouvidos",
 + "Mix in recommendations": "Misturar recomendações",
++ "Mon": "Seg",
++ "Morning listener": "Ouve mais de manhã",
 + "Most skipped": "Mais puladas",
 + "Move left": "Mover para a esquerda",
 + "Move right": "Mover para a direita",
 + "Movement of the words": "Movimento das palavras",
 + "Mystify": "Mystify",
 + "Mystify’s source code is available under the MIT License and comes without warranty. Some bundled resources have separate terms.": "O código do Mystify está disponível sob a licença MIT e vem sem garantia. Alguns recursos incluídos têm termos próprios.",
++ "NEW": "NOVO",
++ "New this period": "Novidade neste período",
++ "Night owl": "Ouve mais de madrugada",
 + "Night starts": "A noite começa às",
 + "Night theme": "Tema da noite",
++ "No downloaded items": "Nenhum item baixado",
++ "No downloaded {kind}": "Nada baixado em {kind}",
 + "No extensions installed": "Nenhuma extensão instalada",
 + "No friend activity yet": "Nenhuma atividade de amigos ainda",
++ "No imported songs yet": "Nenhuma música importada ainda",
 + "No matching extensions": "Nenhuma extensão encontrada",
 + "No matching lines": "Nenhum verso encontrado",
 + "No matching plays. Try another song, artist or source.": "Nada encontrado. Tente outra música, artista ou origem.",
 + "No playable songs to queue.": "Nenhuma música que dê para pôr na fila.",
++ "No plays yet": "Nada tocado ainda",
 + "No recent releases yet": "Nenhum lançamento recente ainda",
 + "No source for this song": "Sem origem para esta música",
 + "Nobody else is in this call.": "Não há mais ninguém nesta chamada.",
 + "None (auto-detect)": "Nenhum (detectar sozinho)",
 + "Nothing is playing": "Nada tocando",
++ "Nothing to fix": "Nada para corrigir",
++ "Nothing to mix yet": "Nada para misturar ainda",
 + "Nothing to undo": "Nada para desfazer",
++ "Nov": "Nov",
 + "Now asks for additional permissions. Turn it off and on again to allow.": "Agora pede mais permissões. Desligue e ligue de novo para permitir.",
++ "Oct": "Out",
 + "On mobile data": "Nos dados móveis",
++ "On this device": "Neste aparelho",
 + "One click pauses or plays, two skip and three go back. When this is off, buttons on headphones and other Bluetooth remotes do nothing.": "Um clique pausa ou toca, dois avançam e três voltam. Com isto desligado, os botões de fones e de outros controles Bluetooth não fazem nada.",
 + "Only for the people I choose": "Só para as pessoas que eu escolher",
 + "Only voices count, not the noise of an open microphone. The sound of the call is measured on this computer and never recorded or sent.": "Só voz conta, não o barulho de um microfone aberto. O som da chamada é medido neste computador e nunca é gravado nem enviado.",
@@ -9288,18 +9352,26 @@ index 0000000..472b9d0
 + "Open logs folder": "Abrir pasta de registros",
 + "Open the Discord app on this computer.": "Abra o app do Discord neste computador.",
 + "Optional network proxy settings": "Opções de proxy de rede",
++ "Overview": "Resumo",
++ "Past weeks": "Semanas anteriores",
++ "Paste Jam link or code": "Cole o link do Jam",
 + "Pause when the audio output disconnects": "Pausar quando a saída de áudio desconectar",
++ "Peak listening hour": "Horário em que mais ouve",
 + "People not in this call": "Pessoas fora desta chamada",
 + "Permanently delete this account’s local listening history and statistics?": "Apagar para sempre o histórico e os números desta conta neste aparelho?",
 + "Permissions": "Permissões",
 + "Permissions updated": "Permissões atualizadas",
 + "Pin sidebar": "Fixar barra lateral",
++ "Pitch shifter": "Ajuste de tom",
++ "Play a few songs. Mystify learns what you finish and what you skip.": "Toque algumas músicas. O Mystify aprende o que você ouve até o fim e o que pula.",
 + "Play once": "Tocar uma vez",
 + "PlayPlay resource credits": "Créditos dos recursos do PlayPlay",
 + "Playback & UI only (no internet or library write access)": "Só reprodução e interface (sem internet nem alterações na biblioteca)",
 + "Played": "Tocada",
++ "Playing on host's speaker": "Tocando no som do anfitrião",
 + "Playing song isn’t in this list": "A música que está tocando não está nesta lista",
 + "Playlist stats": "Números da playlist",
++ "Preparing upload…": "Preparando o envio…",
 + "Pro": "Pro",
 + "Queue or autoplay": "Fila ou reprodução automática",
 + "Random": "Aleatório",
@@ -9310,8 +9382,13 @@ index 0000000..472b9d0
 + "Reload all": "Recarregar todas",
 + "Remember local listening": "Lembrar o que toca aqui",
 + "Remove": "Remover",
++ "Remove download?": "Remover o download?",
++ "Remove from Jam": "Remover do Jam",
 + "Remove from favorites": "Remover dos favoritos",
 + "Remove from queue": "Remover da fila",
++ "Remove offline download for “{name}”?": "Remover o download de “{name}”?",
++ "Remove photo": "Remover foto",
++ "Removed from Jam": "Removido do Jam",
 + "Removed from favorite artists": "Removido dos artistas favoritos",
 + "Removed “{name}”": "“{name}” removida",
 + "Reset colors": "Redefinir cores",
@@ -9321,10 +9398,14 @@ index 0000000..472b9d0
 + "Right-click or drag a song here to add it to your queue.": "Clique com o botão direito ou arraste uma música para cá para pôr na fila.",
 + "Right-click or drag a song here to queue it": "Clique com o botão direito ou arraste uma música para cá",
 + "Running": "Em execução",
++ "Same as previous": "Igual ao anterior",
++ "Sat": "Sáb",
 + "Schedule": "Horário",
 + "Search in playlist (Ctrl+F)": "Buscar na playlist (Ctrl+F)",
 + "See less": "Ver menos",
 + "See more": "Ver mais",
++ "Select files": "Selecionar arquivos",
++ "Sep": "Set",
 + "Show plays": "Mostrar reproduções",
 + "Show recommendations": "Mostrar recomendações",
 + "Show remaining time": "Mostrar tempo restante",
@@ -9335,6 +9416,7 @@ index 0000000..472b9d0
 + "Shuffle · Right-click to choose a style": "Aleatório · Clique com o botão direito para escolher um estilo",
 + "Shuffle, sleep timer and audio outputs": "Aleatório, timer e saídas de áudio",
 + "Side panel width": "Largura do painel lateral",
++ "Sign in to use Spotify Jam.": "Entre na sua conta para usar o Jam.",
 + "Simple": "Simples",
 + "Size, highlighting, script options, and sync offset": "Tamanho, destaque, escrita e sincronia",
 + "Skipped": "Pulada",
@@ -9357,40 +9439,62 @@ index 0000000..472b9d0
 + "Space out artists": "Espalhar artistas",
 + "Spotify Connect": "Spotify Connect",
 + "Spotify Connect and listening history": "Spotify Connect e histórico",
++ "Spotify Jam request timed out.": "O Spotify demorou demais para responder.",
++ "Spotify Premium is required to host a Jam": "Criar um Jam exige o Spotify Premium",
 + "Spotify Privacy Policy": "Política de Privacidade do Spotify",
 + "Spotify Terms of Use": "Termos de Uso do Spotify",
 + "Spotify and the Spotify logo are trademarks of Spotify or its licensors. Music, artwork, lyrics and other content belong to their respective rights holders.": "Spotify e o logotipo do Spotify são marcas do Spotify ou de seus licenciadores. Músicas, capas, letras e outros conteúdos pertencem aos seus donos.",
++ "Spotify link must use HTTPS.": "O link do Spotify precisa começar com https.",
++ "Spotify short link redirect had no target.": "O link curto do Spotify não leva a lugar nenhum.",
++ "Spotify short link redirected too many times.": "O link curto do Spotify redirecionou vezes demais.",
 + "Spotify’s terms apply when you use its service. For information about how Spotify handles your data, see its privacy policy.": "Os termos do Spotify valem quando você usa o serviço dele. Para saber como o Spotify trata seus dados, veja a política de privacidade.",
++ "Start a Jam": "Criar um Jam",
++ "Starting a Jam requires Spotify Premium. Free accounts can still join a friend's Jam.": "Criar um Jam exige Premium. Com a conta gratuita, entre no Jam de um amigo.",
 + "Starting…": "Iniciando…",
 + "Startup display": "Monitor ao iniciar",
 + "Stop snoozing": "Tirar da pausa",
 + "Stored on this device for this account": "Guardado neste aparelho para esta conta",
 + "Streaming quality, loudness, and equalizer": "Qualidade, volume e equalizador",
 + "Style saved. Click Shuffle to turn it on.": "Estilo salvo. Use Aleatório para ligar.",
++ "Sun": "Dom",
 + "Switch playback to this computer first.": "Primeiro traga a reprodução para este aparelho.",
 + "Switch playback to this phone first.": "Passe a reprodução para este celular primeiro.",
++ "Switch to grid view": "Ver em grade",
++ "Switch to list view": "Ver em lista",
 + "System": "Sistema",
 + "That device didn’t answer. Open Spotify or Mystify there and try again.": "Esse aparelho não respondeu. Abra o Spotify ou o Mystify nele e tente de novo.",
++ "The Jam has ended": "O Jam terminou",
++ "The right name, artist, album and cover": "O nome, o artista, o álbum e a capa certos",
 + "Then you can delete this file yourself.": "Depois, você mesmo pode apagar este arquivo.",
++ "This Spotify link does not point to a Jam.": "Este link do Spotify não é de um Jam.",
++ "This device": "Este aparelho",
 + "This extension does not include a description header. You can inspect its permissions or source preview below.": "Esta extensão não traz descrição. Veja as permissões ou o código abaixo.",
 + "This extension may have been removed or renamed.": "Esta extensão pode ter sido removida ou renomeada.",
 + "This extension now asks for additional permissions. Turn it off and on again to allow.": "Esta extensão agora pede mais permissões. Desligue e ligue de novo para permitir.",
++ "This file contains explicit language or mature themes that are not suitable for younger listeners.": "Este arquivo tem linguagem explícita ou temas adultos, impróprios para ouvintes mais novos.",
 + "This month": "Este mês",
 + "This phone": "Este celular",
 + "This song is not available.": "Esta música não está disponível.",
 + "This version of Windows cannot tell voices from noise, so every open microphone counts.": "Esta versão do Windows não deixa separar voz de barulho, então todo microfone aberto conta.",
 + "This week": "Esta semana",
++ "Thu": "Qui",
 + "Timeline": "Linha do tempo",
 + "Today": "Hoje",
++ "Top artist": "Artista mais ouvido",
 + "Top artist {name} ({count})": "Artista principal: {name} ({count})",
 + "Top artists": "Artistas principais",
++ "Top song": "Música mais ouvida",
 + "Top songs": "Músicas principais",
 + "Transitions and track advancement": "Passagem entre as músicas",
 + "Try a different search term or clear the filter.": "Tente outra busca ou limpe o filtro.",
++ "Tue": "Ter",
 + "Undo removal": "Desfazer remoção",
++ "Unexpected response from Spotify Jam.": "O Spotify respondeu algo inesperado sobre o Jam.",
 + "Uninstall Mystify…": "Desinstalar o Mystify…",
 + "Unsnooze": "Tirar da pausa",
++ "Unsupported Jam link host.": "Este endereço não é um link de Jam.",
 + "Update to {version}": "Atualizar para {version}",
++ "Upload an audio file to add it to Spotify": "Envie um arquivo de áudio para adicionar ao Spotify",
 + "Use a custom wallpaper image in both Liquid Glass and Spotify themes.": "Use uma imagem sua como fundo nos dois layouts.",
 + "Version, licenses, and diagnostics": "Versão, licenças e diagnóstico",
 + "View MIT license": "Ver licença MIT",
@@ -9398,195 +9502,294 @@ index 0000000..472b9d0
 + "View image": "Ver imagem",
 + "View log": "Ver registro",
 + "Visualizer": "Visualizador",
++ "Wed": "Qua",
++ "Weekly recap": "Resumo da semana",
 + "When crossfade is on, keep consecutive album tracks together without overlap.": "Com o crossfade ligado, faixas seguidas de um álbum continuam juntas, sem sobrepor.",
 + "Windows": "Windows",
 + "Words move with the voice": "Palavras se movem com a voz",
 + "Year recap": "Resumo do ano",
 + "Yesterday": "Ontem",
++ "You are offline.": "Você está sem internet.",
 + "You can also drag and drop a .js file onto this window to install it.": "Você também pode arrastar um arquivo .js para esta janela.",
++ "You can only import up to 10 files at a time.": "Só dá para importar até 10 arquivos por vez.",
++ "You were removed from the Jam": "Você foi removido do Jam",
 + "You're offline. Reconnect to refresh recommendations.": "Você está sem internet. Reconecte para atualizar as recomendações.",
++ "Your Jam": "Seu Jam",
 + "Your login, settings, listening history, cache, lyrics, translations and the link to Discord will be gone for good.": "Seu login, configurações, histórico, cache, letras, traduções e a ligação com o Discord serão apagados de vez.",
++ "Your songs have their info": "Suas músicas estão com os dados completos",
 + "Zoom in": "Aumentar zoom",
 + "Zoom out": "Diminuir zoom",
++ "active days": "dias ativos",
++ "artists": "artistas",
++ "completed": "completas",
 + "enabled": "ligada",
 + "hidden": "oculta",
 + "installed": "instalada",
++ "listened": "ouvidos",
++ "min on #1 song": "min na música nº 1",
++ "minutes of music": "minutos de música",
 + "plays": "reproduções",
 + "queued": "na fila",
 + "skips": "puladas",
++ "songs": "músicas",
++ "streak": "dias seguidos",
++ "vs previous": "em relação ao anterior",
++ "{count} albums": "{count} álbuns",
++ "{count} artists": "{count} artistas",
 + "{count} duplicate": "{count} repetida",
-+ "{song} · {playlist}": "{song} · {playlist}"
++ "{count} listening": "{count} ouvindo",
++ "{count} songs need info": "{count} músicas precisam de dados",
++ "{name}'s Jam": "Jam de {name}",
++ "{song} · {playlist}": "{song} · {playlist}",
++ "{used} of {total} import hours used": "{used} de {total} horas de importação usadas"
 +}
 diff --git a/crates/mystify/src/i18n/pt.json b/crates/mystify/src/i18n/pt.json
-index 554ce9f..9e81c9a 100644
+index b03e2cd..7dc103a 100644
 --- a/crates/mystify/src/i18n/pt.json
 +++ b/crates/mystify/src/i18n/pt.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Tela cheia",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Furigana acima dos kanjis",
-+ "Goes on with the last song, unless another device is already playing.": "Continua a última música, a não ser que outro aparelho já esteja tocando.",
-+ "Start playing when Windows starts": "Começar a tocar quando o Windows iniciar",
-+ "Translation": "Tradução",
-+ "Colors pulse with the beat": "Cores pulsam com a batida",
-+ "More color while nobody sings": "Mais cor nas partes sem voz",
-+ "Colors spread into the next song": "Cores se espalham na troca de música",
-+ "Translation below each line": "Tradução embaixo de cada linha",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Escrita pela comunidade da Musixmatch, no idioma do app. O título e o artista da música são enviados para lá.",
-+ "Moving colors behind lyrics": "Cores em movimento atrás das letras",
-+ "Living lyrics": "Letras Vivas",
-+ "What this version adds to Mystify": "O que esta versão acrescenta ao Mystify",
-+ "Use living lyrics": "Usar o Letras Vivas",
-+ "When off, lyrics look and work as in the official Mystify.": "Desligado, as letras ficam como no Mystify oficial.",
-+ "Large lyrics take their colors from the cover.": "As letras grandes usam as cores da capa.",
-+ "Colors follow the video": "Cores seguem o vídeo",
-+ "Blur lines that aren't sung": "Desfocar linhas que não estão sendo cantadas",
-+ "Colors in the mini player": "Cores no mini player",
-+ "Song next to the lyrics": "Música ao lado da letra",
-+ "Video fills the side panel": "Vídeo ocupa o painel lateral",
-+ "What’s new": "O que há de novo",
-+ "Updates": "Atualizações",
-+ "Check for newer Mystify releases": "Procurar versões mais novas do Mystify",
-+ "No new updates": "Nenhuma atualização nova",
-+ "History": "Histórico",
-+ "More": "Mais",
-+ "What's New": "Novidades",
-+ "Listening history": "Histórico de reprodução",
-+ "Songs played on this device appear here.": "As músicas tocadas neste aparelho aparecem aqui.",
-+ "Tell me about updates": "Avisar quando houver atualização",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "As versões novas do Mystify aparecem aqui depois que o Letras Vivas funcionar nelas. Nada é instalado sem perguntar.",
-+ "With living lyrics {version}, which its authors did not make.": "Com o Letras Vivas {version}, que não foi feito pelos autores do Mystify.",
-  "Game console": "Console de jogos",
-  "Gapless playback": "Reprodução sem intervalos",
-  "General": "Geral",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Manhã",
+   "Afternoon": "Tarde",
+   "Evening": "Fim de tarde",
+-  "Night": "Noite"
++  "Night": "Noite",
++  "Goes on with the last song, unless another device is already playing.": "Continua a última música, a não ser que outro aparelho já esteja tocando.",
++  "Start playing when Windows starts": "Começar a tocar quando o Windows iniciar",
++  "Translation": "Tradução",
++  "Colors pulse with the beat": "Cores pulsam com a batida",
++  "More color while nobody sings": "Mais cor nas partes sem voz",
++  "Colors spread into the next song": "Cores se espalham na troca de música",
++  "Translation below each line": "Tradução embaixo de cada linha",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Escrita pela comunidade da Musixmatch, no idioma do app. O título e o artista da música são enviados para lá.",
++  "Moving colors behind lyrics": "Cores em movimento atrás das letras",
++  "Living lyrics": "Letras Vivas",
++  "What this version adds to Mystify": "O que esta versão acrescenta ao Mystify",
++  "Use living lyrics": "Usar o Letras Vivas",
++  "When off, lyrics look and work as in the official Mystify.": "Desligado, as letras ficam como no Mystify oficial.",
++  "Large lyrics take their colors from the cover.": "As letras grandes usam as cores da capa.",
++  "Colors follow the video": "Cores seguem o vídeo",
++  "Blur lines that aren't sung": "Desfocar linhas que não estão sendo cantadas",
++  "Colors in the mini player": "Cores no mini player",
++  "Song next to the lyrics": "Música ao lado da letra",
++  "Video fills the side panel": "Vídeo ocupa o painel lateral",
++  "Tell me about updates": "Avisar quando houver atualização",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "As versões novas do Mystify aparecem aqui depois que o Letras Vivas funcionar nelas. Nada é instalado sem perguntar.",
++  "With living lyrics {version}, which its authors did not make.": "Com o Letras Vivas {version}, que não foi feito pelos autores do Mystify."
+ }
 diff --git a/crates/mystify/src/i18n/ru.json b/crates/mystify/src/i18n/ru.json
-index f612fc0..4cbf7fb 100644
+index ce23174..61c8335 100644
 --- a/crates/mystify/src/i18n/ru.json
 +++ b/crates/mystify/src/i18n/ru.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Полноэкранный режим",
-  "Furigana": "Фуригана",
-  "Furigana above kanji": "Фуригана над кандзи",
-+ "Goes on with the last song, unless another device is already playing.": "Продолжает последний трек, если музыка не играет на другом устройстве.",
-+ "Start playing when Windows starts": "Начинать воспроизведение при запуске Windows",
-+ "Translation": "Перевод",
-+ "Colors pulse with the beat": "Цвета пульсируют в такт",
-+ "More color while nobody sings": "Больше цвета, когда никто не поёт",
-+ "Colors spread into the next song": "Цвета растекаются в следующей песне",
-+ "Translation below each line": "Перевод под каждой строкой",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Написан сообществом Musixmatch, на языке приложения. Туда отправляются название и исполнитель песни.",
-+ "Moving colors behind lyrics": "Движущиеся цвета за текстом",
-+ "Living lyrics": "Живые тексты",
-+ "What this version adds to Mystify": "Что эта версия добавляет в Mystify",
-+ "Use living lyrics": "Использовать живые тексты",
-+ "When off, lyrics look and work as in the official Mystify.": "Если выключено, тексты такие же, как в официальном Mystify.",
-+ "Large lyrics take their colors from the cover.": "Крупный текст берёт цвета обложки.",
-+ "Colors follow the video": "Цвета следуют за видео",
-+ "Blur lines that aren't sung": "Размывать строки, которые не поются",
-+ "Colors in the mini player": "Цвета в мини-плеере",
-+ "Song next to the lyrics": "Песня рядом с текстом",
-+ "Video fills the side panel": "Видео заполняет боковую панель",
-+ "What’s new": "Что нового",
-+ "Updates": "Обновления",
-+ "Check for newer Mystify releases": "Проверить новые версии Mystify",
-+ "No new updates": "Новых обновлений нет",
-+ "History": "История",
-+ "More": "Ещё",
-+ "What's New": "Новинки",
-+ "Listening history": "История прослушивания",
-+ "Songs played on this device appear here.": "Здесь появляются песни, сыгранные на этом устройстве.",
-+ "Tell me about updates": "Сообщать об обновлениях",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Новые версии Mystify предлагаются, когда с ними работают живые тексты. Без вопроса ничего не устанавливается.",
-+ "With living lyrics {version}, which its authors did not make.": "С живыми текстами {version}, которые сделали не авторы Mystify.",
-  "Game console": "Игровая приставка",
-  "Gapless playback": "Без пауз",
-  "General": "Основные",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Утро",
+   "Afternoon": "День",
+   "Evening": "Вечер",
+-  "Night": "Ночь"
++  "Night": "Ночь",
++  "Goes on with the last song, unless another device is already playing.": "Продолжает последний трек, если музыка не играет на другом устройстве.",
++  "Start playing when Windows starts": "Начинать воспроизведение при запуске Windows",
++  "Translation": "Перевод",
++  "Colors pulse with the beat": "Цвета пульсируют в такт",
++  "More color while nobody sings": "Больше цвета, когда никто не поёт",
++  "Colors spread into the next song": "Цвета растекаются в следующей песне",
++  "Translation below each line": "Перевод под каждой строкой",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Написан сообществом Musixmatch, на языке приложения. Туда отправляются название и исполнитель песни.",
++  "Moving colors behind lyrics": "Движущиеся цвета за текстом",
++  "Living lyrics": "Живые тексты",
++  "What this version adds to Mystify": "Что эта версия добавляет в Mystify",
++  "Use living lyrics": "Использовать живые тексты",
++  "When off, lyrics look and work as in the official Mystify.": "Если выключено, тексты такие же, как в официальном Mystify.",
++  "Large lyrics take their colors from the cover.": "Крупный текст берёт цвета обложки.",
++  "Colors follow the video": "Цвета следуют за видео",
++  "Blur lines that aren't sung": "Размывать строки, которые не поются",
++  "Colors in the mini player": "Цвета в мини-плеере",
++  "Song next to the lyrics": "Песня рядом с текстом",
++  "Video fills the side panel": "Видео заполняет боковую панель",
++  "Tell me about updates": "Сообщать об обновлениях",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Новые версии Mystify предлагаются, когда с ними работают живые тексты. Без вопроса ничего не устанавливается.",
++  "With living lyrics {version}, which its authors did not make.": "С живыми текстами {version}, которые сделали не авторы Mystify."
+ }
 diff --git a/crates/mystify/src/i18n/tr.json b/crates/mystify/src/i18n/tr.json
-index 75e59dd..c1f08f2 100644
+index 7f8ff25..0136755 100644
 --- a/crates/mystify/src/i18n/tr.json
 +++ b/crates/mystify/src/i18n/tr.json
-@@ -398,6 +398,37 @@
-  "Full screen": "Tam ekran",
-  "Furigana": "Furigana",
-  "Furigana above kanji": "Kanji üzerinde furigana",
-+ "Goes on with the last song, unless another device is already playing.": "Başka bir cihaz çalmıyorsa son şarkıdan devam eder.",
-+ "Start playing when Windows starts": "Windows başladığında çalmaya başla",
-+ "Translation": "Çeviri",
-+ "Colors pulse with the beat": "Renkler ritimle atar",
-+ "More color while nobody sings": "Kimse söylemezken daha fazla renk",
-+ "Colors spread into the next song": "Renkler sonraki şarkıya yayılır",
-+ "Translation below each line": "Her satırın altında çeviri",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Musixmatch topluluğu tarafından, uygulamanın dilinde yazılır. Şarkının adı ve sanatçısı oraya gönderilir.",
-+ "Moving colors behind lyrics": "Şarkı sözlerinin arkasında hareketli renkler",
-+ "Living lyrics": "Canlı sözler",
-+ "What this version adds to Mystify": "Bu sürümün Mystify’a kattıkları",
-+ "Use living lyrics": "Canlı sözleri kullan",
-+ "When off, lyrics look and work as in the official Mystify.": "Kapalıyken sözler resmi Mystify’daki gibidir.",
-+ "Large lyrics take their colors from the cover.": "Büyük sözler kapağın renklerini alır.",
-+ "Colors follow the video": "Renkler videoyu izler",
-+ "Blur lines that aren't sung": "Söylenmeyen satırları bulanıklaştır",
-+ "Colors in the mini player": "Mini oynatıcıda renkler",
-+ "Song next to the lyrics": "Sözlerin yanında şarkı",
-+ "Video fills the side panel": "Video yan paneli doldurur",
-+ "What’s new": "Yenilikler",
-+ "Updates": "Güncellemeler",
-+ "Check for newer Mystify releases": "Daha yeni Mystify sürümlerini denetle",
-+ "No new updates": "Yeni güncelleme yok",
-+ "History": "Geçmiş",
-+ "More": "Daha fazla",
-+ "What's New": "Yenilikler",
-+ "Listening history": "Dinleme geçmişi",
-+ "Songs played on this device appear here.": "Bu cihazda çalınan şarkılar burada görünür.",
-+ "Tell me about updates": "Güncellemeleri haber ver",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Yeni Mystify sürümleri, canlı sözler onlarla çalıştığında önerilir. Sorulmadan hiçbir şey yüklenmez.",
-+ "With living lyrics {version}, which its authors did not make.": "Canlı sözler {version} ile. Bunu Mystify’ın geliştiricileri yapmadı.",
-  "Game console": "Oyun konsolu",
-  "Gapless playback": "Kesintisiz çalma",
-  "General": "Genel",
+@@ -1491,5 +1491,27 @@
+   "Morning": "Sabah",
+   "Afternoon": "Öğleden sonra",
+   "Evening": "Akşam",
+-  "Night": "Gece"
++  "Night": "Gece",
++  "Goes on with the last song, unless another device is already playing.": "Başka bir cihaz çalmıyorsa son şarkıdan devam eder.",
++  "Start playing when Windows starts": "Windows başladığında çalmaya başla",
++  "Translation": "Çeviri",
++  "Colors pulse with the beat": "Renkler ritimle atar",
++  "More color while nobody sings": "Kimse söylemezken daha fazla renk",
++  "Colors spread into the next song": "Renkler sonraki şarkıya yayılır",
++  "Translation below each line": "Her satırın altında çeviri",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "Musixmatch topluluğu tarafından, uygulamanın dilinde yazılır. Şarkının adı ve sanatçısı oraya gönderilir.",
++  "Moving colors behind lyrics": "Şarkı sözlerinin arkasında hareketli renkler",
++  "Living lyrics": "Canlı sözler",
++  "What this version adds to Mystify": "Bu sürümün Mystify’a kattıkları",
++  "Use living lyrics": "Canlı sözleri kullan",
++  "When off, lyrics look and work as in the official Mystify.": "Kapalıyken sözler resmi Mystify’daki gibidir.",
++  "Large lyrics take their colors from the cover.": "Büyük sözler kapağın renklerini alır.",
++  "Colors follow the video": "Renkler videoyu izler",
++  "Blur lines that aren't sung": "Söylenmeyen satırları bulanıklaştır",
++  "Colors in the mini player": "Mini oynatıcıda renkler",
++  "Song next to the lyrics": "Sözlerin yanında şarkı",
++  "Video fills the side panel": "Video yan paneli doldurur",
++  "Tell me about updates": "Güncellemeleri haber ver",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "Yeni Mystify sürümleri, canlı sözler onlarla çalıştığında önerilir. Sorulmadan hiçbir şey yüklenmez.",
++  "With living lyrics {version}, which its authors did not make.": "Canlı sözler {version} ile. Bunu Mystify’ın geliştiricileri yapmadı."
+ }
 diff --git a/crates/mystify/src/i18n/zh.json b/crates/mystify/src/i18n/zh.json
-index c7e91ab..3dd3b49 100644
+index 400a373..c33f4f0 100644
 --- a/crates/mystify/src/i18n/zh.json
 +++ b/crates/mystify/src/i18n/zh.json
-@@ -398,6 +398,37 @@
-  "Full screen": "全屏",
-  "Furigana": "振假名",
-  "Furigana above kanji": "在汉字上方显示振假名",
-+ "Goes on with the last song, unless another device is already playing.": "继续播放上一首歌曲，除非其他设备正在播放。",
-+ "Start playing when Windows starts": "Windows 启动时开始播放",
-+ "Translation": "翻译",
-+ "Colors pulse with the beat": "颜色随节拍律动",
-+ "More color while nobody sings": "无人演唱时色彩更丰富",
-+ "Colors spread into the next song": "切换歌曲时色彩扩散",
-+ "Translation below each line": "在每行下方显示翻译",
-+ "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "由 Musixmatch 社区撰写，以应用语言显示。歌曲名和艺人会发送到该服务。",
-+ "Moving colors behind lyrics": "歌词背后的流动色彩",
-+ "Living lyrics": "灵动歌词",
-+ "What this version adds to Mystify": "此版本为 Mystify 增加的功能",
-+ "Use living lyrics": "使用灵动歌词",
-+ "When off, lyrics look and work as in the official Mystify.": "关闭后，歌词与官方 Mystify 一致。",
-+ "Large lyrics take their colors from the cover.": "大歌词会采用封面的颜色。",
-+ "Colors follow the video": "色彩跟随视频",
-+ "Blur lines that aren't sung": "模糊未唱到的歌词行",
-+ "Colors in the mini player": "迷你播放器中的色彩",
-+ "Song next to the lyrics": "歌词旁显示歌曲",
-+ "Video fills the side panel": "视频铺满侧边栏",
-+ "What’s new": "新内容",
-+ "Updates": "更新",
-+ "Check for newer Mystify releases": "检查更新的 Mystify 版本",
-+ "No new updates": "没有新更新",
-+ "History": "历史记录",
-+ "More": "更多",
-+ "What's New": "新内容",
-+ "Listening history": "收听记录",
-+ "Songs played on this device appear here.": "在此设备上播放的歌曲会显示在这里。",
-+ "Tell me about updates": "有更新时通知我",
-+ "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "灵动歌词适配后，才会提供新版 Mystify。未经询问不会安装任何内容。",
-+ "With living lyrics {version}, which its authors did not make.": "包含灵动歌词 {version}，并非 Mystify 作者制作。",
-  "Game console": "游戏机",
-  "Gapless playback": "无缝播放",
-  "General": "常规",
+@@ -1491,5 +1491,27 @@
+   "Morning": "上午",
+   "Afternoon": "下午",
+   "Evening": "傍晚",
+-  "Night": "夜间"
++  "Night": "夜间",
++  "Goes on with the last song, unless another device is already playing.": "继续播放上一首歌曲，除非其他设备正在播放。",
++  "Start playing when Windows starts": "Windows 启动时开始播放",
++  "Translation": "翻译",
++  "Colors pulse with the beat": "颜色随节拍律动",
++  "More color while nobody sings": "无人演唱时色彩更丰富",
++  "Colors spread into the next song": "切换歌曲时色彩扩散",
++  "Translation below each line": "在每行下方显示翻译",
++  "Written by the Musixmatch community, in the language of the app. The title and artist of the song are sent there.": "由 Musixmatch 社区撰写，以应用语言显示。歌曲名和艺人会发送到该服务。",
++  "Moving colors behind lyrics": "歌词背后的流动色彩",
++  "Living lyrics": "灵动歌词",
++  "What this version adds to Mystify": "此版本为 Mystify 增加的功能",
++  "Use living lyrics": "使用灵动歌词",
++  "When off, lyrics look and work as in the official Mystify.": "关闭后，歌词与官方 Mystify 一致。",
++  "Large lyrics take their colors from the cover.": "大歌词会采用封面的颜色。",
++  "Colors follow the video": "色彩跟随视频",
++  "Blur lines that aren't sung": "模糊未唱到的歌词行",
++  "Colors in the mini player": "迷你播放器中的色彩",
++  "Song next to the lyrics": "歌词旁显示歌曲",
++  "Video fills the side panel": "视频铺满侧边栏",
++  "Tell me about updates": "有更新时通知我",
++  "New versions of Mystify are offered once living lyrics work with them. Nothing is installed without asking.": "灵动歌词适配后，才会提供新版 Mystify。未经询问不会安装任何内容。",
++  "With living lyrics {version}, which its authors did not make.": "包含灵动歌词 {version}，并非 Mystify 作者制作。"
+ }
+diff --git a/crates/mystify/src/jam.rs b/crates/mystify/src/jam.rs
+index 625bc65..2707d44 100644
+--- a/crates/mystify/src/jam.rs
++++ b/crates/mystify/src/jam.rs
+@@ -3,6 +3,18 @@
+ use super::*;
+ use mystify_core::jam::{JamJoinMode, JamJoinOutcome, JamSession, JamUpdate, JamUpdateReason, JAM_MAX_MEMBERS};
+ 
++/// The text to look up for what Spotify or the connection said, and the status in it.
++fn pattern(message: &str) -> (String, Option<&str>) {
++    let status = message.split_once("(HTTP ").and_then(|(_, rest)| rest.split_once(')')).map(|(status, _)| status);
++    (status.map_or_else(|| message.to_owned(), |status| message.replace(status, "{status}")), status)
++}
++
++/// The same in the language of the app.
++fn in_words(message: &str) -> String {
++    let (key, status) = pattern(message);
++    tf(&key, &[("status", status.unwrap_or_default())])
++}
++
+ impl Desk {
+     /// True when the account plan is known to be Spotify Free.
+     pub fn is_free_account(&self) -> bool {
+@@ -193,6 +205,7 @@ impl Desk {
+                 ctx.toast(Some(Icon::Check), tr("Jam started"));
+             }
+             Err((_premium, msg)) => {
++                let msg = in_words(&msg);
+                 self.v.jam.error = Some(msg.clone());
+                 ctx.toast(Some(Icon::Warning), &msg);
+             }
+@@ -216,6 +229,7 @@ impl Desk {
+                 self.v.jam.error = None;
+             }
+             Err(msg) => {
++                let msg = in_words(&msg);
+                 self.v.jam.preview = None;
+                 self.v.jam.error = Some(msg);
+             }
+@@ -245,6 +259,7 @@ impl Desk {
+                 self.connect.refresh();
+             }
+             Err(msg) => {
++                let msg = in_words(&msg);
+                 self.v.jam.error = Some(msg.clone());
+                 ctx.toast(Some(Icon::Warning), &msg);
+             }
+@@ -263,6 +278,7 @@ impl Desk {
+                 ctx.toast(Some(Icon::Check), tr("Jam ended"));
+             }
+             Err(msg) => {
++                let msg = in_words(&msg);
+                 self.v.jam.error = Some(msg.clone());
+                 ctx.toast(Some(Icon::Warning), &msg);
+             }
+@@ -281,6 +297,7 @@ impl Desk {
+                 ctx.toast(Some(Icon::Check), tr("Left Jam"));
+             }
+             Err(msg) => {
++                let msg = in_words(&msg);
+                 self.v.jam.error = Some(msg.clone());
+                 ctx.toast(Some(Icon::Warning), &msg);
+             }
+@@ -303,6 +320,7 @@ impl Desk {
+                 ctx.toast(Some(Icon::Check), tr("Removed from Jam"));
+             }
+             Err(msg) => {
++                let msg = in_words(&msg);
+                 self.v.jam.error = Some(msg.clone());
+                 ctx.toast(Some(Icon::Warning), &msg);
+             }
+@@ -324,6 +342,7 @@ impl Desk {
+                 }
+             }
+             Err(msg) => {
++                let msg = in_words(&msg);
+                 self.v.jam.error = Some(msg.clone());
+                 ctx.toast(Some(Icon::Warning), &msg);
+             }
+@@ -540,14 +559,9 @@ impl Desk {
+         }
+ 
+         if let Some(err) = self.v.jam.error.clone() {
+-            text(
+-                ui,
+-                sub(card, pad, y, inner_w, 32.),
+-                &err,
+-                11.5,
+-                Weight::Medium,
+-                Color::hex(0xff8e8e),
+-            );
++            ui.in_rect("jam-error", sub(card, pad, y, inner_w, 32.), |ui| {
++                ui.styled_text(&err, TextStyle::new(11.5).weight(Weight::Medium).wrap(inner_w), Color::hex(0xff8e8e));
++            });
+         }
+     }
+ 
+@@ -726,3 +740,15 @@ impl Desk {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn answers_are_known_whatever_their_status() {
++        // Another test may use another language meanwhile, so none is chosen here.
++        assert_eq!(pattern("Could not start Jam (HTTP 403)."), ("Could not start Jam (HTTP {status}).".into(), Some("403")));
++        assert_eq!(pattern("Invalid Spotify link."), ("Invalid Spotify link.".into(), None));
++    }
++}
 diff --git a/crates/mystify/src/lab/walk.rs b/crates/mystify/src/lab/walk.rs
-index 8e3f0cc..96bf1d2 100644
+index 9cf3bd1..8386f08 100644
 --- a/crates/mystify/src/lab/walk.rs
 +++ b/crates/mystify/src/lab/walk.rs
 @@ -7,8 +7,13 @@ use mystify_player::{EqBlend, FilterBlend, VolumeBlend};
@@ -9600,10 +9803,10 @@ index 8e3f0cc..96bf1d2 100644
  mod discover;
 +mod living;
 +mod phone;
+ mod discover_weekly;
  mod lyric_timing;
  mod downloads;
- mod found;
-@@ -167,7 +172,8 @@ struct Demo(Desk, ImageId, (u32, u32));
+@@ -322,7 +327,8 @@ struct Demo(Desk, ImageId, (u32, u32));
  impl App for Demo {
      fn zoom(&self) -> f32 {
          // The window host leaves the layout as much room.
@@ -9860,10 +10063,10 @@ index 0000000..c34f9de
 +}
 diff --git a/crates/mystify/src/lab/walk/phone.rs b/crates/mystify/src/lab/walk/phone.rs
 new file mode 100644
-index 0000000..cba1ba9
+index 0000000..e9d6cc0
 --- /dev/null
 +++ b/crates/mystify/src/lab/walk/phone.rs
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,154 @@
 +//! The layout for telephones, as large as the screen of a common one.
 +use super::*;
 +
@@ -9918,8 +10121,9 @@ index 0000000..cba1ba9
 +    w.save("phone-13-menu");
 +    let last = w.find(tr("Share")).unwrap();
 +    assert!(last.y < PHONE.1 as f32 - 20. - 8. - 23., "{last:?}");
-+    w.tap(Key::Escape);
++    w.events(&[E::Back]);
 +    w.wait().await;
++    assert!(w.desk().v.menu.is_none() && w.find(tr("Share")).is_none());
 +    // Thrown to the left, the bar goes on to the next song. Up, it opens the player.
 +    let before = w.desk().player.snapshot().now_playing.clone().unwrap().uri;
 +    let bar = w.find(tr("Expand player")).unwrap();
@@ -10018,10 +10222,10 @@ index 0000000..cba1ba9
 +    assert!(w.desk().v.lying_closed);
 +}
 diff --git a/crates/mystify/src/library.rs b/crates/mystify/src/library.rs
-index 8741b38..7e6314c 100644
+index cf3a219..5bc81bf 100644
 --- a/crates/mystify/src/library.rs
 +++ b/crates/mystify/src/library.rs
-@@ -452,11 +452,7 @@ impl Desk {
+@@ -799,11 +799,7 @@ impl Desk {
      }
      /// Dismissible update button pinned to the bottom of the library sidebar.
      pub fn update_banner(&mut self, ui: &mut Ui, a: Rect) -> f32 {
@@ -10034,7 +10238,7 @@ index 8741b38..7e6314c 100644
              return 0.;
          };
          let card = sub(a, 14., a.height() - 52., (a.width() - 28.).max(80.), 40.);
-@@ -486,7 +482,7 @@ impl Desk {
+@@ -833,7 +829,7 @@ impl Desk {
              WHITE,
          );
          if cr.clicked() {
@@ -10043,7 +10247,7 @@ index 8741b38..7e6314c 100644
              self.save();
              ui.ctx.request_repaint();
          } else if r.clicked() {
-@@ -495,6 +491,17 @@ impl Desk {
+@@ -842,6 +838,17 @@ impl Desk {
          }
          58.
      }
@@ -10061,7 +10265,7 @@ index 8741b38..7e6314c 100644
      /// The search field of the library alone.
      pub fn library_field(&mut self, ui: &mut Ui, a: Rect) {
          let r = ui.in_rect("library-find", a, |ui| ui.add(TextEdit::new(&mut self.v.library_query).search().hint(tr("Name or creator")).width(a.width())));
-@@ -1058,6 +1065,9 @@ impl Desk {
+@@ -1456,6 +1463,9 @@ impl Desk {
              tone(0.10),
          );
          y += 6.;
@@ -10071,6 +10275,61 @@ index 8741b38..7e6314c 100644
          y += self.offline_rail_badge(ui, a, y);
          self.dj_button(rect(-99., -99., 32., 32.));
          self.items(ui, Rect { min: vec2(a.left(), a.top() + y), max: a.max }, true)
+diff --git a/crates/mystify/src/listening/page.rs b/crates/mystify/src/listening/page.rs
+index 54622a3..de397a4 100644
+--- a/crates/mystify/src/listening/page.rs
++++ b/crates/mystify/src/listening/page.rs
+@@ -747,7 +747,13 @@ impl Desk {
+             }
+ 
+             let text_x = 80.;
+-            let count_w = 54.;
++            let unit = if matches!(kind, RankKind::Skipped) {
++                tr("skips")
++            } else {
++                tr("plays")
++            };
++            // Longer in some languages.
++            let count_w = (ui.ctx.measure(unit, 11., Weight::Regular).x + 2.).clamp(54., 90.);
+             let text_w = (row_rect.width() - text_x - count_w - 8.).max(20.);
+             text(ui, sub(row_rect, text_x, 7., text_w, 20.), &item.title, 14., Weight::Semibold, text_color());
+             let sub_text = match kind {
+@@ -774,11 +780,6 @@ impl Desk {
+ 
+             let count_text = format_count(item.count);
+             right(ui, sub(row_rect, row_rect.width() - count_w - 4., 10., count_w, 20.), &count_text, 13.5, Weight::Semibold, text_color());
+-            let unit = if matches!(kind, RankKind::Skipped) {
+-                tr("skips")
+-            } else {
+-                tr("plays")
+-            };
+             right(ui, sub(row_rect, row_rect.width() - count_w - 4., 27., count_w, 16.), unit, 11., Weight::Regular, muted_color());
+ 
+             if let Some(t) = &item.track {
+diff --git a/crates/mystify/src/listening/recap.rs b/crates/mystify/src/listening/recap.rs
+index e132caa..5c366b0 100644
+--- a/crates/mystify/src/listening/recap.rs
++++ b/crates/mystify/src/listening/recap.rs
+@@ -3,7 +3,7 @@
+ 
+ use super::{civil_from_days, days_from_civil, Play};
+ use super::page::{duration, weekday, Period, RankedItem, Stats};
+-use crate::i18n::{format_count, tr};
++use crate::i18n::{self, format_count, tr, Language};
+ use std::collections::{BTreeMap, HashMap, VecDeque};
+ use std::ops::Range;
+ 
+@@ -98,6 +98,10 @@ pub(super) fn short_month(m: i64) -> &'static str {
+ pub(super) fn format_week_range(start_day: i64, end_day_inclusive: i64) -> String {
+     let (y1, m1, d1) = civil_from_days(start_day);
+     let (y2, m2, d2) = civil_from_days(end_day_inclusive);
++    if i18n::current() != Language::English {
++        let year = |y| Some(y).filter(|_| y1 != y2);
++        return format!("{} – {}", i18n::numeric_date(year(y1), m1 as u32, d1 as u32), i18n::numeric_date(year(y2), m2 as u32, d2 as u32));
++    }
+     let sm1 = tr(short_month(m1));
+     let sm2 = tr(short_month(m2));
+     if y1 == y2 && m1 == m2 {
 diff --git a/crates/mystify/src/living.rs b/crates/mystify/src/living.rs
 new file mode 100644
 index 0000000..a420cb4
@@ -10684,7 +10943,7 @@ index 0000000..a420cb4
 +    }
 +}
 diff --git a/crates/mystify/src/main.rs b/crates/mystify/src/main.rs
-index 3011c5e..7392f80 100644
+index 9188658..72ecd5f 100644
 --- a/crates/mystify/src/main.rs
 +++ b/crates/mystify/src/main.rs
 @@ -1,7 +1,11 @@
@@ -10699,8 +10958,8 @@ index 3011c5e..7392f80 100644
  mod casting;
  mod upnp_cast;
  mod chrome;
-@@ -19,9 +23,13 @@ mod desktop;
- mod discover;
+@@ -20,9 +24,13 @@ mod discover;
+ mod discover_weekly;
  mod display;
  mod dj;
 +#[cfg_attr(not(windows), allow(dead_code))]
@@ -10711,15 +10970,17 @@ index 3011c5e..7392f80 100644
 +#[cfg(any(test, target_os = "android"))]
 +mod headset;
  mod home;
+ mod hidden_tracks;
  mod hotkeys;
- mod i18n;
-@@ -47,11 +55,13 @@ use rust_glass::winit::{
- mod canvas_codec;
+@@ -50,6 +58,7 @@ mod canvas_codec;
  mod changes;
+ mod jam;
  mod library;
 +mod living;
+ mod local_fixer;
+ mod local_foryou;
  mod menus;
- mod native;
+@@ -57,6 +66,7 @@ mod native;
  mod offline;
  mod own_sections;
  mod pages;
@@ -10727,7 +10988,7 @@ index 3011c5e..7392f80 100644
  mod playback;
  mod proxy;
  mod save_menu;
-@@ -66,6 +76,8 @@ mod skin;
+@@ -71,6 +81,8 @@ mod skin;
  mod smoke;
  mod spotify;
  mod themes;
@@ -10736,7 +10997,7 @@ index 3011c5e..7392f80 100644
  mod tray;
  mod page_cache;
  mod ui_kit;
-@@ -112,6 +124,8 @@ enum Auth {
+@@ -117,6 +129,8 @@ enum Auth {
  struct Mystify {
      #[cfg(windows)]
      start_minimized: bool,
@@ -10745,7 +11006,7 @@ index 3011c5e..7392f80 100644
      window: Option<Arc<Window>>,
      auth: Auth,
      /// Whether the last connect attempt started the browser device flow.
-@@ -141,7 +155,10 @@ struct Mystify {
+@@ -146,7 +160,10 @@ struct Mystify {
      idle_trimmed: bool,
  }
  /// The smallest window the layout is made for, in points.
@@ -10756,7 +11017,7 @@ index 3011c5e..7392f80 100644
  /// The interface at 100 %, compared to the points its layout is counted in.
  const USUAL: f32 = 1.07;
  /// How much larger that is on a monitor with `points` along its short side. Monitors grow with
-@@ -432,6 +449,7 @@ impl Mystify {
+@@ -437,6 +454,7 @@ impl Mystify {
                  Auth::Preloaded(p) => {
                      let mut d = Desk::from_preloaded(*p);
                      d.v.monitors = self.monitors.clone();
@@ -10764,7 +11025,7 @@ index 3011c5e..7392f80 100644
                      self.desk = Some(d);
                      self.login_since = None;
                      self.proxy = None;
-@@ -440,6 +458,7 @@ impl Mystify {
+@@ -445,6 +463,7 @@ impl Mystify {
                  Auth::Ready(s) => {
                      let mut d = Desk::new(s);
                      d.v.monitors = self.monitors.clone();
@@ -10772,7 +11033,7 @@ index 3011c5e..7392f80 100644
                      self.desk = Some(d);
                      self.login_since = None;
                      self.proxy = None;
-@@ -701,6 +720,10 @@ pub fn add_fonts(ctx: &mut Context) {
+@@ -706,6 +725,10 @@ pub fn add_fonts(ctx: &mut Context) {
  impl App for Mystify {
      fn zoom(&self) -> f32 {
          if self.mini.active() { return 1.; }
@@ -10783,7 +11044,7 @@ index 3011c5e..7392f80 100644
          // Spotify's 100 % is about a step smaller than the glass layout's usual size.
          let usual = if self.skin() == Some(Skin::Spotify) { USUAL * 0.9 } else { USUAL };
          usual
-@@ -715,7 +738,7 @@ impl App for Mystify {
+@@ -720,7 +743,7 @@ impl App for Mystify {
      }
      fn corner_radius(&self) -> f32 {
          // DWM rounds the window on Windows.
@@ -10792,7 +11053,7 @@ index 3011c5e..7392f80 100644
              0.
          } else {
              14.
-@@ -736,7 +759,7 @@ impl App for Mystify {
+@@ -741,7 +764,7 @@ impl App for Mystify {
      }
      fn entered_idle(&mut self, ctx: &mut Context) {
          if let Some(d) = self.desk.as_mut() {
@@ -10801,7 +11062,7 @@ index 3011c5e..7392f80 100644
              d.art.trim_idle(ctx);
              d.movie.release_video(ctx);
              d.trim_idle_pages();
-@@ -749,21 +772,33 @@ impl App for Mystify {
+@@ -754,21 +777,33 @@ impl App for Mystify {
          self.poll_auth();
          self.sync_tray_visibility();
          if let Some(d) = &mut self.desk {
@@ -10839,7 +11100,7 @@ index 3011c5e..7392f80 100644
              d.extensions_step(None);
          }
          if std::mem::take(&mut self.idle_trimmed) {
-@@ -812,6 +847,12 @@ impl App for Mystify {
+@@ -817,6 +852,12 @@ impl App for Mystify {
      }
      fn woken(&mut self, ctx: &mut Context) {
          self.pump_tray(ctx);
@@ -10852,7 +11113,7 @@ index 3011c5e..7392f80 100644
          // A covered window gets no frames, and the next song still needs its transition.
          if let Some(d) = self.desk.as_mut() {
              d.local = d.player.snapshot();
-@@ -1100,6 +1141,9 @@ fn run_app() -> Result<(), String> {
+@@ -1105,6 +1146,9 @@ fn run_app() -> Result<(), String> {
      let stored_graphics = stored.as_ref().map_or(Graphics::default(), |e| e.graphics);
      let stored_reduce = stored.as_ref().is_some_and(|e| e.reduce);
      let stored_skin = stored.as_ref().and_then(|e| e.skin);
@@ -10862,7 +11123,7 @@ index 3011c5e..7392f80 100644
      let stored_theme = stored
          .as_ref()
          .map(|e| themes::Library::default().base(&e.theme, e.custom_colors))
-@@ -1157,6 +1201,7 @@ fn run_app() -> Result<(), String> {
+@@ -1162,6 +1206,7 @@ fn run_app() -> Result<(), String> {
      let app = Mystify {
          #[cfg(windows)]
          start_minimized: startup == autostart::Mode::Minimized,
@@ -10870,7 +11131,7 @@ index 3011c5e..7392f80 100644
          window: None,
          auth,
          auth_device: false,
-@@ -1232,6 +1277,7 @@ fn larger_monitors_get_a_larger_interface() {
+@@ -1237,6 +1282,7 @@ fn larger_monitors_get_a_larger_interface() {
      assert_eq!(at(8640.), 1.5);
  }
  
@@ -10944,10 +11205,10 @@ index 5f51b74..8dfeb4a 100644
                      Ok(())
                  },
 diff --git a/crates/mystify/src/menus.rs b/crates/mystify/src/menus.rs
-index 93df64d..4af2e09 100644
+index 1f4ac0e..f4debc6 100644
 --- a/crates/mystify/src/menus.rs
 +++ b/crates/mystify/src/menus.rs
-@@ -280,6 +280,7 @@ enum Do {
+@@ -301,6 +301,7 @@ enum Do {
          toast: &'static str,
      },
      Share(String),
@@ -10955,7 +11216,7 @@ index 93df64d..4af2e09 100644
      OpenUrl(String),
      Next(Menu),
      PlayTrack,
-@@ -322,12 +323,14 @@ enum Do {
+@@ -348,12 +349,14 @@ enum Do {
  }
  use Menu::*;
  
@@ -10974,7 +11235,7 @@ index 93df64d..4af2e09 100644
      ctx.toast(Some(Icon::Copy), tr("Link copied"))
  }
  
-@@ -342,7 +345,10 @@ fn profile_link(username: &str) -> String {
+@@ -368,7 +371,10 @@ fn profile_link(username: &str) -> String {
      format!("https://open.spotify.com/user/{user}?si={si:016x}")
  }
  
@@ -10986,9 +11247,9 @@ index 93df64d..4af2e09 100644
  const DIVIDER_H: f32 = 9.;
  const MENU_PAD: f32 = 10.;
  const DIALOG_PAD: f32 = 22.;
-@@ -422,6 +428,9 @@ impl Desk {
+@@ -448,6 +454,9 @@ impl Desk {
      /// Dialogs sit in the middle of the window, menus where they were opened.
-     fn menu_area(&self, ctx: &Context, m: &Menu, entries: &[Entry]) -> Rect {
+     fn menu_area(&self, ctx: &mut Context, m: &Menu, entries: &[Entry]) -> Rect {
          let size = Self::menu_size(ctx, m, entries);
 +        if phone::narrow(ctx) {
 +            return phone::sheet(ctx, size, m.is_dialog() || matches!(m, Logout));
@@ -10996,7 +11257,7 @@ index 93df64d..4af2e09 100644
          if m.is_dialog() || matches!(m, Logout) {
              Rect::from_center_size(ctx.screen.center(), size)
          } else {
-@@ -444,7 +453,7 @@ impl Desk {
+@@ -486,7 +495,7 @@ impl Desk {
          let content: f32 = entries
              .iter()
              .enumerate()
@@ -11005,7 +11266,7 @@ index 93df64d..4af2e09 100644
              .sum();
          let h = match m {
              Edit { uri, folder, .. } if !uri.is_empty() && !*folder => 300.,
-@@ -716,7 +725,7 @@ impl Desk {
+@@ -760,7 +769,7 @@ impl Desk {
          }
          let order = self.extra.track_columns.ordered();
          for (idx, col) in order.into_iter().enumerate() {
@@ -11014,7 +11275,7 @@ index 93df64d..4af2e09 100644
              let visible = self.extra.track_columns.is_visible(col);
              let left_btn = sub(b, b.width() - 56., (b.height() - 24.) * 0.5, 24., 24.);
              let right_btn = sub(b, b.width() - 28., (b.height() - 24.) * 0.5, 24., 24.);
-@@ -815,7 +824,7 @@ impl Desk {
+@@ -859,7 +868,7 @@ impl Desk {
              0.,
              tone(0.09),
          );
@@ -11023,7 +11284,7 @@ index 93df64d..4af2e09 100644
          let can_reset = !self.extra.track_columns.is_default();
          if can_reset {
              let (r, hv) = hit(ui, "col-reset", b, tr("Reset columns"));
-@@ -837,7 +846,7 @@ impl Desk {
+@@ -881,7 +890,7 @@ impl Desk {
                      item.left() + 42.,
                      item.top(),
                      (item.width() - 56.).max(20.),
@@ -11032,7 +11293,7 @@ index 93df64d..4af2e09 100644
                  ),
                  tr("Reset columns"),
                  14.5,
-@@ -859,7 +868,7 @@ impl Desk {
+@@ -903,7 +912,7 @@ impl Desk {
              );
              text(
                  ui,
@@ -11041,7 +11302,7 @@ index 93df64d..4af2e09 100644
                  tr("Reset columns"),
                  14.5,
                  Weight::Medium,
-@@ -911,7 +920,7 @@ fn menu_rows(ui: &mut Ui, entries: Vec<Entry>) -> Rows {
+@@ -955,7 +964,7 @@ fn menu_rows(ui: &mut Ui, entries: Vec<Entry>) -> Rows {
                      tone(0.09),
                  );
              }
@@ -11050,7 +11311,7 @@ index 93df64d..4af2e09 100644
              if !ui.clip.intersects(&b) {
                  continue;
              }
-@@ -957,7 +966,7 @@ fn menu_rows(ui: &mut Ui, entries: Vec<Entry>) -> Rows {
+@@ -1001,7 +1010,7 @@ fn menu_rows(ui: &mut Ui, entries: Vec<Entry>) -> Rows {
                          label_right - tw - 4.,
                          item.top(),
                          tw + 4.,
@@ -11059,7 +11320,7 @@ index 93df64d..4af2e09 100644
                      ),
                      hint,
                      12.5,
-@@ -972,7 +981,7 @@ fn menu_rows(ui: &mut Ui, entries: Vec<Entry>) -> Rows {
+@@ -1016,7 +1025,7 @@ fn menu_rows(ui: &mut Ui, entries: Vec<Entry>) -> Rows {
                      item.left() + 42.,
                      item.top(),
                      (label_right - item.left() - 42.).max(20.),
@@ -11069,7 +11330,7 @@ index 93df64d..4af2e09 100644
                  &entry.label,
                  14.5,
 diff --git a/crates/mystify/src/menus/actions.rs b/crates/mystify/src/menus/actions.rs
-index 7eb6d92..3f43a28 100644
+index 862a6fb..07e7e02 100644
 --- a/crates/mystify/src/menus/actions.rs
 +++ b/crates/mystify/src/menus/actions.rs
 @@ -69,7 +69,11 @@ impl Desk {
@@ -11085,10 +11346,10 @@ index 7eb6d92..3f43a28 100644
                  .host_commands
                  .push(rust_glass::context::HostCommand::OpenUrl(u)),
 diff --git a/crates/mystify/src/menus/options.rs b/crates/mystify/src/menus/options.rs
-index 04a07cb..b18ea48 100644
+index ed158aa..79e97c2 100644
 --- a/crates/mystify/src/menus/options.rs
 +++ b/crates/mystify/src/menus/options.rs
-@@ -228,7 +228,8 @@ impl Desk {
+@@ -248,7 +248,8 @@ impl Desk {
                      pick: false,
                  },
              ));
@@ -11098,7 +11359,7 @@ index 04a07cb..b18ea48 100644
                  Icon::Folder,
                  tr("Download to…"),
                  Do::Export {
-@@ -236,7 +237,7 @@ impl Desk {
+@@ -256,7 +257,7 @@ impl Desk {
                      source: String::new(),
                      pick: true,
                  },
@@ -11107,7 +11368,7 @@ index 04a07cb..b18ea48 100644
          }
          let sleep =
              Entry::submenu(Icon::Clock, tr("Sleep timer"), SubKind::Sleep).divider();
-@@ -299,6 +300,9 @@ impl Desk {
+@@ -319,6 +320,9 @@ impl Desk {
                      Do::Credits(Box::new(t.clone())),
                  ));
              }
@@ -11115,8 +11376,8 @@ index 04a07cb..b18ea48 100644
 +                list.push(Entry::new(Icon::TrackDetails, tr("Song details"), Do::Pane(Pane::Details)));
 +            }
          }
+         let mut is_cloud_local = false;
          if let Some((u, id)) = src {
-             if let Some(Page::List(p)) =
 diff --git a/crates/mystify/src/menus/submenu.rs b/crates/mystify/src/menus/submenu.rs
 index c9ac383..2f49212 100644
 --- a/crates/mystify/src/menus/submenu.rs
@@ -11403,10 +11664,10 @@ index 687ab19..f8e8177 100644
              app.snapshot.track_key="synthetic:lyrics:none".into();
              app.snapshot.lyrics.page=None;
 diff --git a/crates/mystify/src/model.rs b/crates/mystify/src/model.rs
-index ba29459..e2cfabd 100644
+index 972b782..05b65ed 100644
 --- a/crates/mystify/src/model.rs
 +++ b/crates/mystify/src/model.rs
-@@ -563,6 +563,12 @@ impl Graphics {
+@@ -612,6 +612,12 @@ impl Graphics {
  }
  
  impl Extras {
@@ -11419,7 +11680,7 @@ index ba29459..e2cfabd 100644
      pub fn lighter_animations(&self) -> bool {
          self.eco || self.graphics == Graphics::Medium
      }
-@@ -581,6 +587,11 @@ impl Extras {
+@@ -630,6 +636,11 @@ impl Extras {
          self.track_offsets.get(uri).copied().unwrap_or(0)
      }
  
@@ -11431,7 +11692,7 @@ index ba29459..e2cfabd 100644
      pub fn effective_lyric_offset(&self, uri: &str) -> i64 {
          self.offset as i64 + self.track_offset(uri) as i64
      }
-@@ -714,6 +725,28 @@ pub fn playlist_sort_order(tracks: &[Track], setting: PlaylistSortSetting) -> Ve
+@@ -785,6 +796,28 @@ pub fn playlist_sort_order(tracks: &[Track], setting: PlaylistSortSetting) -> Ve
      });
      order
  }
@@ -11460,13 +11721,14 @@ index ba29459..e2cfabd 100644
  /// Seconds a crossfade can take.
  pub const MAX_CROSSFADE: u8 = 12;
  
-@@ -960,9 +993,14 @@ impl TrackColumns {
+@@ -1123,10 +1156,15 @@ impl CoverShape {
  #[serde(default)]
  pub struct Extras {
      pub everyday: everyday::Preferences,
 +    pub duck: duck::Preferences,
      pub device_profiles: device_profiles::Profiles,
      pub collection_tools: collection_tools::Preferences,
+     pub hidden_tracks: hidden_tracks::Preferences,
      pub no_local_history: bool,
 +    /// Whether the last song goes on when Windows starts Mystify.
 +    pub play_on_startup: bool,
@@ -11475,7 +11737,7 @@ index ba29459..e2cfabd 100644
      pub bar_tools: BarTools,
      pub track_columns: TrackColumns,
      pub open_pane: Pane,
-@@ -996,7 +1034,9 @@ pub struct Extras {
+@@ -1164,7 +1202,9 @@ pub struct Extras {
      pub no_gapless: bool,
      /// A search in a playlist only filters the view, and the rest still plays.
      pub search_plays_all: bool,
@@ -11486,7 +11748,7 @@ index ba29459..e2cfabd 100644
      /// 0 is the usual length, see [`Extras::crossfade_secs`].
      pub crossfade_length: u8,
      pub canvas: bool,
-@@ -1063,6 +1103,12 @@ pub struct Extras {
+@@ -1246,6 +1286,12 @@ pub struct Extras {
      pub plain: bool,
      pub output: Option<String>,
      pub audio_quality: AudioQuality,
@@ -11499,7 +11761,7 @@ index ba29459..e2cfabd 100644
      pub download_quality: AudioQuality,
      pub quality_split: bool,
      /// Change it with [`Desk::set_artwork`].
-@@ -1088,6 +1134,55 @@ pub struct Extras {
+@@ -1271,6 +1317,55 @@ pub struct Extras {
      #[serde(default, skip_serializing_if = "HashMap::is_empty")]
      pub track_offsets: HashMap<String, i32>,
      pub lyric_mode: LyricMode,
@@ -11555,7 +11817,7 @@ index ba29459..e2cfabd 100644
      /// Kana above kanji.
      #[serde(default)]
      pub no_furigana: bool,
-@@ -1186,15 +1281,23 @@ pub const EQ_PRESETS: &[(&str, [f32; EQ_BANDS])] = &[
+@@ -1372,15 +1467,23 @@ pub const EQ_PRESETS: &[(&str, [f32; EQ_BANDS])] = &[
      ("Vocal Booster", [-1.0, -2.0, 0.0, 3.0, 3.0, 2.0]),
  ];
  impl Extras {
@@ -11581,7 +11843,7 @@ index ba29459..e2cfabd 100644
          });
      }
      pub fn toggle_mute(&mut self, current: f32) -> f32 {
-@@ -1376,6 +1479,10 @@ impl PlaylistRecs {
+@@ -1562,6 +1665,10 @@ impl PlaylistRecs {
  pub struct View {
      pub last_tray: Option<(String, bool)>,
      pub everyday: everyday::View,
@@ -11592,7 +11854,7 @@ index ba29459..e2cfabd 100644
      pub device_profiles: device_profiles::Monitor,
      pub collection_tools: collection_tools::View,
      pub listening: listening::Listening,
-@@ -1383,6 +1490,9 @@ pub struct View {
+@@ -1569,6 +1676,9 @@ pub struct View {
      pub test_interface: Option<std::path::PathBuf>,
      pub card_seq: u64,
      pub eq: equalizer::Editor,
@@ -11602,7 +11864,7 @@ index ba29459..e2cfabd 100644
      pub plan: String,
      pub market: String,
      pub edit_when_ready: Option<String>,
-@@ -1472,6 +1582,18 @@ pub struct View {
+@@ -1659,6 +1769,18 @@ pub struct View {
      pub head_actions: Rect,
      /// Full-page synced lyrics open independently of the right side panel (so Lyrics + Queue work together).
      pub lyrics_open: bool,
@@ -11621,7 +11883,7 @@ index ba29459..e2cfabd 100644
      /// Available displays (`(id, label)`) populated from the host window for Settings → General.
      pub monitors: Vec<(String, String)>,
      /// What the sidebar showed last, and what fades out of it since `pane_at`.
-@@ -1484,6 +1606,8 @@ pub struct View {
+@@ -1671,6 +1793,8 @@ pub struct View {
      /// Credits of the song in the sidebar, once they are there.
      pub side_credits: (String, Option<TrackCredits>),
      /// By song. `None` while they are worked out.
@@ -11630,7 +11892,7 @@ index ba29459..e2cfabd 100644
      pub readings: HashMap<String, Option<Arc<Vec<mystify_core::readings::LineReading>>>>,
      /// The song that went into the played ones last.
      pub played_last: String,
-@@ -1558,6 +1682,10 @@ pub struct View {
+@@ -1762,6 +1886,10 @@ pub struct View {
      pub playlist_recs: HashMap<String, PlaylistRecs>,
      pub playlist_recs_seq: u64,
      pub restore: Option<Route>,
@@ -11642,10 +11904,10 @@ index ba29459..e2cfabd 100644
      pub outputs: Option<Vec<(String, String)>>,
      pub fullscreen: bool,
 diff --git a/crates/mystify/src/native.rs b/crates/mystify/src/native.rs
-index d770137..50f0745 100644
+index a93ae68..f670988 100644
 --- a/crates/mystify/src/native.rs
 +++ b/crates/mystify/src/native.rs
-@@ -66,7 +66,9 @@ pub fn pick_folder() -> Option<String> {
+@@ -143,7 +143,9 @@ pub fn pick_folder() -> Option<String> {
          r#"choose folder with prompt "{}""#,
          crate::i18n::tr("Choose a music folder")
      ));
@@ -11670,10 +11932,10 @@ index ceed6f6..510e445 100644
      };
      // Titles by Spotify are in the language of the app.
 diff --git a/crates/mystify/src/pages.rs b/crates/mystify/src/pages.rs
-index d54f64d..45d6995 100644
+index dbcb9ee..7bf57d0 100644
 --- a/crates/mystify/src/pages.rs
 +++ b/crates/mystify/src/pages.rs
-@@ -290,7 +290,7 @@ impl Desk {
+@@ -322,7 +322,7 @@ impl Desk {
          let filter = if search { self.v.search_filter } else { 0 };
          let key = (route.clone(), filter);
          let column = if css::spotify() && !search {
@@ -11682,7 +11944,7 @@ index d54f64d..45d6995 100644
          } else {
              0.
          };
-@@ -888,7 +888,7 @@ impl Desk {
+@@ -969,7 +969,7 @@ impl Desk {
          let mut idx = choices.iter().position(|k| *k == current.key).unwrap_or(0);
          let flat = css::spotify();
          // There it stands at the end of the line of buttons above.
@@ -11691,7 +11953,7 @@ index d54f64d..45d6995 100644
          self.v.head_actions = a;
          let combo_w = if flat { 176. } else { (a.width() * 0.4).clamp(150., 240.) };
          let combo = if flat { sub(a, a.width() - combo_w - 38., 11., combo_w, 34.) } else { sub(a, 0., 2., combo_w, 34.) };
-@@ -960,7 +960,7 @@ impl Desk {
+@@ -1030,7 +1030,7 @@ impl Desk {
          let labels: Vec<&str> = choices.iter().map(|k| k.label()).collect();
          let mut idx = choices.iter().position(|k| *k == current).unwrap_or(0);
          let flat = css::spotify();
@@ -12314,10 +12576,10 @@ index 0000000..d9e000d
 +    }
 +}
 diff --git a/crates/mystify/src/playback.rs b/crates/mystify/src/playback.rs
-index 1db6acc..32328c8 100644
+index b85e8ee..84a2616 100644
 --- a/crates/mystify/src/playback.rs
 +++ b/crates/mystify/src/playback.rs
-@@ -120,6 +120,8 @@ pub struct Movie {
+@@ -121,6 +121,8 @@ pub struct Movie {
      pub meta_failures: u32,
      pub video_retry_at: f64,
      pub video_failures: u32,
@@ -12326,7 +12588,7 @@ index 1db6acc..32328c8 100644
      tex: Option<ImageId>,
      last: usize,
  }
-@@ -178,6 +180,7 @@ impl Movie {
+@@ -179,6 +181,7 @@ impl Movie {
          self.meta_retry_at = now + canvas_retry_delay(self.meta_failures);
      }
      pub fn video_loaded(&mut self, now: f64, frames: Vec<Arc<Vec<u8>>>) {
@@ -12334,7 +12596,7 @@ index 1db6acc..32328c8 100644
          self.frames = frames;
          self.available = Some(true);
          self.video_failures = 0;
-@@ -197,7 +200,8 @@ impl Movie {
+@@ -198,7 +201,8 @@ impl Movie {
              self.video_retry_at = now + canvas_retry_delay(self.video_failures);
          }
      }
@@ -12344,7 +12606,7 @@ index 1db6acc..32328c8 100644
          if self.frames.is_empty() {
              return;
          }
-@@ -223,7 +227,7 @@ impl Movie {
+@@ -224,7 +228,7 @@ impl Movie {
          }
          if let Some(id) = self.tex {
              let mut p = ui.painter();
@@ -12353,7 +12615,7 @@ index 1db6acc..32328c8 100644
              p.with_mask(mask, |p| p.video_nv12(a, id, VW, VH))
          }
      }
-@@ -326,6 +330,13 @@ impl TempoBlock {
+@@ -327,6 +331,13 @@ impl TempoBlock {
  }
  impl Desk {
      pub fn progress(&mut self, ui: &mut Ui, a: Rect) {
@@ -12367,7 +12629,7 @@ index 1db6acc..32328c8 100644
          let duration = self.audio.duration_ms.max(1);
          let step_ms = if !ui.ctx.input.focused {
              1000
-@@ -335,8 +346,6 @@ impl Desk {
+@@ -336,8 +347,6 @@ impl Desk {
              250
          };
          let mut pos = displayed_progress_step(self.audio.position_ms, duration, self.v.seek, step_ms);
@@ -12376,7 +12638,7 @@ index 1db6acc..32328c8 100644
          let r = ui.in_rect("seek", b, |ui| {
              ui.add(
                  Slider::new(&mut pos, 0.0..=1.0)
-@@ -364,6 +373,9 @@ impl Desk {
+@@ -365,6 +374,9 @@ impl Desk {
                  self.seek_active((duration as f32 * pos) as u64)
              }
          }
@@ -12386,7 +12648,7 @@ index 1db6acc..32328c8 100644
          center(
              ui,
              sub(a, 0., 0., pad, 32.),
-@@ -416,7 +428,7 @@ impl Desk {
+@@ -417,7 +429,7 @@ impl Desk {
              }
              if let Some(cluster) = self.v.connect.cluster.as_ref() {
                  let key = connect::AbKey::current(&self.v.connect, &id);
@@ -12395,7 +12657,7 @@ index 1db6acc..32328c8 100644
                      let receipt = self.connect.seek_ab(key, ms);
                      self.v.remote_ab.requested(receipt, Instant::now(), ms);
                  }
-@@ -1008,10 +1020,15 @@ impl Desk {
+@@ -1057,10 +1069,15 @@ impl Desk {
      pub fn flip(&mut self, pane: Pane) {
          if pane == Pane::Lyrics {
              if css::spotify() {
@@ -12415,7 +12677,7 @@ index 1db6acc..32328c8 100644
                  }
              } else if self.v.lyrics_open {
                  self.v.lyrics_open = false;
-@@ -1024,6 +1041,10 @@ impl Desk {
+@@ -1073,6 +1090,10 @@ impl Desk {
              }
              return;
          }
@@ -12426,7 +12688,7 @@ index 1db6acc..32328c8 100644
          if !css::spotify() && self.v.pane == Pane::Lyrics && pane == Pane::Queue {
              self.v.lyrics_open = true;
              self.v.pane = Pane::Queue;
-@@ -1037,6 +1058,21 @@ impl Desk {
+@@ -1089,6 +1110,21 @@ impl Desk {
              _ => (),
          }
      }
@@ -12448,7 +12710,7 @@ index 1db6acc..32328c8 100644
      /// The menu of what is playing.
      pub fn song_menu(&mut self, ctx: &mut Context) {
          if let Some(t) = self.audio.now_playing.clone() {
-@@ -1062,6 +1098,16 @@ impl Desk {
+@@ -1114,6 +1150,16 @@ impl Desk {
          Id::new("player-menu")
      }
      pub fn more_button(&mut self, ui: &mut Ui, a: Rect) {
@@ -12465,7 +12727,7 @@ index 1db6acc..32328c8 100644
          self.v.more = a;
          let on = ui.ctx.popup_open(Self::more_id());
          if icon(ui, "more", a, Icon::Ellipsis, tr("More controls"), on) {
-@@ -1374,14 +1420,7 @@ impl Desk {
+@@ -1426,14 +1472,7 @@ impl Desk {
              }
              let menu = flat && r.clicked() && sidebar::pressed_menu(ui, body);
              if r.clicked() && !menu {
@@ -12481,7 +12743,7 @@ index 1db6acc..32328c8 100644
              }
              if r.secondary_clicked || menu {
                  self.popup(ui.ctx, Menu::track(t.clone(), None))
-@@ -1477,6 +1516,8 @@ impl Desk {
+@@ -1529,6 +1568,8 @@ impl Desk {
      pub fn play_next_up(&mut self, ctx: &mut Context, n: usize) {
          if self.remote_target().is_none() {
              self.player.play_upcoming(n)
@@ -12491,10 +12753,10 @@ index 1db6acc..32328c8 100644
              self.skip(1)
          } else {
 diff --git a/crates/mystify/src/session.rs b/crates/mystify/src/session.rs
-index bbbb66d..f456782 100644
+index c739a25..681cd3d 100644
 --- a/crates/mystify/src/session.rs
 +++ b/crates/mystify/src/session.rs
-@@ -165,6 +165,7 @@ fn seek_target(from: u64, by: i64, duration: u64) -> u64 {
+@@ -186,6 +186,7 @@ fn seek_target(from: u64, by: i64, duration: u64) -> u64 {
  fn connect_toast(message: &str) -> String {
      match message {
          "Connect access denied" => tr("Spotify Connect access denied. Check your account.").into(),
@@ -12502,7 +12764,7 @@ index bbbb66d..f456782 100644
          "Rate limited" => tr("Spotify Connect is rate limited. Try again in a minute.").into(),
          "Refreshing session" => tr("Refreshing Spotify session…").into(),
          "Connect request timed out" | "Connect unavailable" => {
-@@ -312,6 +313,7 @@ impl PreloadedDesk {
+@@ -377,6 +378,7 @@ impl PreloadedDesk {
              }
              extra.quality_split = true;
          }
@@ -12510,7 +12772,7 @@ index bbbb66d..f456782 100644
          let close_migrated = !extra.close_behavior_v2;
          if close_migrated {
              extra.close_behavior = CloseBehavior::Quit;
-@@ -319,6 +321,7 @@ impl PreloadedDesk {
+@@ -384,6 +386,7 @@ impl PreloadedDesk {
          }
          extra.validate_eq();
          mystify_core::spclient::set_audio_quality(extra.audio_quality);
@@ -12518,7 +12780,7 @@ index bbbb66d..f456782 100644
          let cached_access = extra.dj_access;
          let skin = extra.skin.unwrap_or_default();
          crate::crash::record(
-@@ -480,7 +483,7 @@ impl PreloadedDesk {
+@@ -546,7 +549,7 @@ impl PreloadedDesk {
              loading,
              serial,
              restore,
@@ -12527,7 +12789,7 @@ index bbbb66d..f456782 100644
              net_ctl,
          }
      }
-@@ -861,10 +864,7 @@ impl Desk {
+@@ -930,10 +933,7 @@ impl Desk {
      }
      /// Closes the lyrics where they lie over the page.
      fn uncover(&mut self) {
@@ -12539,7 +12801,7 @@ index bbbb66d..f456782 100644
      }
      pub fn switch(&mut self, r: Route) {
          self.v.menu = None;
-@@ -1289,7 +1289,7 @@ impl Desk {
+@@ -1349,7 +1349,7 @@ impl Desk {
              state.cluster.as_ref().filter(|c| c.active_is_remote(&self.extra.connect_id))
                  .map(|c| c.active_device_id.as_str())
          } else { None };
@@ -12548,7 +12810,7 @@ index bbbb66d..f456782 100644
              let receipt = self.connect.seek_ab(key, ms);
              self.v.remote_ab.requested(receipt, Instant::now(), ms);
          }
-@@ -1297,7 +1297,7 @@ impl Desk {
+@@ -1357,7 +1357,7 @@ impl Desk {
  
      fn active_remote_id(&self, local: &PlayerState) -> Option<String> {
          // The local queue drives DLNA even though the local audio output is paused.
@@ -12557,7 +12819,7 @@ index bbbb66d..f456782 100644
              return None;
          }
          let cluster = self.v.connect.cluster.as_ref()?;
-@@ -1309,6 +1309,40 @@ impl Desk {
+@@ -1369,6 +1369,40 @@ impl Desk {
          }
          cluster.active().map(|_| cluster.active_device_id.clone())
      }
@@ -12598,7 +12860,7 @@ index bbbb66d..f456782 100644
      fn pause_active(&mut self) {
          if self.upnp_pause() { return; }
          if let Some(id) = self.remote_target().map(str::to_owned) {
-@@ -1422,13 +1456,31 @@ impl Desk {
+@@ -1482,13 +1516,31 @@ impl Desk {
      }
      /// Moves what plays on the active device to `to`.
      pub fn connect_transfer(&mut self, ctx: &mut Context, to: &str) {
@@ -12632,7 +12894,7 @@ index bbbb66d..f456782 100644
              return;
          }
          if from == self.v.connect.local_id
-@@ -1440,7 +1492,7 @@ impl Desk {
+@@ -1500,7 +1552,7 @@ impl Desk {
          {
              ctx.toast(
                  Some(Icon::Info),
@@ -12641,7 +12903,7 @@ index bbbb66d..f456782 100644
              );
              return;
          }
-@@ -1523,7 +1575,7 @@ impl Desk {
+@@ -1583,7 +1635,7 @@ impl Desk {
              .or_else(|| {
                  device.map(|d| {
                      if d.is_self {
@@ -12650,7 +12912,7 @@ index bbbb66d..f456782 100644
                      } else {
                          tf("Playing on {device}", &[("device", &d.name)])
                      }
-@@ -1574,6 +1626,7 @@ impl Desk {
+@@ -1634,6 +1686,7 @@ impl Desk {
              self.v.connect = snapshot;
              if error_changed {
                  if let Some(message) = error {
@@ -12658,7 +12920,7 @@ index bbbb66d..f456782 100644
                      ctx.toast(Some(Icon::Warning), connect_toast(&message));
                  }
              }
-@@ -1610,7 +1663,7 @@ impl Desk {
+@@ -1670,7 +1723,7 @@ impl Desk {
                  .as_ref()
                  .map(|c| c.active_device_id.as_str())
                  .unwrap_or_default();
@@ -12667,7 +12929,7 @@ index bbbb66d..f456782 100644
                  self.v.connect_pending = None;
              }
          }
-@@ -1740,6 +1793,26 @@ impl Desk {
+@@ -1800,6 +1853,26 @@ impl Desk {
          }
          self.scan()
      }
@@ -12691,10 +12953,10 @@ index bbbb66d..f456782 100644
 +            self.v.taskbar.get_or_insert_with(taskbar::Bar::new).show(song)
 +        }
 +    }
-     pub fn sync_tray(&mut self) {
-         let a = &self.audio;
-         let tip = match a.now_playing.as_ref().filter(|_| a.playing || a.paused) {
-@@ -1766,6 +1839,9 @@ impl Desk {
+     pub fn open_import_modal(&mut self, ctx: &mut Context, items: Vec<menus::ImportDraft>) {
+         if self.v.offline {
+             ctx.toast(
+@@ -1921,6 +1994,9 @@ impl Desk {
          self.v.last_tray = Some((tip, playing));
      }
      pub fn start(&mut self, label: &str, uri: &str, ts: &[Track], idx: usize) {
@@ -12704,10 +12966,10 @@ index bbbb66d..f456782 100644
          if ts.is_empty() {
              return;
          }
-@@ -1788,8 +1864,14 @@ impl Desk {
+@@ -1937,8 +2013,14 @@ impl Desk {
+             return;
          }
          // By place, not by song: a list may have the same one twice.
-         let start = ts.iter().take(idx).filter(|t| !self.track_blocked(t)).count().min(tracks.len() - 1);
 +        if self.start_away(label, uri, &tracks, start, shuffle.then_some(true)) {
 +            return;
 +        }
@@ -12720,7 +12982,7 @@ index bbbb66d..f456782 100644
      }
      pub fn single(&mut self, t: &Track) {
          if !t.is_playable() || self.track_blocked(t) {
-@@ -1801,7 +1883,9 @@ impl Desk {
+@@ -1950,7 +2032,9 @@ impl Desk {
          self.v.started = true;
          self.v.pending_play = None;
          self.v.restore = None;
@@ -12731,7 +12993,7 @@ index bbbb66d..f456782 100644
      }
      pub fn play_route(&mut self, ctx: &mut Context, r: Route) {
          // A pressed play button picks from DJ; opening the card only opens the menu.
-@@ -1907,6 +1991,54 @@ impl Desk {
+@@ -2056,6 +2140,56 @@ impl Desk {
              }
          }
      }
@@ -12761,9 +13023,11 @@ index bbbb66d..f456782 100644
 +    }
 +    /// Puts the song of the last time back, paused where it was.
 +    pub(crate) fn restore_last(&mut self, r: &Route, data: Option<(String, String, Vec<Track>)>) {
++        let hidden = self.hidden_track(r.uri(), &self.prefs.last_track_uri);
 +        if let Some((label, uri, ts)) = data {
-+            if let Some(idx) = ts.iter().position(|t| t.uri == self.prefs.last_track_uri) {
-+                let position_ms = self.prefs.last_position_ms.min(ts[idx].duration_ms);
++            let index = ts.iter().position(|t| t.uri == self.prefs.last_track_uri).or_else(|| (hidden && !ts.is_empty()).then_some(0));
++            if let Some(idx) = index {
++                let position_ms = if hidden { 0 } else { self.prefs.last_position_ms.min(ts[idx].duration_ms) };
 +                let here = if self.extra.no_local_history { Vec::new() } else { self.extra.played.clone() };
 +                self.jobs.earlier(here.clone());
 +                self.player.send(PlayerCommand::Restore {
@@ -12778,7 +13042,7 @@ index bbbb66d..f456782 100644
 +                return;
 +            }
 +        }
-+        if let Some(other) = Route::link(&self.prefs.last_track_uri).filter(|k| k != r) {
++        if let Some(other) = Route::link(&self.prefs.last_track_uri).filter(|k| k != r && !hidden) {
 +            self.ensure(&other);
 +            self.v.restore = Some(other)
 +        }
@@ -12786,7 +13050,7 @@ index bbbb66d..f456782 100644
      fn resolve(&mut self, ctx: &mut Context) {
          if self.v.restore.is_some() && self.player.snapshot().now_playing.is_some() {
              self.v.restore = None;
-@@ -1920,8 +2052,7 @@ impl Desk {
+@@ -2069,8 +2203,7 @@ impl Desk {
          else {
              return;
          };
@@ -12796,7 +13060,7 @@ index bbbb66d..f456782 100644
          if self.loading.contains_key(&source) {
              // What is known already plays at once, if it has the song to go on with.
              let enough = self.pages.get(&source).and_then(|p| p.playback()).is_some_and(|(.., ts)| {
-@@ -1933,46 +2064,9 @@ impl Desk {
+@@ -2082,49 +2215,9 @@ impl Desk {
          }
          self.v.pending_play = None;
          self.v.restore = None;
@@ -12819,9 +13083,12 @@ index bbbb66d..f456782 100644
 -        });
 +        let data = self.pages.get(&source).cloned().and_then(|page| self.playback_of(&r, &page));
          if restore {
+-            let hidden = self.hidden_track(r.uri(), &self.prefs.last_track_uri);
 -            if let Some((_, _, ts)) = data.as_ref() {
--                if let Some(idx) = ts.iter().position(|t| t.uri == self.prefs.last_track_uri) {
--                    let position_ms = self.prefs.last_position_ms.min(ts[idx].duration_ms);
+-                let index = ts.iter().position(|t| t.uri == self.prefs.last_track_uri)
+-                    .or_else(|| (hidden && !ts.is_empty()).then_some(0));
+-                if let Some(idx) = index {
+-                    let position_ms = if hidden { 0 } else { self.prefs.last_position_ms.min(ts[idx].duration_ms) };
 -                    let (label, uri, ts) = data.expect("checked above");
 -                    let here = if self.extra.no_local_history { Vec::new() } else { self.extra.played.clone() };
 -                    self.jobs.earlier(here.clone());
@@ -12837,7 +13104,7 @@ index bbbb66d..f456782 100644
 -                    return;
 -                }
 -            }
--            if let Some(other) = Route::link(&self.prefs.last_track_uri).filter(|k| *k != r) {
+-            if let Some(other) = Route::link(&self.prefs.last_track_uri).filter(|k| *k != r && !hidden) {
 -                self.ensure(&other);
 -                self.v.restore = Some(other)
 -            }
@@ -12845,7 +13112,7 @@ index bbbb66d..f456782 100644
          } else if let Some((l, u, ts)) = data.filter(|x| !x.2.is_empty()) {
              self.start_collection(&l, &u, &ts, None)
          } else {
-@@ -2008,16 +2102,17 @@ impl Desk {
+@@ -2165,16 +2258,17 @@ impl Desk {
          let ab_device = if self.v.connect_pending.is_none() && !self.v.connect_remote.is_empty() {
              Some(self.v.connect_remote.as_str())
          } else { None };
@@ -12865,7 +13132,7 @@ index bbbb66d..f456782 100644
          self.track_transition(ctx, &display);
          self.audio = self.apply_upnp_display(&display);
          self.tick_listening();
-@@ -2039,6 +2134,10 @@ impl Desk {
+@@ -2197,6 +2291,10 @@ impl Desk {
                  self.refresh_playlist_if_stale(&liked);
              }
          }
@@ -12876,7 +13143,7 @@ index bbbb66d..f456782 100644
          self.v.was_focused = focused;
          self.extra.graphics.apply(ctx, self.extra.eco, self.extra.reduce);
          self.jobs.woken.store(false, std::sync::atomic::Ordering::Release);
-@@ -2049,12 +2148,15 @@ impl Desk {
+@@ -2207,12 +2305,15 @@ impl Desk {
                  ctx.request_repaint();
                  break;
              }
@@ -12893,7 +13160,7 @@ index bbbb66d..f456782 100644
          self.resolve_queue(ctx);
          self.report_playback_error(ctx);
          if self.local.finished_serial != self.v.finished {
-@@ -2062,6 +2164,8 @@ impl Desk {
+@@ -2220,6 +2321,8 @@ impl Desk {
              self.v.seek = None
          }
          self.sync_tray();
@@ -12902,7 +13169,7 @@ index bbbb66d..f456782 100644
          if ctx.time > 0.25 {
              self.extensions_step(Some(ctx));
          } else if !self.v.hotkeys_tried || !self.v.media_tried || !self.extra.extensions.is_empty() || self.themes.find(self.effective_theme()).is_some_and(|t| t.script.is_some()) {
-@@ -2105,7 +2209,9 @@ impl Desk {
+@@ -2263,7 +2366,9 @@ impl Desk {
          self.v.startup_deferred_done = true;
          if !cfg!(test) {
              self.jobs.dj_access();
@@ -12913,7 +13180,7 @@ index bbbb66d..f456782 100644
          }
          if !self.v.history_loading && self.v.history_at == 0. {
              self.v.history_loading = true;
-@@ -2204,6 +2310,23 @@ impl Desk {
+@@ -2362,6 +2467,23 @@ impl Desk {
              }
          }
      }
@@ -12937,7 +13204,7 @@ index bbbb66d..f456782 100644
      pub fn windows(&mut self, win: Option<&Window>, now: f64) {
          let Some(w) = win else { return };
          self.desktop.set_window(w);
-@@ -2212,8 +2335,16 @@ impl Desk {
+@@ -2370,8 +2492,16 @@ impl Desk {
              self.v.media_tried = false
          } else if !self.v.media_tried && now > 0.25 {
              self.v.media_tried = true;
@@ -12956,10 +13223,10 @@ index bbbb66d..f456782 100644
              self.v.media_error = m.sync(&self.audio).is_err()
          }
 diff --git a/crates/mystify/src/session/events.rs b/crates/mystify/src/session/events.rs
-index 9215f8b..4fcb873 100644
+index ce33433..d936693 100644
 --- a/crates/mystify/src/session/events.rs
 +++ b/crates/mystify/src/session/events.rs
-@@ -104,6 +104,24 @@ impl Desk {
+@@ -124,6 +124,24 @@ impl Desk {
                  self.v.readings.insert(uri, Some(Arc::new(found)));
                  ctx.request_repaint()
              }
@@ -12985,7 +13252,7 @@ index 9215f8b..4fcb873 100644
              Event::ConnectTracks(requested, tracks) => self.remote_tracks_loaded(requested, tracks),
              Event::Earlier(tracks) => self.player.send(PlayerCommand::SetEarlier(tracks)),
 diff --git a/crates/mystify/src/settings.rs b/crates/mystify/src/settings.rs
-index c64eee5..7d9c982 100644
+index b0b8956..2f46a63 100644
 --- a/crates/mystify/src/settings.rs
 +++ b/crates/mystify/src/settings.rs
 @@ -192,7 +192,7 @@ impl Desk {
@@ -13308,7 +13575,7 @@ index c64eee5..7d9c982 100644
      fn crossfade_length(&mut self, ui: &mut Ui) {
          let b = self.setting(ui, tr("Crossfade length"));
          let mut secs = self.extra.crossfade_secs() as f32;
-@@ -1206,6 +1362,14 @@ impl Desk {
+@@ -1210,6 +1366,14 @@ impl Desk {
              }
              self.startup = None;
          }
@@ -13551,7 +13818,7 @@ index 3ad3087..9752365 100644
  
  fn remove_installed() -> Result<()> {
 diff --git a/crates/mystify/src/shell.rs b/crates/mystify/src/shell.rs
-index b29ee40..d144ec2 100644
+index 7a7ebab..02a2e00 100644
 --- a/crates/mystify/src/shell.rs
 +++ b/crates/mystify/src/shell.rs
 @@ -76,7 +76,7 @@ pub fn step_hover_sidebar(
@@ -13581,7 +13848,17 @@ index b29ee40..d144ec2 100644
          self.v.query.clear();
          self.v.search_at = None;
          self.v.searching = false;
-@@ -360,6 +362,9 @@ impl Desk {
+@@ -354,12 +356,19 @@ impl Desk {
+                     && !self.updater.visible()
+                     && !ctx.any_active())
+         });
++        // What lies above everything closes by itself with this key, and back is the same on a telephone.
++        if (show_news || self.v.menu.is_some()) && phone::narrow(ctx) && std::mem::take(&mut ctx.input.back) {
++            ctx.input.keys.push((Key::Escape, Default::default()))
++        }
+         if show_news {
+             ctx.set_focus(None);
+         } else if self.v.menu.is_none() {
              if self.v.save_menu.is_some() && ctx.input.take_key(Key::Escape) {
                  self.close_save_menu(ctx);
              }
@@ -13591,8 +13868,8 @@ index b29ee40..d144ec2 100644
              self.keys(ctx);
          }
          self.v.editing = false;
-@@ -460,6 +465,13 @@ impl Desk {
-                 ctx.theme.glass_tint = opacity.clamp(0., 1.);
+@@ -506,6 +515,13 @@ impl Desk {
+                 }
              }
          }
 +        phone::cover_edges(ctx);
@@ -13603,10 +13880,10 @@ index b29ee40..d144ec2 100644
 +            android::needs(lying, lying && self.audio.is_playing(), tilt)
 +        }
          let desktop = self.desktop_background(ctx, true);
-         if css::spotify() {
-             let all = ctx.screen;
-@@ -471,7 +483,7 @@ impl Desk {
-                     self.backdrop(ctx, g);
+         let scope_blocks_backdrop = self.extra.dynamic_accent
+             && self.extra.dynamic_theme_scope == DynamicThemeScope::LyricsAndFullscreen
+@@ -526,7 +542,7 @@ impl Desk {
+                     }
                  }
              }
 -            self.spotify_layout(ctx)
@@ -13614,7 +13891,7 @@ index b29ee40..d144ec2 100644
          } else {
              if desktop {
                  // It is painted already.
-@@ -493,7 +505,7 @@ impl Desk {
+@@ -549,7 +565,7 @@ impl Desk {
              } else {
                  self.backdrop(ctx, g);
              }
@@ -13623,7 +13900,7 @@ index b29ee40..d144ec2 100644
          }
          self.overlays(ctx, show_news);
          if let Some(input) = preview_input {
-@@ -512,8 +524,10 @@ impl Desk {
+@@ -568,8 +584,10 @@ impl Desk {
                      || !self.prefs.repeat.eq_ignore_ascii_case(match self.local.repeat {
                          RepeatMode::Off => "off", RepeatMode::Context => "context", RepeatMode::Track => "track",
                      }))));
@@ -13636,7 +13913,7 @@ index b29ee40..d144ec2 100644
              self.save();
          }
          #[cfg(feature = "lab")]
-@@ -626,6 +640,9 @@ impl Desk {
+@@ -682,6 +700,9 @@ impl Desk {
              };
              region(ctx, "glass-lyrics-page", lyrics_box, |ui| {
                  ui.opacity = (1. - expand * 2.).max(0.) * lang_alpha;
@@ -13760,10 +14037,10 @@ index ac5dc95..fb07fa1 100644
          start_minimized: false,
          window: None,
 diff --git a/crates/mystify/src/spotify.rs b/crates/mystify/src/spotify.rs
-index d460869..e599468 100644
+index b954edc..71bdd52 100644
 --- a/crates/mystify/src/spotify.rs
 +++ b/crates/mystify/src/spotify.rs
-@@ -355,7 +355,7 @@ impl Desk {
+@@ -356,7 +356,7 @@ impl Desk {
          text(&mut ui, title, &name, 21.5, Weight::Bold, WHITE);
      }
      /// The panel under the page, tinted by the page down to where its songs begin.
@@ -13772,7 +14049,7 @@ index d460869..e599468 100644
          let page = self.pages.get(&self.route).cloned();
          let art = match page.as_deref() {
              Some(Page::List(p)) => Some(&p.art),
-@@ -382,7 +382,7 @@ impl Desk {
+@@ -383,7 +383,7 @@ impl Desk {
          let scrolled = self.v.page_scroll;
          let panel_alpha = shown * if self.has_background() { 0.68 } else { 1. };
          // In the background, which is below the page whichever of the two was drawn first.
@@ -13781,7 +14058,7 @@ index d460869..e599468 100644
          let mut p = ctx.background();
          if self.extra.theme == "custom" {
              let theme = css::active();
-@@ -392,7 +392,7 @@ impl Desk {
+@@ -393,7 +393,7 @@ impl Desk {
              return;
          }
          p.fill(a, radius, panel_color().fade(panel_alpha));
@@ -13790,7 +14067,7 @@ index d460869..e599468 100644
          p.with_mask(inside, |p| {
              let mut shade = |y: f32, h: f32, from: Color, to: Color| {
                  let b = sub(a, 0., y - scrolled, a.width(), h);
-@@ -469,6 +469,9 @@ impl Desk {
+@@ -470,6 +470,9 @@ impl Desk {
                      self.visit(route)
                  }
              }
@@ -13800,8 +14077,8 @@ index d460869..e599468 100644
              x -= 42.;
              self.dj_button(sub(a, x, 14., 36., 36.));
              // As many as fit next to the search. All of them are in the menu of the player as well.
-@@ -577,14 +580,19 @@ impl Desk {
-         let color = self.cover_color(Some((&song.art, song.color)));
+@@ -585,14 +588,19 @@ impl Desk {
+         let color = self.v.dynamic_cover_color.unwrap_or_else(|| self.cover_color(Some((&song.art, song.color))));
          region(ctx, "lyrics-page", a, |ui| {
              ui.opacity = shown;
 -            ui.painter().fill(a, 8., color);
@@ -13826,7 +14103,7 @@ index d460869..e599468 100644
          })
      }
 diff --git a/crates/mystify/src/stage.rs b/crates/mystify/src/stage.rs
-index add9182..2081785 100644
+index 7a74a33..efb6fda 100644
 --- a/crates/mystify/src/stage.rs
 +++ b/crates/mystify/src/stage.rs
 @@ -182,7 +182,7 @@ impl Desk {
@@ -13838,7 +14115,7 @@ index add9182..2081785 100644
          let key = Route::Lyrics(song.uri.clone());
          if song.uri.starts_with("spotify:track:") {
              self.ensure(&key);
-@@ -228,7 +228,7 @@ impl Desk {
+@@ -239,7 +239,7 @@ impl Desk {
          text(
              ui,
              sub(a, 47., 0., a.width() - 96., 54.),
@@ -13847,7 +14124,7 @@ index add9182..2081785 100644
              16.,
              Weight::Bold,
              WHITE,
-@@ -556,11 +556,6 @@ impl Desk {
+@@ -607,11 +607,6 @@ impl Desk {
                                          Some(Icon::Info),
                                          tr("This device can't receive playback."),
                                      );
@@ -13859,7 +14136,7 @@ index add9182..2081785 100644
                                  } else {
                                      transfer = Some(dev.id.clone());
                                  }
-@@ -621,6 +616,9 @@ impl Desk {
+@@ -672,6 +667,9 @@ impl Desk {
              .unwrap_or_else(accent_color);
          region(ctx, "stage", area.translate(vec2(0., 12. * (1. - t))), |ui| {
              ui.opacity = t;
@@ -13869,7 +14146,7 @@ index add9182..2081785 100644
              let a = ui.available();
              self.stage_visualizer(ui, a, vis_tint);
              if icon(ui, "down", sub(a, 0., 0., 40., 40.), Icon::ChevronDown, tr("Close player"), false) {
-@@ -642,7 +640,10 @@ impl Desk {
+@@ -693,7 +691,10 @@ impl Desk {
                  let deck = w.min(480.);
                  self.deck(ui, sub(b, (w - deck) * 0.5, h - DECK, deck, DECK));
                  if let Some(t) = &playing {
@@ -13881,7 +14158,7 @@ index add9182..2081785 100644
                  }
              } else if words {
                  let (mut col, min_col, max_col) = stage_column_width(w, gap, self.extra.stage_split);
-@@ -731,7 +732,7 @@ impl Desk {
+@@ -782,7 +783,7 @@ impl Desk {
      }
  
      /// Compact Equalizer + live spectrum popover anchored above the stage EQ button.
@@ -13890,7 +14167,7 @@ index add9182..2081785 100644
          let anchor = self.v.stage.eq_btn;
          let popup_rect = stage_eq_popup_rect(ctx.screen, anchor);
          let had_popup = ctx.any_popup_open();
-@@ -753,13 +754,20 @@ impl Desk {
+@@ -804,13 +805,20 @@ impl Desk {
              ctx.request_repaint();
          }
      }
@@ -15017,10 +15294,10 @@ index bb56fcf..2067d06 100644
              if queue.len() < 8 {
                  queue.push_back(command);
 diff --git a/crates/mystify/src/ui_kit.rs b/crates/mystify/src/ui_kit.rs
-index ac8a170..f30915f 100644
+index 8cba5fe..c1e160c 100644
 --- a/crates/mystify/src/ui_kit.rs
 +++ b/crates/mystify/src/ui_kit.rs
-@@ -120,9 +120,9 @@ pub fn background_bleed(ctx: &mut Context, g: ImageId, color: u32, bleed: f32) {
+@@ -121,9 +121,9 @@ pub fn background_bleed(ctx: &mut Context, g: ImageId, color: u32, bleed: f32) {
  pub fn welcome_panel(id: impl Hash, screen: Rect, t: f32, offset: f32) -> Panel {
      let area = Rect::from_center_size(
          screen.center() + vec2(0., offset + 15. * (1. - t)),
@@ -15032,7 +15309,7 @@ index ac8a170..f30915f 100644
  }
  
  /// The picture of the app, kept for the next frames.
-@@ -1097,6 +1097,7 @@ struct ImageEntry {
+@@ -1098,6 +1098,7 @@ struct ImageEntry {
      id: ImageId,
      bytes: usize,
      avg: u32,
@@ -15040,7 +15317,7 @@ index ac8a170..f30915f 100644
      born: f64,
      seen: u64,
      aspect: f32,
-@@ -1429,6 +1430,7 @@ impl Art {
+@@ -1495,6 +1496,7 @@ impl Art {
              (Some(ctx.add_image(edge, edge, backdrop)), light)
          };
          self.bytes += size;
@@ -15048,7 +15325,7 @@ index ac8a170..f30915f 100644
          self.images.insert(
              u,
              ImageEntry {
-@@ -1436,6 +1438,7 @@ impl Art {
+@@ -1502,6 +1504,7 @@ impl Art {
                  blur,
                  id: ctx.add_image(w, h, bytes),
                  avg,
@@ -15056,7 +15333,7 @@ index ac8a170..f30915f 100644
                  born,
                  seen: ctx.frame,
                  aspect: w as f32 / h as f32,
-@@ -1601,6 +1604,10 @@ impl Art {
+@@ -1677,6 +1680,10 @@ impl Art {
          ui.painter().image(a, 0., entry.id, uv, WHITE);
          true
      }
@@ -16106,10 +16383,10 @@ index a945c51..144b2cf 100644
          }
      }
 diff --git a/crates/mystify/src/worker.rs b/crates/mystify/src/worker.rs
-index 17b87d9..22ea037 100644
+index 44e6c89..d761ba1 100644
 --- a/crates/mystify/src/worker.rs
 +++ b/crates/mystify/src/worker.rs
-@@ -61,6 +61,8 @@ pub enum Event {
+@@ -62,6 +62,8 @@ pub enum Event {
      LibraryFolder(String, u64, Result<Vec<LibraryItem>, &'static str>),
      Credits(String, Result<TrackCredits, &'static str>),
      Readings(String, Vec<mystify_core::readings::LineReading>),
@@ -16118,7 +16395,7 @@ index 17b87d9..22ea037 100644
      ConnectTracks(Vec<String>, Vec<Track>),
      DownloadProgress(String, String, usize, usize),
      DownloadDone(String, DownloadOutcome),
-@@ -301,7 +303,7 @@ impl Jobs {
+@@ -452,7 +454,7 @@ impl Jobs {
          if known {
              let (j, r) = (self.clone(), r.clone());
              tokio::task::spawn_blocking(move || {
@@ -16127,7 +16404,7 @@ index 17b87d9..22ea037 100644
                      j.send(Event::Known(r, id, page))
                  }
              });
-@@ -384,6 +386,7 @@ impl Jobs {
+@@ -572,6 +574,7 @@ impl Jobs {
                  }
                  let offline = OfflineManifest::load_default();
                  match r {
@@ -16135,7 +16412,7 @@ index 17b87d9..22ea037 100644
                      Route::Item(u, _) => offline
                          .get(u)
                          .map(|p| Page::List(p.to_page()))
-@@ -891,6 +894,19 @@ impl Jobs {
+@@ -1261,6 +1264,19 @@ impl Jobs {
          let j = self.clone();
          tokio::task::spawn_blocking(move || j.send(Event::Readings(uri, mystify_core::readings::read(&lines))));
      }
@@ -16383,7 +16660,7 @@ index 0000000..b37bdca
 +    }
 +}
 diff --git a/vendor/rust-glass/src/app.rs b/vendor/rust-glass/src/app.rs
-index 8155f61..001fe62 100644
+index 08418a0..6f01f05 100644
 --- a/vendor/rust-glass/src/app.rs
 +++ b/vendor/rust-glass/src/app.rs
 @@ -213,6 +213,11 @@ impl Default for Options {
@@ -16552,7 +16829,7 @@ index 8155f61..001fe62 100644
              WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => {
                  // A whole chord may arrive between redraws. Use the most
                  // recent queued modifiers, not just the previous frame.
-@@ -2022,6 +2110,14 @@ fn open_url_windows(u: &str) -> std::io::Result<()> {
+@@ -2089,6 +2177,14 @@ fn open_url_windows(u: &str) -> std::io::Result<()> {
      }
  }
  

@@ -1,22 +1,18 @@
 {
   "pt": [
-    "Celular: o botão do fone controla a música. Um clique pausa, dois avançam e três voltam. Para desligar, vá em Configurações, Áudio.",
-    "Chamadas no Discord (PC): a música baixa quando alguém fala, e não com o barulho de um microfone aberto. Cada pessoa tem o próprio ajuste. Fica em Configurações, Áudio.",
-    "Player pequeno na barra de tarefas do Windows quando o app está minimizado. Para desligar, vá em Configurações, Geral.",
-    "A letra acompanha melhor a voz: mais músicas têm agora o tempo de cada palavra.",
-    "Notas longas na letra ficam elásticas ou líquidas enquanto o cantor segura a voz.",
-    "Mais versos traduzidos: o app junta as traduções de outras edições da mesma música.",
-    "PC: a última música pode começar a tocar sozinha quando o Windows inicia. Ligue em Configurações, Geral.",
-    "Desinstalação limpa em Configurações, Sistema: remove o app e tudo o que ele guardou."
+    "Spotify Jam: ouça junto com amigos pelo painel de aparelhos. Com conta gratuita dá para entrar por um link; criar um Jam exige Premium.",
+    "Baseado no Mystify 0.9.10, com as telas novas em português.",
+    "Arquivos locais: abas por álbum e artista, mixes para você e correção de capa e dados das músicas.",
+    "Tela cheia: visualizador de áudio em anel, barras, onda ou espelho.",
+    "Listas: clique no título de uma coluna para ordenar, e veja o resumo da semana em Estatísticas.",
+    "PC: escolha se a música muda para o aparelho de som novo e se ela pausa quando ele desconecta."
   ],
   "en": [
-    "Phone: the headphone button controls the music. One click pauses, two skip and three go back. Turn it off in Settings, Audio.",
-    "Discord calls (PC): the music goes down when someone talks, not for the noise of an open microphone. Everyone has their own amount, in Settings, Audio.",
-    "A small player on the Windows taskbar while the app is minimized. Turn it off in Settings, General.",
-    "Lyrics follow the voice more closely: more songs know the time of every word now.",
-    "Long notes in the lyrics bend like rubber or liquid while the singer holds them.",
-    "More translated lines: translations of other editions of a song are used as well.",
-    "PC: the last song can go on by itself when Windows starts. Turn it on in Settings, General.",
-    "Clean uninstall in Settings, System: removes the app and everything it has kept."
+    "Spotify Jam: listen together with friends from the devices panel. Free accounts can join with a link, and starting one needs Premium.",
+    "Based on Mystify 0.9.10.",
+    "Local files: tabs for albums and artists, mixes for you, and a fixer for covers and song info.",
+    "Full screen: an audio visualizer as a ring, bars, a wave or a mirror.",
+    "Lists: click a column title to sort, and see the recap of your week in the statistics.",
+    "PC: choose whether music moves to a new audio output, and whether it pauses when one disconnects."
   ]
 }

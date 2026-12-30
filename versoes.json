@@ -1,6 +1,42 @@
 {
     "versoes":  [
                     {
+                        "versao":  "0.9.10",
+                        "modificacoes":  "1.6.0",
+                        "original":  "9dfe8bdc74bab5b2e39d430ffcd50f95ac9f91eff2d9a6d0c070da44fe1dcb71",
+                        "modificado":  "d0db1b011899f4d77291c1b49aa4aab295dedcf6735ba4b1dc6a2fd73c7dd3e6",
+                        "diferenca":  "0.9.10-1.6.0.delta",
+                        "somaDiferenca":  "2eda523467663e05bf105675cfb98c5499cf244b6a7575f47a8a284b1929f453",
+                        "tamanho":  35431424,
+                        "tamanhoDiferenca":  2987256,
+                        "anteriores":  [
+
+                                       ],
+                        "novidades":  {
+                                          "pt":  [
+                                                     "Spotify Jam: ouça junto com amigos pelo painel de aparelhos. Com conta gratuita dá para entrar por um link; criar um Jam exige Premium.",
+                                                     "Baseado no Mystify 0.9.10, com as telas novas em português.",
+                                                     "Arquivos locais: abas por álbum e artista, mixes para você e correção de capa e dados das músicas.",
+                                                     "Tela cheia: visualizador de áudio em anel, barras, onda ou espelho.",
+                                                     "Listas: clique no título de uma coluna para ordenar, e veja o resumo da semana em Estatísticas.",
+                                                     "PC: escolha se a música muda para o aparelho de som novo e se ela pausa quando ele desconecta."
+                                                 ],
+                                          "en":  [
+                                                     "Spotify Jam: listen together with friends from the devices panel. Free accounts can join with a link, and starting one needs Premium.",
+                                                     "Based on Mystify 0.9.10.",
+                                                     "Local files: tabs for albums and artists, mixes for you, and a fixer for covers and song info.",
+                                                     "Full screen: an audio visualizer as a ring, bars, a wave or a mirror.",
+                                                     "Lists: click a column title to sort, and see the recap of your week in the statistics.",
+                                                     "PC: choose whether music moves to a new audio output, and whether it pauses when one disconnects."
+                                                 ]
+                                      },
+                        "apk":  {
+                                    "url":  "https://github.com/ryuudevoper/Mystify/releases/download/letras-vivas-0.9.10-1.6.0/Mystify-0.9.10-LetrasVivas-1.6.0.apk",
+                                    "soma":  "c8d5fe0c33b77ba5788a487c26ef6ffa379e97127687a45f53cf5eb43e6c5eee",
+                                    "tamanho":  36857863
+                                }
+                    },
+                    {
                         "versao":  "0.9.7",
                         "modificacoes":  "1.5.1",
                         "original":  "694d757ec49462c71dae51eab7e6968a35e5858937fb16206fba202eb1757861",
