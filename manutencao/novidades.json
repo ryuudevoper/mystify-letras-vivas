@@ -1,18 +1,26 @@
 {
   "pt": [
-    "Spotify Jam: ouça junto com amigos pelo painel de aparelhos. Com conta gratuita dá para entrar por um link; criar um Jam exige Premium.",
-    "Baseado no Mystify 0.9.10, com as telas novas em português.",
-    "Arquivos locais: abas por álbum e artista, mixes para você e correção de capa e dados das músicas.",
-    "Tela cheia: visualizador de áudio em anel, barras, onda ou espelho.",
-    "Listas: clique no título de uma coluna para ordenar, e veja o resumo da semana em Estatísticas.",
-    "PC: escolha se a música muda para o aparelho de som novo e se ela pausa quando ele desconecta."
+    "Letra na barra de tarefas: com a letra aberta, minimize o Mystify ou passe para outra janela, e o verso cantado aparece perto do relógio com a tradução.",
+    "Seu ano em música: abra o Histórico e veja seus artistas e músicas mais ouvidos dos últimos 12 meses, com imagem para compartilhar.",
+    "Celular: deslize uma música da lista para pôr na fila, puxe o player com o dedo e toque duas vezes na capa para pular 10 segundos.",
+    "O player da barra de tarefas não some mais depois de um jogo ou vídeo em tela cheia.",
+    "Mais versos traduzidos: versões ao vivo, acústicas e aceleradas usam a tradução da música original.",
+    "As cores do fundo cintilam de leve com as batidas agudas. Dá para desligar em Letras Vivas.",
+    "Letra no ritmo da voz: o Mystify escuta a música e acende cada palavra quando ela é cantada, inclusive as notas longas.",
+    "Leve suas configurações para outro PC, o celular ou um amigo, em arquivo ou em texto.",
+    "Celular: economia automática com a bateria baixa, vibração nos gestos e Android Auto.",
+    "Baseado no Mystify 0.10.3, que corrige o login em alguns PCs e traz a sessão privada."
   ],
   "en": [
-    "Spotify Jam: listen together with friends from the devices panel. Free accounts can join with a link, and starting one needs Premium.",
-    "Based on Mystify 0.9.10.",
-    "Local files: tabs for albums and artists, mixes for you, and a fixer for covers and song info.",
-    "Full screen: an audio visualizer as a ring, bars, a wave or a mirror.",
-    "Lists: click a column title to sort, and see the recap of your week in the statistics.",
-    "PC: choose whether music moves to a new audio output, and whether it pauses when one disconnects."
+    "Lyrics on the taskbar: with the lyrics open, minimize Mystify or switch to another window, and the line that is sung appears next to the clock with its translation.",
+    "Your year in music: open History to see the artists and songs you played most in the last 12 months, with a picture to share.",
+    "Phone: push a song aside to queue it, pull the player down with your finger, and tap the cover twice to jump 10 seconds.",
+    "The player on the taskbar no longer goes missing after a game or video on the whole screen.",
+    "More translated lines: live, acoustic and sped up versions use the translation of the original song.",
+    "The colors behind the lyrics glimmer softly with light, high beats. It can be turned off in Living lyrics.",
+    "Lyrics follow the voice: Mystify listens to the song and lights each word when it is sung, long notes included.",
+    "Take your settings to another computer, your phone or a friend, as a file or as text.",
+    "Phone: saves energy by itself on a low battery, vibrates with gestures, and shows your library in Android Auto.",
+    "Based on Mystify 0.10.3, which fixes signing in on some computers and adds private sessions."
   ]
 }
